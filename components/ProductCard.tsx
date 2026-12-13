@@ -1,0 +1,25 @@
+import ProductImage from "@/components/ProductImage";
+import { formatINR, shapeFor } from "@/lib/catalog";
+import type { Product } from "@/lib/types";
+
+type Props = { product: Product; sizes?: string };
+
+export default function ProductCard({ product, sizes = "(min-width: 768px) 25vw, 50vw" }: Props) {
+  const { category } = product;
+
+  return (
+    <article className="flex h-full flex-col">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-gold/10 bg-card">
+        <div className="bg-pattern absolute inset-0 opacity-5" aria-hidden="true" />
+        <ProductImage src={product.image_url} alt={product.name} shape={shapeFor(category)} sizes={sizes} />
+      </div>
+      <p className="mt-4 flex flex-wrap gap-x-3 text-[13px] uppercase leading-5 tracking-[0.14em] text-gold">
+        <span>{category.size_label}</span>
+        <span>{category.badge}</span>
+      </p>
+      <h3 className="mt-1 font-serif text-xl font-semibold leading-7 text-cream">{product.name}</h3>
+      <p className="mt-1 text-[13px] leading-5 text-cream/60">{product.notes ?? category.name}</p>
+      <p className="mt-3 font-medium text-cream">{formatINR(product.price)}</p>
+    </article>
+  );
+}

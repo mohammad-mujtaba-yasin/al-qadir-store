@@ -1,4 +1,4 @@
-﻿/** @type {import('tailwindcss').Config} */
+/** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
     './app/**/*.{js,ts,jsx,tsx,mdx}',
@@ -15,11 +15,8 @@ module.exports = {
         cream: '#F5EFE6',
       },
       fontFamily: {
-        serif: ['"Playfair Display"', 'serif'],
-        sans: ['Jost', 'sans-serif'],
-      },
-      maxWidth: {
-        shell: '80rem',
+        serif: ['var(--font-playfair)', 'Georgia', 'serif'],
+        sans: ['var(--font-jost)', 'system-ui', 'sans-serif'],
       },
     },
   },
