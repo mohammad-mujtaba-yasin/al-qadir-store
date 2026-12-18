@@ -1,5 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Jost, Playfair_Display } from "next/font/google";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
+import SmoothScroll from "@/components/SmoothScroll";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
+import { getSiteData } from "@/lib/site";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -16,27 +21,34 @@ const jost = Jost({
   display: "swap",
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://alqadir.in";
 const title = "AL QADIR";
-const description = "Wear Royalty";
-const ogImage = { url: "/og-cover.jpg", width: 1200, height: 630, alt: "AL QADIR - Wear Royalty" };
+const description = "Wear Royalty. Pure 12ml attar and 50g bakhoor, alcohol-free.";
+// Absolute production URL so shares always show the cover, even from a preview deploy.
+const ogImage = { url: "https://alqadir.in/og-cover.jpg", width: 1200, height: 630, alt: "AL QADIR - Wear Royalty" };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://alqadir.in"),
+  metadataBase: new URL(siteUrl),
   title: { default: title, template: "%s | AL QADIR" },
   description,
-  openGraph: { title, description, siteName: title, type: "website", images: [ogImage] },
-  twitter: { card: "summary_large_image", title, description, images: [ogImage.url] },
+  openGraph: { title, description, siteName: title, type: "website", url: "/", locale: "en_IN", images: [ogImage] },
+  twitter: { card: "summary_large_image", title, description, images: [ogImage] },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#0A0A0A", colorScheme: "dark" };
+
+/** Header, footer and WhatsApp data come from the anon client (cached 1 hour), so pages stay static. */
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const site = await getSiteData();
+
   return (
     <html lang="en" className={`${playfair.variable} ${jost.variable}`}>
-      <body className="bg-ink font-sans text-base leading-[26px] text-cream antialiased">
-        {children}
+      <body className="flex min-h-screen flex-col bg-ink font-sans text-base leading-[26px] text-cream antialiased">
+        <SmoothScroll />
+        <Header site={site} />
+        <div className="flex-1">{children}</div>
+        <Footer site={site} />
+        <WhatsAppFloat contact={site.contact} />
       </body>
     </html>
   );

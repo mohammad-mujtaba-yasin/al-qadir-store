@@ -1,0 +1,85 @@
+import Link from "next/link";
+import { categoryHref, familyHref, type SiteData } from "@/lib/links";
+
+type Props = { site: SiteData };
+
+const small = "text-[13px] uppercase leading-5 tracking-[0.14em]";
+const item = "text-cream/70 transition-colors hover:text-gold";
+
+/**
+ * Desktop only, no JavaScript: opens on hover, or while keyboard focus is inside (focus-visible, so a mouse click never leaves it stuck open).
+ * The panel spans the sticky header (its positioned parent). Opacity + transform only.
+ */
+export default function MegaMenu({ site }: Props) {
+  return (
+    <div className="group">
+      <button
+        type="button"
+        aria-haspopup="true"
+        className={`${small} py-7 text-cream/80 transition-colors hover:text-gold group-has-[:focus-visible]:text-gold`}
+      >
+        Shop
+      </button>
+
+      <div className="invisible absolute inset-x-0 top-full translate-y-2 border-b border-gold/20 bg-ink opacity-0 transition duration-300 group-has-[:focus-visible]:visible group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+        <div className="mx-auto grid max-w-7xl grid-cols-12 gap-10 px-8 py-16">
+          <div className="col-span-4 border-r border-gold/20 pr-10">
+            <p className={`${small} text-gold`}>AL QADIR</p>
+            <p className="mt-4 font-serif text-[28px] font-semibold leading-9 text-cream">Wear Royalty</p>
+            <p className="mt-3 text-cream/70">Pure, alcohol-free attar and bakhoor. Every scent under 1000.</p>
+            <Link href="/shop" className={`${small} mt-8 inline-block text-gold hover:text-goldlight`}>
+              Shop all
+            </Link>
+          </div>
+
+          {site.categories.map((category) => (
+            <div key={category.slug} className="col-span-2">
+              <Link href={categoryHref(category.slug)} className="font-serif text-xl font-semibold text-cream hover:text-gold">
+                {category.name}
+              </Link>
+              <p className={`${small} mt-2 text-gold`}>
+                {[category.size_label, category.badge].filter(Boolean).join(" | ")}
+              </p>
+              <ul className="mt-6 space-y-3">
+                {category.families.map((family) => (
+                  <li key={family}>
+                    <Link href={`${categoryHref(category.slug)}?family=${encodeURIComponent(family.toLowerCase())}`} className={item}>
+                      {family}
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link href={categoryHref(category.slug)} className={item}>
+                    All {category.name}
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          ))}
+
+          <div className="col-span-2">
+            <Link href="/gifting" className="font-serif text-xl font-semibold text-cream hover:text-gold">
+              Gifting
+            </Link>
+            <p className="mt-6 text-cream/70">Attar and bakhoor for Eid, weddings and thank-yous.</p>
+          </div>
+
+          {site.notes.length > 0 && (
+            <div className="col-span-2">
+              <p className="font-serif text-xl font-semibold text-cream">Shop by Notes</p>
+              <ul className="mt-6 space-y-3">
+                {site.notes.map((family) => (
+                  <li key={family}>
+                    <Link href={familyHref(family)} className={item}>
+                      {family}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
