@@ -28,6 +28,8 @@ export type Product = {
   notes: string | null;
   image_url: string | null;
   is_bestseller: boolean;
+  is_new_arrival?: boolean;
+  is_featured?: boolean;
   family?: string | null;
   /** Crossed-out list price; shown only when higher than price. */
   mrp?: number;
@@ -65,3 +67,12 @@ export type ProductDetail = Product & {
 
 /** What the cart stores in localStorage. Price is always recalculated from the DB. */
 export type CartItem = { id: string; qty: number };
+
+/** Homepage: one entry per active homepage_sections row, in sort_order. Built in lib/homepage.ts. */
+export type HomeLink = { label: string; href: string };
+export type Banner = { image: string; title: string | null; subtitle: string | null; href: string | null };
+export type HomeSection =
+  | { kind: "hero"; key: string; title: string; subtitle: string | null; image: string | null; cta: HomeLink | null; featured: Product | null }
+  | { kind: "products"; key: string; title: string; subtitle: string | null; link: HomeLink | null; products: Product[] }
+  | { kind: "categories"; key: string; title: string; subtitle: string | null; categories: ShopCategory[] }
+  | { kind: "banners"; key: string; title: string | null; banners: Banner[] };

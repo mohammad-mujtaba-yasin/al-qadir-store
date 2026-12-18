@@ -1,7 +1,7 @@
+// Safe to restyle. Approved reviews only (filtered in lib/products.ts). Show-only: writing reviews comes later.
+
 import Stars from "@/components/product/Stars";
 import type { Review } from "@/lib/types";
-
-// Safe to restyle. Approved reviews only (filtered in lib/products.ts). Show-only: writing reviews comes later.
 
 type Props = { reviews: Review[]; ratingAvg: number; ratingCount: number };
 

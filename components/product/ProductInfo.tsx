@@ -1,11 +1,11 @@
+// Safe to restyle: classes and markup. Data arrives mapped (lib/products.ts) and contact from settings.
+// Ordering is by WhatsApp until the cart exists; never compute prices here.
+
 import Link from "next/link";
 import Stars from "@/components/product/Stars";
 import { formatINR } from "@/lib/catalog";
 import { categoryHref, familyHref, whatsappUrl, type Contact } from "@/lib/links";
 import type { ProductDetail } from "@/lib/types";
-
-// Safe to restyle: classes and markup. Data arrives mapped (lib/products.ts) and contact from settings.
-// Ordering is by WhatsApp until the cart exists; never compute prices here.
 
 type Props = { product: ProductDetail; contact: Contact };
 

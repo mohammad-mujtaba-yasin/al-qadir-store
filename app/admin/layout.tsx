@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
+import AdminSignIn from "@/components/admin/AdminSignIn";
 import SignOutButton from "@/components/ui/SignOutButton";
 import TopBar from "@/components/ui/TopBar";
 import { getAdminEmail } from "@/lib/admin";
+import { getSessionUser } from "@/lib/auth";
 
 export const metadata: Metadata = {
   title: { default: "Admin", template: "%s | Admin | AL QADIR" },
@@ -17,12 +18,15 @@ const nav = [
   { href: "/admin/customers", label: "Customers" },
   { href: "/admin/categories", label: "Categories" },
   { href: "/admin/products", label: "Products" },
+  { href: "/admin/homepage", label: "Homepage" },
 ];
 
 // The only page-level admin check (CLAUDE.md). Every admin API checks again and returns 403.
+// Without an admin session the page itself is never shown: AdminSignIn sends the visitor to
+// /login?next=<this admin page> (a layout cannot read the URL, the browser can).
 export default async function AdminLayout({ children }: { children: ReactNode }) {
   const email = await getAdminEmail();
-  if (!email) redirect("/login?next=/admin/customers");
+  if (!email) return <AdminSignIn signedIn={(await getSessionUser()) !== null} />;
 
   return (
     <div className="min-h-screen">

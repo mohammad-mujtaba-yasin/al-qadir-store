@@ -16,15 +16,19 @@ const reviewSchema = z.object({
   rating: z.number().int(),
   title: z.string().nullable(),
   comment: z.string().nullable(),
-  order_id: z.string().nullable(),
+  is_verified: z.boolean().optional(),
+  order_id: z.string().nullable().optional(),
   created_at: z.string(),
 });
+const REVIEW_COLUMNS = "id, rating, title, comment, is_verified, created_at";
+// Before docs/migration-day7.sql runs there is no is_verified column (Postgres 42703); after it, order_id
+// is no longer readable. So: try the hardened columns, fall back once. order_id stays on the server either way.
+const REVIEW_COLUMNS_BEFORE_MIGRATION = "id, rating, title, comment, order_id, created_at";
 const variantSchema = z.object({
   id: z.string(),
   name: z.string(),
   price: z.number().int(),
   mrp: z.number().int(),
-  stock_qty: z.number().int(),
   is_default: z.boolean(),
 });
 const imageSchema = z.object({ url: z.string() });
@@ -35,21 +39,27 @@ export function stockHint(qty: number): StockHint {
   return { state: "in", label: "In stock, ships in 24-48 hours" };
 }
 
+type PublicDb = NonNullable<ReturnType<typeof createPublicClient>>;
+const getReviews = (db: PublicDb, productId: string, columns: string) =>
+  db
+    .from("reviews")
+    .select(columns)
+    .eq("product_id", productId)
+    .eq("is_approved", true)
+    .order("created_at", { ascending: false })
+    .limit(20);
+
 /** Approved reviews, active variants and active gallery rows. Each read fails soft to an empty list. */
 async function getExtras(productId: string) {
   const db = createPublicClient(CATALOG_REVALIDATE);
   if (!db) return { reviews: [], variants: [], gallery: [] };
   const [reviews, variants, gallery] = await Promise.all([
-    db
-      .from("reviews")
-      .select("id, rating, title, comment, order_id, created_at")
-      .eq("product_id", productId)
-      .eq("is_approved", true)
-      .order("created_at", { ascending: false })
-      .limit(20),
+    getReviews(db, productId, REVIEW_COLUMNS).then((result) =>
+      result.error?.code === "42703" ? getReviews(db, productId, REVIEW_COLUMNS_BEFORE_MIGRATION) : result,
+    ),
     db
       .from("product_variants")
-      .select("id, name, price, mrp, stock_qty, is_default")
+      .select("id, name, price, mrp, is_default")
       .eq("product_id", productId)
       .eq("is_active", true)
       .order("is_default", { ascending: false }),
@@ -87,10 +97,13 @@ export async function getProductDetail(slug: string): Promise<{ product: Product
     name: v.name,
     price: v.price,
     mrp: v.mrp,
-    inStock: v.stock_qty > 0,
+    inStock: true, // per-variant stock arrives with real variants; today products.stock_qty is the stock
     isDefault: v.is_default,
   }));
-  const reviews: Review[] = extras.reviews.map(({ order_id, ...review }) => ({ ...review, verified: !!order_id }));
+  const reviews: Review[] = extras.reviews.map(({ order_id, is_verified, ...review }) => ({
+    ...review,
+    verified: is_verified ?? !!order_id,
+  }));
   // products.images is the list the admin edits today. product_images is for a later gallery editor:
   // its rows win only once someone adds them (the table is empty now).
   const images = extras.gallery.length > 0 ? extras.gallery : row.images;

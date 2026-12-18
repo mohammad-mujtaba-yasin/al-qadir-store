@@ -1,8 +1,8 @@
-import ProductCard from "@/components/ProductCard";
-import type { Product } from "@/lib/types";
-
 // Safe to restyle: grid columns and gaps. Products come in ready to show (lib/shop.ts).
 // No Reveal on the grid: products must be visible before JavaScript loads on slow phones.
+
+import ProductCard from "@/components/ProductCard";
+import type { Product } from "@/lib/types";
 
 type Props = { products: Product[]; empty?: string; priorityFirst?: boolean };
 

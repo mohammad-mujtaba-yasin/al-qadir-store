@@ -1,12 +1,12 @@
+// Safe to restyle: classes and markup. Data: one ShopCategory from getShop (lib/shop.ts).
+// image_url comes from the categories bucket (admin upload); the line artwork shows until there is one.
+
 import Image from "next/image";
 import Link from "next/link";
 import BottleMark from "@/components/BottleMark";
 import { shapeFor } from "@/lib/catalog";
 import { categoryHref } from "@/lib/links";
 import type { ShopCategory } from "@/lib/types";
-
-// Safe to restyle: classes and markup. Data: one ShopCategory from getShop (lib/shop.ts).
-// image_url comes from the categories bucket (admin upload); the line artwork shows until there is one.
 
 type Props = { category: ShopCategory; priority?: boolean };
 

@@ -29,6 +29,8 @@ export function toProduct(row: ProductWithCategory): Product {
     notes: row.scent_notes.length > 0 ? row.scent_notes.join(", ") : row.short_description,
     image_url: row.images[0] ?? null,
     is_bestseller: row.is_bestseller,
+    is_new_arrival: row.is_new_arrival,
+    is_featured: row.is_featured,
     family: row.family,
     category: toCategory(row.category),
   };

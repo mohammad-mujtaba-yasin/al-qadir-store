@@ -1,9 +1,9 @@
+// Safe to restyle. Swipeable photo strip with CSS scroll-snap (no JavaScript). The first photo loads with
+// priority (it is the page's main image); the line artwork shows when there are no photos yet.
+
 import ProductImage from "@/components/ProductImage";
 import { shapeFor } from "@/lib/catalog";
 import type { ProductDetail } from "@/lib/types";
-
-// Safe to restyle. Swipeable photo strip with CSS scroll-snap (no JavaScript). The first photo loads with
-// priority (it is the page's main image); the line artwork shows when there are no photos yet.
 
 type Props = { product: ProductDetail };
 
