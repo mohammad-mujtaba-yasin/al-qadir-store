@@ -1,21 +1,31 @@
 "use client";
 
-import Lenis from "lenis";
+// Logic only, nothing to restyle. Lenis with its defaults (no smoothTouch, syncTouch stays off).
+
 import "lenis/dist/lenis.css";
 import { useEffect } from "react";
 import { useLowEnd } from "@/lib/useLowEnd";
 
 /**
- * Lenis with its defaults. Off on low-end / reduced-motion devices (useLowEnd) and on touch screens,
- * where syncTouch is off anyway, so phones keep native scroll and no frame loop runs.
+ * Off on low-end / reduced-motion devices (useLowEnd) and on touch screens, where phones keep native
+ * scroll. Lenis is downloaded only on devices that use it, so phones never pay for it.
  */
 export default function SmoothScroll() {
   const lowEnd = useLowEnd();
 
   useEffect(() => {
     if (lowEnd || window.matchMedia("(pointer: coarse)").matches) return;
-    const lenis = new Lenis({ autoRaf: true });
-    return () => lenis.destroy();
+    let destroy: (() => void) | undefined;
+    let cancelled = false;
+    void import("lenis").then(({ default: Lenis }) => {
+      if (cancelled) return;
+      const lenis = new Lenis({ autoRaf: true });
+      destroy = () => lenis.destroy();
+    });
+    return () => {
+      cancelled = true;
+      destroy?.();
+    };
   }, [lowEnd]);
 
   return null;

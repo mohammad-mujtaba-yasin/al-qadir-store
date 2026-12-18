@@ -91,7 +91,7 @@ export default function Footer({ site }: Props) {
       </div>
 
       <div className="relative border-t border-gold/20">
-        <p className="mx-auto max-w-7xl px-5 pb-28 pt-6 text-[13px] leading-5 text-cream/40 md:px-8">
+        <p className="mx-auto max-w-7xl px-5 pb-40 pt-6 text-[13px] leading-5 text-cream/40 md:px-8">
           AL QADIR. Prepaid and cash on delivery across India.
         </p>
       </div>

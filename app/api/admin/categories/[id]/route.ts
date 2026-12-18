@@ -1,6 +1,8 @@
 import type { NextRequest } from "next/server";
 import { dbError, fail, firstIssue, forbidden, isAdminRequest, json, revalidateCatalog } from "@/lib/admin-api";
-import { categoryImagePath, categoryPatchSchema, idSchema } from "@/lib/admin-categories";
+import { categoryPatchSchema, idSchema } from "@/lib/admin-categories";
+import { categoryCopies } from "@/lib/admin-products";
+import { removeImages } from "@/lib/image-upload";
 import { createServiceClient } from "@/lib/supabase/service";
 
 export const runtime = "nodejs";
@@ -18,13 +20,18 @@ export async function PATCH(request: NextRequest, { params }: Context) {
   if (!input.success) return fail(firstIssue(input.error));
   if (Object.keys(input.data).length === 0) return fail("Nothing to change");
 
-  const { data, error } = await createServiceClient()
-    .from("categories")
-    .update(input.data)
-    .eq("id", id.data)
-    .select("id");
+  const db = createServiceClient();
+  const { data, error } = await db.from("categories").update(input.data).eq("id", id.data).select("id");
   if (error) return dbError("api/admin/categories PATCH", error);
   if (!data?.length) return fail("Unknown category", 404);
+
+  // Keep the products' copies of size, badge, weight and box in step (shipping reads them later).
+  const copied = ["size_label", "badge", "weight_kg", "box"].some((key) => key in input.data);
+  const copies = copied ? await categoryCopies(db, id.data).catch(() => null) : null;
+  if (copies) {
+    const synced = await db.from("products").update(copies).eq("category_id", id.data);
+    if (synced.error) console.error("category copies", synced.error.message);
+  }
 
   revalidateCatalog();
   return json({ ok: true });
@@ -44,8 +51,7 @@ export async function DELETE(request: NextRequest, { params }: Context) {
   if (error) return dbError("api/admin/categories DELETE", error);
   if (!data?.length) return fail("Unknown category", 404);
 
-  const oldImage = categoryImagePath(data[0].image_url ?? null);
-  if (oldImage) await db.storage.from("categories").remove([oldImage]);
+  await removeImages(db, "categories", [data[0].image_url ?? null]);
 
   revalidateCatalog();
   return json({ ok: true });

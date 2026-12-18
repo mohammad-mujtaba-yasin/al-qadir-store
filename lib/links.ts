@@ -27,6 +27,7 @@ export const whatsappUrl = ({ whatsapp, prefill }: Contact) =>
 // Every site URL is built here, so a route rename is a one-line change.
 export const familyHref = (family: string) => `/shop?family=${encodeURIComponent(family.toLowerCase())}#notes`;
 export const categoryHref = (slug: string) => `/shop/${encodeURIComponent(slug)}`;
+export const productHref = (slug: string) => `/product/${encodeURIComponent(slug)}`;
 export const GIFTING_HREF = "/gifting";
 export const HELP_LINKS = [
   { href: "/account", label: "Account" },

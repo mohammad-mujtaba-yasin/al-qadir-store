@@ -8,7 +8,7 @@ type Props = { site: SiteData };
 
 const small = "text-[13px] uppercase leading-5 tracking-[0.14em]";
 const item = "text-cream/70 transition-colors hover:text-gold";
-const column = "min-w-[140px] flex-1";
+const column = "min-w-0 flex-1";
 
 /**
  * Desktop only, no JavaScript: opens on hover, or while keyboard focus is inside (focus-visible, so a
@@ -27,8 +27,8 @@ export default function MegaMenu({ site }: Props) {
       </Link>
 
       <div className="invisible absolute inset-x-0 top-full translate-y-2 border-b border-gold/20 bg-ink opacity-0 transition-[opacity,transform,visibility] duration-300 group-has-[:focus-visible]:visible group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-        <div className="mx-auto flex max-w-7xl gap-10 px-8 py-16">
-          <div className="w-80 shrink-0 border-r border-gold/20 pr-10">
+        <div className="mx-auto flex max-w-7xl gap-6 px-8 py-16 xl:gap-10">
+          <div className="w-64 shrink-0 border-r border-gold/20 pr-8 xl:w-80 xl:pr-10">
             <p className={`${small} text-gold`}>AL QADIR</p>
             <p className="mt-4 font-serif text-[28px] font-semibold leading-9 text-cream">Wear Royalty</p>
             <p className="mt-3 text-cream/70">Pure, alcohol-free attar and bakhoor. Every scent under 1000.</p>

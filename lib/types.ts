@@ -29,7 +29,38 @@ export type Product = {
   image_url: string | null;
   is_bestseller: boolean;
   family?: string | null;
+  /** Crossed-out list price; shown only when higher than price. */
+  mrp?: number;
   category: Category;
+};
+
+/** Shown on the product page. No reviewer identity: only a "verified buyer" flag. */
+export type Review = {
+  id: string;
+  rating: number;
+  title: string | null;
+  comment: string | null;
+  verified: boolean;
+  created_at: string;
+};
+
+/** Future sizes of one product. Empty today: products.price is the price. */
+export type Variant = { id: string; name: string; price: number; mrp: number; inStock: boolean; isDefault: boolean };
+
+/** Stock as a hint only; the exact count never leaves the server. */
+export type StockHint = { state: "in" | "low" | "out"; label: string };
+
+export type ProductDetail = Product & {
+  mrp: number;
+  short_description: string | null;
+  description: string | null;
+  scent_notes: string[];
+  images: string[];
+  rating_avg: number;
+  rating_count: number;
+  stock: StockHint;
+  variants: Variant[];
+  reviews: Review[];
 };
 
 /** What the cart stores in localStorage. Price is always recalculated from the DB. */

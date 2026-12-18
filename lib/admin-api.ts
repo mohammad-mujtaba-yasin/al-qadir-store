@@ -21,6 +21,8 @@ export async function isAdminRequest(request?: Request): Promise<boolean> {
   if (request && request.method !== "GET") {
     const origin = request.headers.get("origin");
     if (origin && origin !== new URL(request.url).origin) return false;
+    const site = request.headers.get("sec-fetch-site");
+    if (site && site !== "same-origin") return false;
   }
   return (await getAdminEmail()) !== null;
 }
@@ -33,10 +35,15 @@ export function revalidateCatalog() {
   revalidatePath("/", "layout");
 }
 
-/** Supabase error -> short admin message. 23505 = unique slug, 23503 = still referenced. */
-export function dbError(label: string, error: { code?: string; message: string }) {
+/** Supabase error -> short admin message. 23505 unique slug, 23503 still referenced, 23514 a check rule. */
+export function dbError(
+  label: string,
+  error: { code?: string; message: string },
+  referencedMessage = "Move this category's products first.",
+) {
   if (error.code === "23505") return fail("That slug is already used.", 409);
-  if (error.code === "23503") return fail("Move this category's products first.", 409);
+  if (error.code === "23503") return fail(referencedMessage, 409);
+  if (error.code === "23514") return fail("Check the numbers: price above 0, MRP at least the price, stock 0 or more.");
   console.error(label, error.message);
   return fail("Could not save. Please try again.", 500);
 }

@@ -6,7 +6,7 @@ import { categoryRowSchema } from "@/lib/types-db";
 // The query needs the service client (inactive rows too), so only app/api/admin/** calls it,
 // after the 403 admin check, and passes the client in. zod 3.23.8 API only.
 
-const optional = (max: number) =>
+export const optionalInput = (max: number) =>
   z
     .string()
     .trim()
@@ -22,9 +22,9 @@ export const categoryInputSchema = z.object({
     .toLowerCase()
     .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use small letters, numbers and dashes, like gift-sets")
     .max(40, "Keep it under 40 characters"),
-  description: optional(200),
+  description: optionalInput(200),
   size_label: z.string().trim().max(12, "Keep it short, like 12ml").default(""),
-  badge: optional(30),
+  badge: optionalInput(30),
   weight_kg: z.coerce.number().positive("Enter the packed weight in kg").max(30, "Too heavy"),
   box: z
     .string()
@@ -36,7 +36,6 @@ export const categoryInputSchema = z.object({
   is_active: z.boolean().default(true),
 });
 export const categoryPatchSchema = categoryInputSchema.partial();
-export const moveProductSchema = z.object({ category_id: z.string().uuid() });
 export const idSchema = z.string().uuid();
 
 export type CategoryInput = z.input<typeof categoryInputSchema>;
@@ -64,11 +63,4 @@ export async function listCategoriesAdmin(db: SupabaseClient): Promise<AdminCate
     .array(categoryRowSchema)
     .parse(categories.data ?? [])
     .map((category) => ({ ...category, products: productRows.filter((p) => p.category_id === category.id) }));
-}
-
-/** "...storage/v1/object/public/categories/abc.webp" -> "abc.webp"; null for any other URL. */
-export function categoryImagePath(url: string | null): string | null {
-  const marker = "/storage/v1/object/public/categories/";
-  const at = url?.indexOf(marker) ?? -1;
-  return url && at >= 0 ? url.slice(at + marker.length) : null;
 }

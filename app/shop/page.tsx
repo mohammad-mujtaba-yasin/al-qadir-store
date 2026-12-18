@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import CategoryCard from "@/components/shop/CategoryCard";
-import NotesFilter from "@/components/shop/NotesFilter";
+import ProductFilter from "@/components/shop/ProductFilter";
 import ProductGrid from "@/components/shop/ProductGrid";
 import { getShop } from "@/lib/shop";
 
@@ -15,7 +15,7 @@ export const revalidate = 3600;
 
 const small = "text-[13px] uppercase leading-5 tracking-[0.14em] text-gold";
 
-/** Every active category in sort_order, then all products filterable by scent family. */
+/** Every active category in sort_order, then all products with search (?q=) and scent family (?family=). */
 export default async function ShopPage() {
   const { categories, products, notes } = await getShop();
 
@@ -47,7 +47,7 @@ export default async function ShopPage() {
           <h2 className="mt-4 font-serif text-[28px] font-semibold leading-9 text-cream">Find your scent</h2>
           <div className="mt-8">
             <Suspense fallback={<ProductGrid products={products} />}>
-              <NotesFilter products={products} notes={notes} />
+              <ProductFilter products={products} notes={notes} />
             </Suspense>
           </div>
         </div>

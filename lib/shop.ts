@@ -25,6 +25,7 @@ export function toProduct(row: ProductWithCategory): Product {
     slug: row.slug,
     name: row.name,
     price: row.price,
+    mrp: row.mrp,
     notes: row.scent_notes.length > 0 ? row.scent_notes.join(", ") : row.short_description,
     image_url: row.images[0] ?? null,
     is_bestseller: row.is_bestseller,

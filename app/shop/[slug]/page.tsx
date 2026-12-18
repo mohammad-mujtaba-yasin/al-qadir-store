@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import ProductFilter from "@/components/shop/ProductFilter";
 import ProductGrid from "@/components/shop/ProductGrid";
-import { familyHref } from "@/lib/links";
 import { getShop, getShopCategory } from "@/lib/shop";
 
 // Static per category, refreshed every hour and after an admin save. Slugs come from the categories
@@ -50,23 +51,10 @@ export default async function CategoryPage({ params }: Props) {
       </h1>
       {category.description && <p className="mt-3 max-w-md text-cream/70">{category.description}</p>}
 
-      {category.families.length > 0 && (
-        <ul className="mt-8 flex flex-wrap gap-3" aria-label="Scent families">
-          {category.families.map((family) => (
-            <li key={family}>
-              <Link
-                href={familyHref(family)}
-                className="block rounded-full border border-gold/30 px-4 py-2 text-[13px] uppercase leading-5 tracking-[0.14em] text-cream/80 hover:border-gold"
-              >
-                {family}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      <div className="mt-12 border-t border-gold/20 pt-10">
-        <ProductGrid products={products} />
+      <div id="notes" className="mt-12 scroll-mt-24 border-t border-gold/20 pt-10">
+        <Suspense fallback={<ProductGrid products={products} />}>
+          <ProductFilter products={products} notes={category.families} />
+        </Suspense>
       </div>
     </main>
   );
