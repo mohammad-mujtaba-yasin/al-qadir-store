@@ -13,7 +13,10 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-const nav = [{ href: "/admin/customers", label: "Customers" }];
+const nav = [
+  { href: "/admin/customers", label: "Customers" },
+  { href: "/admin/categories", label: "Categories" },
+];
 
 // The only page-level admin check (CLAUDE.md). Every admin API checks again and returns 403.
 export default async function AdminLayout({ children }: { children: ReactNode }) {

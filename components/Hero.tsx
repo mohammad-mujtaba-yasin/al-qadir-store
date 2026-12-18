@@ -54,7 +54,7 @@ export default function Hero({ featured }: Props) {
               {featured?.name ?? "AL QADIR"}
             </p>
             <p className={`${small} mt-1 text-cream/60`}>
-              {featured?.category.size_label ?? "12ML"} | {featured?.category.badge ?? "ALCOHOL-FREE"}
+              {featured ? [featured.category.size_label, featured.category.badge].filter(Boolean).join(" | ") : ""}
             </p>
           </figcaption>
         </figure>

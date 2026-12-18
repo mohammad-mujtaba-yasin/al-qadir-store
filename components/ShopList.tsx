@@ -1,3 +1,5 @@
+// Safe to restyle. Used by /preview with dummy data; real shop pages use components/shop/*.
+
 import ProductCard from "@/components/ProductCard";
 import Reveal from "@/components/Reveal";
 import { groupByCategory } from "@/lib/catalog";

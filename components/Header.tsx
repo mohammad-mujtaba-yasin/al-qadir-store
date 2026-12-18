@@ -1,7 +1,9 @@
 import Link from "next/link";
 import MegaMenu from "@/components/header/MegaMenu";
 import MobileMenu from "@/components/header/MobileMenu";
-import { categoryHref, type SiteData } from "@/lib/links";
+import { categoryHref, GIFTING_HREF, type SiteData } from "@/lib/links";
+
+// Safe to restyle: classes and markup. Data: `site` from getSiteData (lib/site.ts), hrefs from lib/links.ts.
 
 type Props = { site: SiteData };
 
@@ -30,7 +32,7 @@ export default function Header({ site }: Props) {
               {category.name}
             </Link>
           ))}
-          <Link href="/gifting" className={navLink}>
+          <Link href={GIFTING_HREF} className={navLink}>
             Gifting
           </Link>
           <Link href="/about" className={navLink}>

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Jost, Playfair_Display } from "next/font/google";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import SiteChrome from "@/components/SiteChrome";
 import SmoothScroll from "@/components/SmoothScroll";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { getSiteData } from "@/lib/site";
@@ -45,10 +46,14 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     <html lang="en" className={`${playfair.variable} ${jost.variable}`}>
       <body className="flex min-h-screen flex-col bg-ink font-sans text-base leading-[26px] text-cream antialiased">
         <SmoothScroll />
-        <Header site={site} />
+        <SiteChrome>
+          <Header site={site} />
+        </SiteChrome>
         <div className="flex-1">{children}</div>
-        <Footer site={site} />
-        <WhatsAppFloat contact={site.contact} />
+        <SiteChrome>
+          <Footer site={site} />
+          <WhatsAppFloat contact={site.contact} />
+        </SiteChrome>
       </body>
     </html>
   );

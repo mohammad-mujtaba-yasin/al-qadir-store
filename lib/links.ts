@@ -1,5 +1,6 @@
 // Pure helpers and types shared by the header, footer and WhatsApp button.
 // No imports, so client components can use it without pulling in Supabase.
+// The phone/pincode values are fallbacks only: the live numbers come from the settings table (lib/site.ts).
 
 export const SUPPORT_EMAIL = "support@alqadir.in";
 export const PICKUP_PINCODE = "431001";
@@ -23,5 +24,12 @@ export const displayPhone = (digits: string) => `+91 ${digits.slice(2, 7)} ${dig
 export const whatsappUrl = ({ whatsapp, prefill }: Contact) =>
   `https://wa.me/${whatsapp}${prefill ? `?text=${encodeURIComponent(prefill)}` : ""}`;
 
-export const familyHref = (family: string) => `/shop?family=${encodeURIComponent(family.toLowerCase())}`;
-export const categoryHref = (slug: string) => `/shop/${slug}`;
+// Every site URL is built here, so a route rename is a one-line change.
+export const familyHref = (family: string) => `/shop?family=${encodeURIComponent(family.toLowerCase())}#notes`;
+export const categoryHref = (slug: string) => `/shop/${encodeURIComponent(slug)}`;
+export const GIFTING_HREF = "/gifting";
+export const HELP_LINKS = [
+  { href: "/account", label: "Account" },
+  { href: "/track", label: "Track order" },
+  { href: "/about", label: "About" },
+] as const;

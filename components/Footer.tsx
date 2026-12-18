@@ -1,6 +1,7 @@
 import Link from "next/link";
-import Reveal from "@/components/Reveal";
 import {
+  GIFTING_HREF,
+  HELP_LINKS,
   PICKUP_PINCODE,
   SUPPORT_EMAIL,
   categoryHref,
@@ -9,6 +10,9 @@ import {
   whatsappUrl,
   type SiteData,
 } from "@/lib/links";
+
+// Safe to restyle: classes and markup. Data: `site` from getSiteData (lib/site.ts), hrefs from lib/links.ts.
+// No Reveal here: framer-motion would load on every page just for the footer.
 
 type Props = { site: SiteData };
 
@@ -22,7 +26,7 @@ export default function Footer({ site }: Props) {
   return (
     <footer className="relative overflow-hidden border-t border-gold/20">
       <div className="bg-pattern absolute inset-0 opacity-5" aria-hidden="true" />
-      <Reveal className="relative mx-auto grid max-w-7xl gap-10 px-5 py-16 md:grid-cols-12 md:px-8 md:py-24">
+      <div className="relative mx-auto grid max-w-7xl gap-10 px-5 py-16 md:grid-cols-12 md:px-8 md:py-24">
         <div className="md:col-span-5">
           <p className="font-serif text-xl font-semibold tracking-[0.2em] text-gold">AL QADIR</p>
           <p className="mt-4 font-serif text-[28px] font-semibold leading-9 text-cream">Wear Royalty</p>
@@ -65,7 +69,7 @@ export default function Footer({ site }: Props) {
                 </li>
               ))}
               <li>
-                <Link href="/gifting" className={link}>
+                <Link href={GIFTING_HREF} className={link}>
                   Gifting
                 </Link>
               </li>
@@ -74,16 +78,20 @@ export default function Footer({ site }: Props) {
           <div>
             <p className={small}>Help</p>
             <ul className="mt-5 space-y-3">
-              <li><Link href="/account" className={link}>Account</Link></li>
-              <li><Link href="/track" className={link}>Track order</Link></li>
-              <li><Link href="/about" className={link}>About</Link></li>
+              {HELP_LINKS.map(({ href, label }) => (
+                <li key={href}>
+                  <Link href={href} className={link}>
+                    {label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </nav>
-      </Reveal>
+      </div>
 
       <div className="relative border-t border-gold/20">
-        <p className="mx-auto max-w-7xl px-5 py-6 text-[13px] leading-5 text-cream/40 md:px-8">
+        <p className="mx-auto max-w-7xl px-5 pb-28 pt-6 text-[13px] leading-5 text-cream/40 md:px-8">
           AL QADIR. Prepaid and cash on delivery across India.
         </p>
       </div>

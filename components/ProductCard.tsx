@@ -1,3 +1,5 @@
+// Safe to restyle: classes and markup. Price, size and badge arrive ready in props (lib/shop.ts); never compute them here.
+
 import ProductImage from "@/components/ProductImage";
 import { formatINR, shapeFor } from "@/lib/catalog";
 import type { Product } from "@/lib/types";
@@ -15,7 +17,7 @@ export default function ProductCard({ product, sizes = "(min-width: 768px) 25vw,
       </div>
       <p className="mt-4 flex flex-wrap gap-x-3 text-[13px] uppercase leading-5 tracking-[0.14em] text-gold">
         <span>{category.size_label}</span>
-        <span>{category.badge}</span>
+        {category.badge && <span>{category.badge}</span>}
       </p>
       <h3 className="mt-1 font-serif text-xl font-semibold leading-7 text-cream">{product.name}</h3>
       <p className="mt-1 text-[13px] leading-5 text-cream/60">{product.notes ?? category.name}</p>

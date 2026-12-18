@@ -1,5 +1,8 @@
 import { displayPhone, telLink, whatsappUrl, type Contact } from "@/lib/links";
 
+// Safe to restyle: classes, icons, position. Data: `contact` from the settings table (lib/site.ts).
+// The footer keeps pb-28 on its last bar so these buttons never cover footer links.
+
 type Props = { contact: Contact };
 
 const round = "flex h-14 w-14 items-center justify-center rounded-full transition-colors";
