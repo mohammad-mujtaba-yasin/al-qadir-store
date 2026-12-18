@@ -1,3 +1,4 @@
+import { unstable_rethrow } from "next/navigation";
 import { createServerSupabase } from "@/lib/supabase/server";
 
 // Admin check for app/admin/layout and every admin API route (respond 403 when false).
@@ -23,6 +24,7 @@ export async function getAdminEmail(): Promise<string | null> {
     const { data: row } = await supabase.from("admins").select("email").eq("email", email).maybeSingle();
     return row ? email : null;
   } catch (error) {
+    unstable_rethrow(error); // let Next's own signals (dynamic rendering, redirects) through
     console.error("getAdminEmail", error);
     return null;
   }
@@ -30,4 +32,9 @@ export async function getAdminEmail(): Promise<string | null> {
 
 export async function isAdmin(): Promise<boolean> {
   return (await getAdminEmail()) !== null;
+}
+
+/** Full customer phone numbers only for the ADMIN_EMAILS owners; other admins see the last 4 digits. */
+export function hasFullPhoneAccess(email: string): boolean {
+  return envAdminEmails().includes(email.toLowerCase());
 }

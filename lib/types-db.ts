@@ -11,9 +11,6 @@ export const timestamp = z.string();
 export const optionalText = z.string().nullable();
 export const timestamps = { created_at: timestamp, updated_at: timestamp };
 
-export const phoneSchema = z.string().regex(/^[6-9]\d{9}$/, "Enter a 10 digit mobile number");
-export const pincodeSchema = z.string().regex(/^[1-9]\d{5}$/, "Enter a 6 digit pincode");
-
 export const categoryRowSchema = z.object({
   id: uuid,
   name: z.string(),

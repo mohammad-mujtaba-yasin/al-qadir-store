@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { money, optionalText, phoneSchema, pincodeSchema, timestamp, timestamps, uuid } from "@/lib/types-db";
+import { money, optionalText, timestamp, timestamps, uuid } from "@/lib/types-db";
+import { phoneSchema, pincodeSchema } from "@/lib/validation";
 
 // Row shapes of docs/schema.sql for customers, orders, reviews, coupons and admins. zod 3.23.8 API only.
 // These tables are written only by app/api/**/route.ts (service_role) or by the owner under RLS.
