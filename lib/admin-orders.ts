@@ -11,7 +11,8 @@ import type { OrderView } from "@/lib/types";
 export const ORDER_STATUSES = ["placed", "packed", "shipped", "out_for_delivery", "delivered", "cancelled"] as const;
 export const orderListQuerySchema = z.object({
   q: z.string().trim().max(60).regex(/^[^,()%*:"'\\]*$/, "Search cannot contain , ( ) % * : or quotes").default(""),
-  status: z.union([z.enum(ORDER_STATUSES), z.literal("")]).default(""),
+  /** "needs_refund" = paid online but never confirmed (the item sold out at the last moment): refund these. */
+  status: z.union([z.enum(ORDER_STATUSES), z.literal(""), z.literal("needs_refund")]).default(""),
   page: z.coerce.number().int().min(1).max(500).default(1),
 });
 export const orderPatchSchema = z
@@ -42,7 +43,7 @@ function toAdminOrder(row: unknown): AdminOrder | null {
   const parsed = orderWithItemsSchema
     .extend({ courier_company_id: z.number().nullable().optional(), shipping_charge: z.coerce.number().nullable().optional() })
     .safeParse(row);
-  if (!parsed.success || !parsed.data.confirmed_at) return null;
+  if (!parsed.success || (!parsed.data.confirmed_at && parsed.data.payment_status !== "paid")) return null;
   const o = parsed.data;
   return {
     ...toOrderView(o, true),
@@ -57,8 +58,10 @@ function toAdminOrder(row: unknown): AdminOrder | null {
 
 /** Confirmed orders, newest first, searchable by order number, name, phone or email. */
 export async function listOrdersAdmin(db: SupabaseClient, { q, status, page }: z.infer<typeof orderListQuerySchema>) {
-  let query = db.from("orders").select(ORDER_COLUMNS + EXTRA, { count: "exact" }).not("confirmed_at", "is", null);
-  if (status) query = query.eq("order_status", status);
+  let query = db.from("orders").select(ORDER_COLUMNS + EXTRA, { count: "exact" });
+  if (status === "needs_refund") query = query.is("confirmed_at", null).eq("payment_status", "paid");
+  else query = query.not("confirmed_at", "is", null);
+  if (status && status !== "needs_refund") query = query.eq("order_status", status);
   if (q) query = query.or(`order_number.ilike.%${q}%,name.ilike.%${q}%,phone.ilike.%${q}%,email.ilike.%${q}%`);
   const from = (page - 1) * PAGE;
   const { data, error, count } = await query.order("created_at", { ascending: false }).range(from, from + PAGE - 1);

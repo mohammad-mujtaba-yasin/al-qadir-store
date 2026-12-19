@@ -12,7 +12,7 @@ import { formatINR } from "@/lib/catalog";
 
 type List = { orders: AdminOrder[]; matched: number; page: number; pageSize: number };
 
-const STATUSES = [["", "All"], ["placed", "Placed"], ["packed", "Packed"], ["shipped", "Shipped"], ["out_for_delivery", "Out for delivery"], ["delivered", "Delivered"], ["cancelled", "Cancelled"]];
+const STATUSES = [["", "All"], ["placed", "Placed"], ["packed", "Packed"], ["shipped", "Shipped"], ["out_for_delivery", "Out for delivery"], ["delivered", "Delivered"], ["cancelled", "Cancelled"], ["needs_refund", "Paid, needs refund"]];
 const day = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short" });
 
 export default function OrdersManager() {

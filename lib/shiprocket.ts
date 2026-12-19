@@ -30,6 +30,7 @@ async function auth(): Promise<string> {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ email: process.env.SHIPROCKET_EMAIL, password: process.env.SHIPROCKET_PASSWORD }),
+    signal: AbortSignal.timeout(20_000),
   });
   const body = (await res.json().catch(() => ({}))) as { token?: string };
   if (!res.ok || !body.token) throw new Error(`Shiprocket login failed (${res.status})`);
@@ -43,6 +44,7 @@ export async function shiprocket<T>(path: string, init: { method?: string; body?
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${await auth()}` },
     body: init.body === undefined ? undefined : JSON.stringify(init.body),
     cache: "no-store",
+    signal: AbortSignal.timeout(20_000), // well inside the 2-minute booking lock
   });
   const body = (await res.json().catch(() => ({}))) as T & { message?: string };
   if (!res.ok) throw new Error(`Shiprocket ${path.split("?")[0]} ${res.status}: ${String(body.message ?? "").slice(0, 120)}`);

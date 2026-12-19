@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import sharp from "sharp";
 
-// Backend, used only by app/api/admin/**/image routes (Node runtime) with the service client passed in.
+// Backend, used by app/api/admin/**/image routes and app/api/reviews (Node runtime), service client passed in.
 // Every upload: JPG/PNG/WebP/AVIF under 2 MB -> WebP, max 1200 px wide -> <uuid>.webp in a public bucket.
 
 export type ImageBucket = "categories" | "products" | "banners" | "reviews";

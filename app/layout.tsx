@@ -1,11 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { Jost, Playfair_Display } from "next/font/google";
+import Analytics from "@/components/Analytics";
 import CartHost from "@/components/cart/CartHost";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import SiteChrome from "@/components/SiteChrome";
 import SmoothScroll from "@/components/SmoothScroll";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import { SUPPORT_EMAIL } from "@/lib/links";
+import { jsonLdText, organizationJsonLd } from "@/lib/seo";
 import { getSiteData } from "@/lib/site";
 import "./globals.css";
 
@@ -46,6 +49,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   return (
     <html lang="en" className={`${playfair.variable} ${jost.variable}`}>
       <body className="flex min-h-screen flex-col bg-ink font-sans text-base leading-[26px] text-cream antialiased">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(organizationJsonLd(site.contact, SUPPORT_EMAIL)) }} />
+        <Analytics />
         <SmoothScroll />
         <SiteChrome>
           <Header site={site} />

@@ -1,20 +1,14 @@
-import { NextResponse } from "next/server";
-import { z } from "zod";
+import { NextResponse, type NextRequest } from "next/server";
+import { forbidden, isAdminRequest } from "@/lib/admin-api";
 import { createServiceClient } from "@/lib/supabase/service";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// GET /api/db-check -> { ok, counts: { categories, products } }
-// Read-only proof that the service key works and docs/schema.sql ran (expect 6 and 10).
-const noInput = z.object({}).strict();
-
-export async function GET(request: Request) {
-  const input = noInput.safeParse(Object.fromEntries(new URL(request.url).searchParams));
-  if (!input.success) {
-    return NextResponse.json({ ok: false, error: "This endpoint takes no input" }, { status: 400 });
-  }
-
+// GET /api/db-check -> { ok, counts: { categories, products } }. Admin only (403 otherwise): a read-only
+// proof that the service key works and docs/schema.sql ran (expect 6 and 10 on the seed data).
+export async function GET(request: NextRequest) {
+  if (!(await isAdminRequest(request))) return forbidden();
   try {
     const db = createServiceClient();
     // GET + limit(1), not head: a HEAD on a missing table comes back as "no error, count null".
@@ -26,10 +20,7 @@ export async function GET(request: Request) {
     if (error) throw new Error(error.message);
     if (categories.count === null || products.count === null) throw new Error("No count returned");
 
-    return NextResponse.json({
-      ok: true,
-      counts: { categories: categories.count, products: products.count },
-    });
+    return NextResponse.json({ ok: true, counts: { categories: categories.count, products: products.count } });
   } catch (error) {
     console.error("api/db-check", error);
     return NextResponse.json({ ok: false, error: "Database not reachable" }, { status: 500 });

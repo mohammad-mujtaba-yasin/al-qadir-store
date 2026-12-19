@@ -11,10 +11,19 @@ function safeEqualHex(a: string, b: string): boolean {
   return left.length === right.length && left.length > 0 && timingSafeEqual(left, right);
 }
 
+let warned = false;
+
+/** CHECKOUT_TOKEN_SECRET (32+ chars). Falls back to the service key only so checkout never breaks; warns once. */
 function tokenSecret(): string {
-  const secret = process.env.CHECKOUT_TOKEN_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!secret) throw new Error("No secret for checkout tokens");
-  return secret;
+  const own = process.env.CHECKOUT_TOKEN_SECRET ?? "";
+  if (own.length >= 32) return own;
+  if (!warned) {
+    warned = true;
+    console.warn("CHECKOUT_TOKEN_SECRET is missing or short: set a 32+ character random value (Vercel env too).");
+  }
+  const fallback = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!fallback) throw new Error("No secret for checkout tokens");
+  return fallback;
 }
 
 export const checkoutToken = (orderId: string) =>

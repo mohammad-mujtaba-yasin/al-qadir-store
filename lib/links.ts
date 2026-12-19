@@ -36,6 +36,8 @@ export const familyHref = (family: string) => `/shop?family=${encodeURIComponent
 export const categoryHref = (slug: string) => `/shop/${encodeURIComponent(slug)}`;
 export const productHref = (slug: string) => `/product/${encodeURIComponent(slug)}`;
 export const GIFTING_HREF = "/gifting";
+/** The categories row shown on /gifting (switch it on in admin to publish). Env GIFTING_CATEGORY_SLUG overrides. */
+export const GIFTING_CATEGORY_SLUG = process.env.GIFTING_CATEGORY_SLUG || "gift-sets";
 export const HELP_LINKS = [
   { href: "/account", label: "Account" },
   { href: "/wishlist", label: "Wishlist" },

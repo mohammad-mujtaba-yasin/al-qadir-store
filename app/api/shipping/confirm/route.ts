@@ -33,6 +33,19 @@ export async function POST(request: NextRequest) {
     const rate = rates.find((r) => r.courier_company_id === body.data.courier_company_id);
     if (!rate) return fail("That courier is not available for this parcel any more. Refresh the rates.", 409);
 
+    // Booking lock (docs/migration-day11.sql): a second Confirm within 2 minutes is refused, never booked twice.
+    const stale = new Date(Date.now() - 120_000).toISOString();
+    const claimed = await db
+      .from("orders")
+      .update({ shipping_lock_at: new Date().toISOString() })
+      .eq("id", order.id)
+      .or(`shipping_lock_at.is.null,shipping_lock_at.lt.${stale}`)
+      .select("id");
+    if (claimed.error) return dbError("shipping lock", claimed.error);
+    if (!claimed.data?.length) return fail("A booking for this order is already running. Wait a moment.", 409);
+    const release = () => db.from("orders").update({ shipping_lock_at: null }).eq("id", order.id);
+
+    try {
     const booking = await bookCourier(
       {
         ...(row as unknown as BookingOrder),
@@ -62,6 +75,9 @@ export async function POST(request: NextRequest) {
     if (error) return dbError("api/shipping/confirm", error);
 
     return json({ ok: true, awb: booking.awb, courier_name: booking.courier_name, tracking_url: trackingUrlFor(booking.awb) });
+    } finally {
+      await release();
+    }
   } catch (error) {
     console.error("api/shipping/confirm", error instanceof Error ? error.message : "failed");
     const offline = error instanceof Error && error.message.startsWith("Shiprocket is not connected");

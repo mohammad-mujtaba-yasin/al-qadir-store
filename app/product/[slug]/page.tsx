@@ -6,8 +6,9 @@ import ProductInfo from "@/components/product/ProductInfo";
 import RecentlyViewed from "@/components/product/RecentlyViewed";
 import ReviewList from "@/components/product/ReviewList";
 import ProductGrid from "@/components/shop/ProductGrid";
-import { categoryHref } from "@/lib/links";
+import { categoryHref, productHref } from "@/lib/links";
 import { getActiveProductSlugs, getProductDetail } from "@/lib/products";
+import { OG_IMAGE, jsonLdText, productJsonLd, siteUrl } from "@/lib/seo";
 import { getShop } from "@/lib/shop";
 
 // Static per product, refreshed every hour and right after an admin save. Only active products in
@@ -26,8 +27,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!found) return { title: "Not found" };
   const { product } = found;
   const description = product.short_description ?? `${product.name} ${product.category.size_label}`.trim();
-  const images = product.images[0] ? [{ url: product.images[0] }] : undefined;
-  return { title: product.name, description, openGraph: { title: product.name, description, ...(images && { images }) } };
+  // A page-level openGraph replaces the root one, so always give an image: the product photo, else the cover.
+  const images = [product.images[0] ? { url: product.images[0] } : { url: OG_IMAGE, width: 1200, height: 630 }];
+  return { title: product.name, description, openGraph: { title: product.name, description, images } };
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -38,6 +40,10 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <main className="mx-auto max-w-7xl px-5 py-10 md:px-8 md:py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdText(productJsonLd(product, `${siteUrl()}${productHref(product.slug)}`)) }}
+      />
       <nav aria-label="Breadcrumb" className="break-words text-[13px] leading-5 text-cream/50">
         <Link href="/shop" className="hover:text-gold">
           Shop

@@ -47,6 +47,10 @@ export async function POST(request: NextRequest) {
       .neq("payment_status", "paid");
     if (paid.error) throw new Error(paid.error.message);
     const confirmed = await db.rpc("confirm_order", { p_order_id: order.id });
+    if (confirmed.error?.message.includes("not enough stock") || confirmed.error?.code === "23514") {
+      // Paid, but the last unit went to another order a moment earlier: kept as paid + unconfirmed for a refund.
+      return fail("Payment received, but an item just sold out. We will refund you in full within 5-7 days.", 409);
+    }
     if (confirmed.error) throw new Error(confirmed.error.message);
 
     return NextResponse.json({ ok: true, order_number: order.order_number });

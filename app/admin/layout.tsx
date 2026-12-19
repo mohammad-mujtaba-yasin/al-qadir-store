@@ -21,6 +21,8 @@ const nav = [
   { href: "/admin/products", label: "Products" },
   { href: "/admin/homepage", label: "Homepage" },
   { href: "/admin/coupons", label: "Coupons" },
+  { href: "/admin/pages", label: "Pages" },
+  { href: "/admin/settings", label: "Settings" },
 ];
 
 // The only page-level admin check (CLAUDE.md). Every admin API checks again and returns 403.

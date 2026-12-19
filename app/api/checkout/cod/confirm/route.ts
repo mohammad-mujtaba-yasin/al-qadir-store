@@ -24,6 +24,10 @@ export async function POST(request: NextRequest) {
 
     if (!order.confirmed_at) {
       const { error } = await db.rpc("confirm_order", { p_order_id: order.id });
+      // confirm_order refuses to oversell (docs/migration-day11.sql): the last unit went to someone else.
+      if (error?.message.includes("not enough stock") || error?.code === "23514") {
+        return fail("Sorry, an item just sold out. Please review your cart.", 409);
+      }
       if (error) throw new Error(error.message);
     }
     return NextResponse.json({ ok: true, order_number: order.order_number });
