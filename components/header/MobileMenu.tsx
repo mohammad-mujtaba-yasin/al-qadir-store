@@ -60,7 +60,7 @@ export default function MobileMenu({ site }: Props) {
         onClick={() => setOpen(true)}
         aria-expanded={open}
         aria-label="Open menu"
-        className="-ml-2 p-2 text-cream/80 hover:text-gold"
+        className="-ml-2.5 p-2.5 text-cream/80 hover:text-gold"
       >
         <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.25" aria-hidden="true">
           <path d="M3 7h18M3 12h18M3 17h12" />
@@ -78,7 +78,7 @@ export default function MobileMenu({ site }: Props) {
         >
           <div className="flex items-center justify-between border-b border-gold/20 px-5 py-5">
             <span className="font-serif text-xl font-semibold tracking-[0.2em] text-gold">AL QADIR</span>
-            <button type="button" onClick={close} aria-label="Close menu" className="-mr-2 p-2 text-cream/80 hover:text-gold">
+            <button type="button" onClick={close} aria-label="Close menu" className="-mr-2.5 p-2.5 text-cream/80 hover:text-gold">
               <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.25" aria-hidden="true">
                 <path d="M5 5l14 14M19 5L5 19" />
               </svg>
@@ -118,10 +118,10 @@ export default function MobileMenu({ site }: Props) {
               </div>
             )}
 
-            <ul className={`${small} mt-8 space-y-5 border-t border-gold/20 pt-8 text-cream/70`}>
+            <ul className={`${small} mt-6 space-y-1 border-t border-gold/20 pt-6 text-cream/70`}>
               {HELP_LINKS.map(({ href, label }) => (
                 <li key={href}>
-                  <Link href={href} onClick={close}>
+                  <Link href={href} onClick={close} className="block py-3">
                     {label}
                   </Link>
                 </li>

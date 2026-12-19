@@ -11,7 +11,7 @@ import { formatINR } from "@/lib/catalog";
 import { productHref } from "@/lib/links";
 import type { CartLine } from "@/lib/types";
 
-const step = "flex h-9 w-9 items-center justify-center rounded-full border border-gold/30 text-cream hover:border-gold disabled:opacity-40";
+const step = "flex h-11 w-11 items-center justify-center rounded-full border border-gold/30 text-cream hover:border-gold disabled:opacity-40";
 
 export default function CartLineRow({ line }: { line: CartLine }) {
   return (
@@ -51,7 +51,7 @@ export default function CartLineRow({ line }: { line: CartLine }) {
           </div>
           <p className="font-medium text-cream">{formatINR(line.lineTotal)}</p>
         </div>
-        <button type="button" onClick={() => cart.remove(line.id)} className="mt-2 text-[13px] uppercase tracking-[0.14em] text-cream/50 hover:text-cream">
+        <button type="button" onClick={() => cart.remove(line.id)} className="mt-1 inline-block py-3 text-[13px] uppercase tracking-[0.14em] text-cream/50 hover:text-cream">
           Remove
         </button>
       </div>

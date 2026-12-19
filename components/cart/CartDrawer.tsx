@@ -55,7 +55,7 @@ export default function CartDrawer({ open, fees }: Props) {
       >
         <div className="flex items-center justify-between border-b border-gold/20 px-5 py-5">
           <h2 className="font-serif text-xl font-semibold text-cream">Your cart</h2>
-          <button ref={closeRef} type="button" onClick={cart.close} aria-label="Close cart" className="-mr-2 p-2 text-cream/80 hover:text-gold">
+          <button ref={closeRef} type="button" onClick={cart.close} aria-label="Close cart" className="-mr-2.5 p-2.5 text-cream/80 hover:text-gold">
             <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.25" aria-hidden="true">
               <path d="M5 5l14 14M19 5L5 19" />
             </svg>

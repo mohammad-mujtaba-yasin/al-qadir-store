@@ -12,7 +12,7 @@ export default function CartBadge() {
       type="button"
       onClick={cart.open}
       aria-label={count > 0 ? `Cart, ${count} ${count === 1 ? "item" : "items"}` : "Cart"}
-      className="relative p-2 text-cream/80 transition-colors hover:text-gold"
+      className="relative p-2.5 text-cream/80 transition-colors hover:text-gold"
     >
       <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.25" aria-hidden="true">
         <path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z" />

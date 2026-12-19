@@ -23,6 +23,22 @@ export async function POST(request: NextRequest) {
 
   try {
     const db = createServiceClient();
+    // Booking lock FIRST (docs/migration-day11.sql), then read the order: a second Confirm within 2 minutes
+    // is refused, and the booking below always sees the latest AWB (so a change cancels the right one).
+    const stale = new Date(Date.now() - 120_000).toISOString();
+    const claimed = await db
+      .from("orders")
+      .update({ shipping_lock_at: new Date().toISOString() })
+      .eq("order_number", body.data.order_number)
+      .not("confirmed_at", "is", null)
+      .or(`shipping_lock_at.is.null,shipping_lock_at.lt.${stale}`)
+      .select("id");
+    if (claimed.error) return dbError("shipping lock", claimed.error);
+    if (!claimed.data?.length) return fail("Unknown order, or a booking for it is already running.", 409);
+    const lockedId = String(claimed.data[0].id);
+    const release = () => db.from("orders").update({ shipping_lock_at: null }).eq("id", lockedId);
+
+    try {
     const found = await getOrderAdmin(db, body.data.order_number);
     if (!found) return fail("Unknown order", 404);
     const { order, row, parcelItems } = found;
@@ -33,19 +49,6 @@ export async function POST(request: NextRequest) {
     const rate = rates.find((r) => r.courier_company_id === body.data.courier_company_id);
     if (!rate) return fail("That courier is not available for this parcel any more. Refresh the rates.", 409);
 
-    // Booking lock (docs/migration-day11.sql): a second Confirm within 2 minutes is refused, never booked twice.
-    const stale = new Date(Date.now() - 120_000).toISOString();
-    const claimed = await db
-      .from("orders")
-      .update({ shipping_lock_at: new Date().toISOString() })
-      .eq("id", order.id)
-      .or(`shipping_lock_at.is.null,shipping_lock_at.lt.${stale}`)
-      .select("id");
-    if (claimed.error) return dbError("shipping lock", claimed.error);
-    if (!claimed.data?.length) return fail("A booking for this order is already running. Wait a moment.", 409);
-    const release = () => db.from("orders").update({ shipping_lock_at: null }).eq("id", order.id);
-
-    try {
     const booking = await bookCourier(
       {
         ...(row as unknown as BookingOrder),
