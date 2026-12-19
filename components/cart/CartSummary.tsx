@@ -18,12 +18,15 @@ export function FreeShippingBar({ quote, fees }: { quote: CartQuote; fees: SiteF
   const percent = fees.freeShippingThreshold > 0 ? Math.min(100, Math.round((paid / fees.freeShippingThreshold) * 100)) : 100;
   return (
     <div>
-      <p className="text-[13px] leading-5 text-cream/80">
+      <p className="flex justify-between gap-3 text-[13px] leading-5 text-cream/80">
+        <span>
         {quote.freeShippingGap > 0
           ? `Add ${formatINR(quote.freeShippingGap)} more for free shipping`
           : "You have free shipping"}
+        </span>
+        {fees.freeShippingThreshold > 0 && <span className="shrink-0 text-gold">Free over {formatINR(fees.freeShippingThreshold)}</span>}
       </p>
-      <div className="mt-2 h-1 overflow-hidden rounded-full bg-gold/15" aria-hidden="true">
+      <div className="mt-3 h-1 overflow-hidden rounded-full bg-gold/15" aria-hidden="true">
         <div className="h-full origin-left rounded-full bg-gold transition-transform duration-500" style={{ transform: `scaleX(${percent / 100})` }} />
       </div>
     </div>
@@ -51,10 +54,10 @@ export default function CartSummary({ quote, fees, code }: Props) {
             onChange={(event) => setText(event.target.value.toUpperCase())}
             maxLength={20}
             placeholder="Coupon code"
-            className="w-full rounded-full border border-gold/20 bg-ink px-4 py-3 text-base uppercase text-cream placeholder:normal-case placeholder:text-cream/30 focus:border-gold focus:outline-none"
+            className="input-lux uppercase placeholder:normal-case"
           />
         </label>
-        <button type="button" onClick={apply} className="rounded-full border border-gold/40 px-5 text-[13px] uppercase tracking-[0.14em] text-gold hover:border-gold">
+        <button type="button" onClick={apply} className="min-h-11 rounded-full border border-gold/40 px-5 text-[13px] uppercase tracking-[0.14em] text-gold hover:border-gold">
           Apply
         </button>
       </div>

@@ -12,14 +12,14 @@ export default function CartBadge() {
       type="button"
       onClick={cart.open}
       aria-label={count > 0 ? `Cart, ${count} ${count === 1 ? "item" : "items"}` : "Cart"}
-      className="relative p-2.5 text-cream/80 transition-colors hover:text-gold"
+      className="btn-icon relative -mr-3 lg:mr-0"
     >
       <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.25" aria-hidden="true">
         <path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z" />
         <path d="M9 8V6a3 3 0 0 1 6 0v2" />
       </svg>
       {count > 0 && (
-        <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-[11px] font-semibold leading-none text-ink">
+        <span className="absolute right-0 top-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-[11px] font-semibold leading-none text-ink">
           {count > 99 ? "99+" : count}
         </span>
       )}

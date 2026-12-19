@@ -17,22 +17,23 @@ const column = "min-w-0 flex-1";
  */
 export default function MegaMenu({ site }: Props) {
   return (
-    <div className="group">
-      <Link
-        href="/shop"
-        aria-haspopup="true"
-        className={`${small} block py-7 text-cream/80 transition-colors hover:text-gold group-has-[:focus-visible]:text-gold`}
-      >
+    <div className="group flex h-full items-center">
+      <Link href="/shop" aria-haspopup="true" className="nav-link h-full group-has-[:focus-visible]:text-gold">
         Shop
+        <svg viewBox="0 0 12 12" className="ml-2 h-2.5 w-2.5 transition-transform duration-300 group-hover:rotate-180" fill="none" stroke="currentColor" aria-hidden="true">
+          <path d="M2 4.5 6 8l4-3.5" />
+        </svg>
       </Link>
 
-      <div className="invisible absolute inset-x-0 top-full translate-y-2 border-b border-gold/20 bg-ink opacity-0 transition-[opacity,transform,visibility] duration-300 group-has-[:focus-visible]:visible group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-        <div className="mx-auto flex max-w-7xl gap-6 px-8 py-16 xl:gap-10">
-          <div className="w-64 shrink-0 border-r border-gold/20 pr-8 xl:w-80 xl:pr-10">
-            <p className={`${small} text-gold`}>AL QADIR</p>
+      <div className="glass-drawer invisible absolute inset-x-0 top-full translate-y-2 border-b border-gold/15 opacity-0 transition-[opacity,transform,visibility] duration-300 group-has-[:focus-visible]:visible group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+        <div className="container-lux flex gap-6 py-14 xl:gap-10">
+          <div className="w-64 shrink-0 border-r border-gold/15 pr-8 xl:w-80 xl:pr-10">
+            <p className="ornament eyebrow">
+              <span>AL QADIR</span>
+            </p>
             <p className="mt-4 font-serif text-[28px] font-semibold leading-9 text-cream">Wear Royalty</p>
-            <p className="mt-3 text-cream/70">Pure, alcohol-free attar and bakhoor. Every scent under 1000.</p>
-            <Link href="/shop" className={`${small} mt-8 inline-block text-gold hover:text-goldlight`}>
+            <p className="text-muted mt-3">Pure, alcohol-free attar and bakhoor. Every scent under 1000.</p>
+            <Link href="/shop" className="btn-ghost mt-8 px-6 py-3 text-[13px] uppercase tracking-[0.14em]">
               Shop all
             </Link>
           </div>
@@ -66,7 +67,7 @@ export default function MegaMenu({ site }: Props) {
             <Link href={GIFTING_HREF} className="font-serif text-xl font-semibold text-cream hover:text-gold">
               Gifting
             </Link>
-            <p className="mt-6 text-cream/70">Attar and bakhoor for Eid, weddings and thank-yous.</p>
+            <p className="text-muted mt-6">Attar and bakhoor for Eid, weddings and thank-yous.</p>
           </div>
 
           {site.notes.length > 0 && (

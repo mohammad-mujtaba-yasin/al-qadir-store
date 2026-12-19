@@ -2,20 +2,127 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * F1 design tokens. Brand colours are locked (also in tailwind.config.js as ink/card/gold/goldlight/cream).
+ * olive + bone are quiet neutrals for hairlines and secondary text only. Dark only.
+ */
 :root {
   color-scheme: dark;
+  --ink: #0a0a0a;
+  --card: #141414;
+  --gold: #c9a24b;
+  --goldlight: #e8c876;
+  --cream: #f5efe6;
+  --olive: #565449;
+  --bone: #d8cfbc;
+  --hairline: rgb(201 162 75 / 0.2);
+  --radius: 1rem;
+  --header-h: 4rem;
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --header-h: 5rem;
+  }
 }
 
 /* One visible focus ring for keyboard users across the site. */
 :focus-visible {
-  outline: 2px solid #c9a24b;
+  outline: 2px solid var(--gold);
   outline-offset: 4px;
 }
 
 html,
 body {
-  background: #0a0a0a;
-  color: #f5efe6;
+  background: var(--ink);
+  color: var(--cream);
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+@layer components {
+  .container-lux {
+    @apply mx-auto w-full max-w-7xl px-5 md:px-8;
+  }
+  .section {
+    @apply py-16 md:py-24;
+  }
+  .eyebrow {
+    @apply text-[13px] uppercase leading-5 tracking-[0.14em] text-gold;
+  }
+  .h1 {
+    @apply font-serif text-[40px] font-bold leading-[48px] tracking-[-0.01em] text-cream;
+  }
+  .h2 {
+    @apply font-serif text-[28px] font-semibold leading-9 text-cream;
+  }
+  .text-muted {
+    color: rgb(216 207 188 / 0.75); /* bone */
+  }
+  .surface {
+    @apply rounded-2xl border border-gold/10 bg-card p-5 md:p-8;
+  }
+
+  /* Buttons: 44px min height everywhere. */
+  .btn-gold {
+    @apply inline-flex min-h-11 items-center justify-center rounded-full bg-gold px-8 py-4 font-medium text-ink transition-colors hover:bg-goldlight;
+  }
+  .btn-ghost {
+    @apply inline-flex min-h-11 items-center justify-center rounded-full border border-gold/40 px-8 py-4 text-cream transition-colors hover:border-gold hover:text-gold;
+  }
+  .btn-icon {
+    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-cream/80 transition-colors hover:text-gold;
+  }
+  .input-lux {
+    @apply min-h-11 w-full rounded-full border border-gold/20 bg-ink px-4 py-3 text-base text-cream placeholder:text-cream/30 focus:border-gold focus:outline-none;
+  }
+  .badge-lux {
+    @apply inline-flex items-center rounded-full border border-gold/30 px-3 py-1 text-[11px] uppercase leading-4 tracking-[0.14em] text-gold;
+  }
+  .nav-link {
+    @apply inline-flex min-h-11 items-center text-[13px] uppercase leading-5 tracking-[0.14em] text-cream/80 transition-colors hover:text-gold;
+  }
+
+  /* Hairline with a four-point star in the middle (editorial divider). */
+  .ornament {
+    @apply flex items-center gap-4 text-gold;
+  }
+  .ornament::before,
+  .ornament::after {
+    content: "";
+    @apply h-px flex-1 bg-gold/20;
+  }
+
+  /*
+   * Tasteful glass, chrome only. Solid black by default; blur only on a fine pointer with motion allowed and
+   * not low-end (SmoothScroll sets html[data-low-end]). The header blurs a ::before layer so the
+   * fixed-position mobile drawer inside it is never trapped by a backdrop-filter containing block.
+   */
+  .glass-header {
+    @apply relative isolate;
+  }
+  .glass-header::before {
+    content: "";
+    @apply absolute inset-0 -z-10 bg-ink;
+  }
+  .glass-drawer {
+    @apply bg-ink;
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      html:not([data-low-end]) .glass-header::before {
+        @apply bg-ink/70 backdrop-blur-md;
+      }
+      html:not([data-low-end]) .glass-drawer {
+        @apply bg-ink/85 backdrop-blur-lg;
+      }
+    }
+  }
 }
 
 @layer utilities {
@@ -34,5 +141,36 @@ body {
 
   .no-scrollbar::-webkit-scrollbar {
     display: none;
+  }
+
+  /* CSS-only hover tilt for cards: transform only, mouse devices only, off for reduced motion. */
+  .tilt {
+    transition: transform 500ms var(--ease-lux);
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .tilt:hover {
+      transform: perspective(900px) rotateX(3deg) rotateY(-3deg) translateY(-4px);
+    }
+  }
+
+  /* Drawer entrance: transform + opacity only. */
+  .anim-drawer-in {
+    animation: drawer-in 400ms var(--ease-lux) both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .anim-drawer-in {
+      animation: none;
+    }
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
