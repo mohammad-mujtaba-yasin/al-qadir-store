@@ -8,6 +8,7 @@ const TITLES = {
   customers: ["Customers", "Search by name, phone or email. Call or WhatsApp in one tap."],
   categories: ["Categories", "Add, hide, reorder and photograph collections. Changes show on the shop within seconds."],
   products: ["Products", "Prices, stock, photos, flags and order. Size, badge and shipping come from the category."],
+  orders: ["Orders", "Book the cheapest courier in one click, change it, and move orders along."],
   coupons: ["Coupons", "Codes customers type in the cart. Checked on the server against the real cart total."],
   homepage: ["Homepage", "Show, hide and reorder sections. Empty sections stay hidden on the site by themselves."],
 } as const;

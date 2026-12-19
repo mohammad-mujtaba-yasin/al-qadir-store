@@ -15,6 +15,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 const nav = [
+  { href: "/admin/orders", label: "Orders" },
   { href: "/admin/customers", label: "Customers" },
   { href: "/admin/categories", label: "Categories" },
   { href: "/admin/products", label: "Products" },

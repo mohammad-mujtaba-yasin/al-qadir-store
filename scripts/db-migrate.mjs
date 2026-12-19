@@ -1,6 +1,6 @@
 // Applies a docs/migration-*.sql file through the Supabase Management API, only when its check says it is
 // missing. Reads SUPABASE_PROJECT_REF + SUPABASE_ACCESS_TOKEN from .env.local; never prints them.
-// Usage: node scripts/db-migrate.mjs day7|day8|day9|day9b|day9b   (both migrations are additive and safe to re-run)
+// Usage: node scripts/db-migrate.mjs day7|day8|day9|day9b|day10|day9b   (both migrations are additive and safe to re-run)
 import fs from "node:fs";
 const env = Object.fromEntries(
   fs.readFileSync(".env.local", "utf8").replace(/^﻿/, "").split(/\r?\n/)
@@ -28,6 +28,9 @@ const CHECKS = {
     exists(select 1 from pg_proc where proname='find_user_by_email') as find_user_fn,
     exists(select 1 from pg_trigger where tgname='lock_profile_email') as profile_email_locked,
     not has_table_privilege('authenticated', 'public.reviews', 'insert') as no_direct_review_insert`,
+  day10: `select
+    exists(select 1 from information_schema.columns where table_schema='public' and table_name='orders' and column_name='courier_company_id') as order_courier_id,
+    exists(select 1 from information_schema.columns where table_schema='public' and table_name='orders' and column_name='delivered_at') as order_delivered_at`,
 };
 
 async function query(sql) {
@@ -43,7 +46,7 @@ async function query(sql) {
 
 (async () => {
   const name = process.argv[2];
-  if (!CHECKS[name]) return console.log("usage: node scripts/db-migrate.mjs day7|day8|day9|day9b");
+  if (!CHECKS[name]) return console.log("usage: node scripts/db-migrate.mjs day7|day8|day9|day9b|day10");
   if (!ref || !token) {
     console.log("No SUPABASE_PROJECT_REF / SUPABASE_ACCESS_TOKEN. Run it by hand: Supabase > SQL Editor > New query >");
     return console.log(`paste docs/migration-${name}.sql > Run.`);

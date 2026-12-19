@@ -18,7 +18,11 @@ export default function OrderTimeline({ order }: Props) {
               }`}
               aria-hidden="true"
             >
-              {step.done ? "✓" : ""}
+              {step.done && (
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M5 12l5 5 9-10" />
+                </svg>
+              )}
             </span>
             <span className={`text-[13px] uppercase leading-5 tracking-[0.14em] ${step.done ? "text-gold" : "text-cream/40"}`}>
               {step.label}
