@@ -1,7 +1,7 @@
-"use client";
-
 // Safe to restyle: classes and markup. Data: `site` from getSiteData (lib/site.ts), hrefs from lib/links.ts.
 // Keep the useEffect: it locks scroll, traps focus and handles Escape for keyboard and screen readers.
+
+"use client";
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";

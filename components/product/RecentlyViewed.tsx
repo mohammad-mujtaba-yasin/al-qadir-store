@@ -1,7 +1,7 @@
-"use client";
-
 // Safe to restyle. Logic: remembers viewed product slugs (never prices) in this browser only, and shows
 // the others that are still for sale. `products` is today's active catalog from the server.
+
+"use client";
 
 import { useEffect, useState } from "react";
 import ProductGrid from "@/components/shop/ProductGrid";

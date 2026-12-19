@@ -1,7 +1,7 @@
-import { displayPhone, telLink, whatsappUrl, type Contact } from "@/lib/links";
-
 // Safe to restyle: classes, icons, position. Data: `contact` from the settings table (lib/site.ts).
 // The footer keeps pb-40 on its last bar so these buttons never cover footer links.
+
+import { displayPhone, telLink, whatsappUrl, type Contact } from "@/lib/links";
 
 type Props = { contact: Contact };
 

@@ -1,7 +1,7 @@
-"use client";
-
 // Safe to restyle: classes and markup. Logic: reads ?q= and ?family= in the browser and filters the
 // products the server already sent, so /shop and /shop/[slug] stay static. Wrap in <Suspense>.
+
+"use client";
 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";

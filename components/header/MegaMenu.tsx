@@ -1,8 +1,8 @@
-import Link from "next/link";
-import { categoryHref, familyHref, GIFTING_HREF, type SiteData } from "@/lib/links";
-
 // Safe to restyle: classes and markup. Data: `site` from getSiteData (lib/site.ts), hrefs from lib/links.ts.
 // Columns come from the categories table, so a new active category appears here by itself.
+
+import Link from "next/link";
+import { categoryHref, familyHref, GIFTING_HREF, type SiteData } from "@/lib/links";
 
 type Props = { site: SiteData };
 

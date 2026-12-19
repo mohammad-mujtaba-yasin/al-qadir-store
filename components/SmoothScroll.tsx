@@ -1,6 +1,6 @@
-"use client";
-
 // Logic only, nothing to restyle. Lenis with its defaults (no smoothTouch, syncTouch stays off).
+
+"use client";
 
 import "lenis/dist/lenis.css";
 import { useEffect } from "react";

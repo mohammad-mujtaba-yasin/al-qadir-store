@@ -1,7 +1,7 @@
-"use client";
-
 // Safe to restyle. Photo strip for one product: add (image route), make first, remove (PATCH images).
 // The first photo is the one shown on cards and as the page's main image.
+
+"use client";
 
 import Image from "next/image";
 import { useState, type ChangeEvent } from "react";

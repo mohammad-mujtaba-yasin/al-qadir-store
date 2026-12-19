@@ -1,7 +1,7 @@
-import Link from "next/link";
-
 // Safe to restyle. Temporary frame for routes that are linked from the header/footer but not built yet
 // (/gifting, /track, /about). Each page that uses it will be replaced on its own day.
+
+import Link from "next/link";
 
 type Props = { eyebrow: string; title: string; body: string };
 

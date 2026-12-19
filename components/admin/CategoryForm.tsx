@@ -1,6 +1,6 @@
-"use client";
-
 // Safe to restyle. Add/edit form for one category. Rules come from categoryInputSchema (shared with the API).
+
+"use client";
 
 import { useState, type FormEvent } from "react";
 import { Button, Field, FormNote } from "@/components/ui/Form";

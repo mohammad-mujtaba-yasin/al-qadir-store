@@ -106,6 +106,8 @@ export const couponRowSchema = z.object({
   is_active: z.boolean(),
   starts_at: timestamp.nullable(),
   ends_at: timestamp.nullable(),
+  usage_limit: z.number().int().nullable().optional(), // docs/migration-day8.sql
+  used_count: z.number().int().default(0),
   ...timestamps,
 });
 

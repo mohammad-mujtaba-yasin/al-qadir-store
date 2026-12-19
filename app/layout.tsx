@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Jost, Playfair_Display } from "next/font/google";
+import CartHost from "@/components/cart/CartHost";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import SiteChrome from "@/components/SiteChrome";
@@ -53,6 +54,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <SiteChrome>
           <Footer site={site} />
           <WhatsAppFloat contact={site.contact} />
+          <CartHost contact={site.contact} fees={site.fees} />
         </SiteChrome>
       </body>
     </html>

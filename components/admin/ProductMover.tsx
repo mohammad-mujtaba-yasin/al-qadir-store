@@ -1,6 +1,6 @@
-"use client";
-
 // Safe to restyle. Lists one category's products with a "Move to" picker (PATCH /api/admin/products/:id).
+
+"use client";
 
 import { useState } from "react";
 import type { AdminCategory } from "@/lib/admin-categories";

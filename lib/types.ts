@@ -76,3 +76,31 @@ export type HomeSection =
   | { kind: "products"; key: string; title: string; subtitle: string | null; link: HomeLink | null; products: Product[] }
   | { kind: "categories"; key: string; title: string; subtitle: string | null; categories: ShopCategory[] }
   | { kind: "banners"; key: string; title: string | null; banners: Banner[] };
+
+/** One priced cart line. Built on the server from the DB (lib/cart-pricing.ts), never from the browser. */
+export type CartLine = {
+  id: string;
+  slug: string;
+  name: string;
+  image_url: string | null;
+  size_label: string;
+  badge: string | null;
+  shape: "bottle" | "jar";
+  price: number;
+  mrp: number;
+  qty: number;
+  lineTotal: number;
+  stock: StockHint;
+};
+export type CouponResult = { code: string; ok: boolean; discount: number; message: string };
+/** The whole cart as the server prices it. `removed` = ids that are hidden, gone or sold out. */
+export type CartQuote = {
+  lines: CartLine[];
+  removed: string[];
+  subtotal: number;
+  discount: number;
+  shipping: number;
+  freeShippingGap: number;
+  total: number;
+  coupon: CouponResult | null;
+};

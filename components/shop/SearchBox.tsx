@@ -1,6 +1,6 @@
-"use client";
-
 // Safe to restyle. Search input that writes ?q= to the URL (debounced), so a search can be shared or reloaded.
+
+"use client";
 
 import { useEffect, useRef, useState } from "react";
 

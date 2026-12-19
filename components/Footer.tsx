@@ -1,3 +1,6 @@
+// Safe to restyle: classes and markup. Data: `site` from getSiteData (lib/site.ts), hrefs from lib/links.ts.
+// No Reveal here: framer-motion would load on every page just for the footer.
+
 import Link from "next/link";
 import {
   GIFTING_HREF,
@@ -10,9 +13,6 @@ import {
   whatsappUrl,
   type SiteData,
 } from "@/lib/links";
-
-// Safe to restyle: classes and markup. Data: `site` from getSiteData (lib/site.ts), hrefs from lib/links.ts.
-// No Reveal here: framer-motion would load on every page just for the footer.
 
 type Props = { site: SiteData };
 

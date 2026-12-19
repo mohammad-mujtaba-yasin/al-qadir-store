@@ -1,3 +1,5 @@
+// Safe to restyle: classes and markup. Keep the data, links and handlers as they are.
+
 "use client";
 
 import { useEffect, useState } from "react";

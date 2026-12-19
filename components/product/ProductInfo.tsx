@@ -1,10 +1,11 @@
 // Safe to restyle: classes and markup. Data arrives mapped (lib/products.ts) and contact from settings.
-// Ordering is by WhatsApp until the cart exists; never compute prices here.
+// The buy box (cart, wishlist, pincode) is the ProductActions client island; never compute prices here.
 
 import Link from "next/link";
+import ProductActions from "@/components/product/ProductActions";
 import Stars from "@/components/product/Stars";
 import { formatINR } from "@/lib/catalog";
-import { categoryHref, familyHref, whatsappUrl, type Contact } from "@/lib/links";
+import { categoryHref, familyHref, type Contact } from "@/lib/links";
 import type { ProductDetail } from "@/lib/types";
 
 type Props = { product: ProductDetail; contact: Contact };
@@ -81,19 +82,7 @@ export default function ProductInfo({ product, contact }: Props) {
         </ul>
       )}
 
-      <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-        <a
-          href={product.stock.state === "out" ? undefined : whatsappUrl({ ...contact, prefill: ask })}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-disabled={product.stock.state === "out" || undefined}
-          className={`rounded-full px-8 py-4 text-center font-medium transition-colors ${
-            product.stock.state === "out" ? "bg-card text-cream/40" : "bg-gold text-ink hover:bg-goldlight"
-          }`}
-        >
-          {product.stock.state === "out" ? "Out of stock" : "Order on WhatsApp"}
-        </a>
-      </div>
+      <ProductActions productId={product.id} stock={product.stock} contact={contact} orderText={ask} />
       <p className="mt-3 text-[13px] leading-5 text-cream/50">Prepaid or cash on delivery. We reply within 48 hours.</p>
 
       {product.description && (

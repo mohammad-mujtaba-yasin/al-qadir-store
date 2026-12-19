@@ -9,7 +9,9 @@ export const DEFAULT_PREFILL = "Hi, this is regarding an AL QADIR order.";
 
 export type Contact = { phone: string; whatsapp: string; prefill: string };
 export type NavCategory = { slug: string; name: string; size_label: string; badge: string | null; families: string[] };
-export type SiteData = { contact: Contact; categories: NavCategory[]; notes: string[] };
+/** Shipping fees (see lib/fees.ts); kept as a plain shape here so links.ts stays import-free. */
+export type SiteFees = { freeShippingThreshold: number; shippingFee: number; codFee: number };
+export type SiteData = { contact: Contact; fees: SiteFees; categories: NavCategory[]; notes: string[] };
 
 /** Digits only, always with the 91 country code: "+91 91759-31299" -> "919175931299". */
 export function toIndianDigits(raw: string | null | undefined): string | null {
@@ -31,6 +33,7 @@ export const productHref = (slug: string) => `/product/${encodeURIComponent(slug
 export const GIFTING_HREF = "/gifting";
 export const HELP_LINKS = [
   { href: "/account", label: "Account" },
+  { href: "/wishlist", label: "Wishlist" },
   { href: "/track", label: "Track order" },
   { href: "/about", label: "About" },
 ] as const;

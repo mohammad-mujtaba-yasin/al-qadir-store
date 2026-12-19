@@ -1,7 +1,7 @@
-"use client";
-
 // Safe to restyle. Loads every category from /api/admin/categories and reloads after each change.
 // Reorder = Up/Down, saved as explicit sort_order numbers (10, 20, 30...).
+
+"use client";
 
 import { useCallback, useEffect, useState } from "react";
 import CategoryForm from "@/components/admin/CategoryForm";

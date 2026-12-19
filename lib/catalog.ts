@@ -21,7 +21,7 @@ export function groupByCategory(products: Product[]): { category: Category; item
 }
 
 /** Bakhoor is sold by weight (50G), attar by volume (12ML). Used to pick the fallback artwork. */
-export const shapeFor = (category: Category): "bottle" | "jar" =>
+export const shapeFor = (category: Pick<Category, "size_label">): "bottle" | "jar" =>
   category.size_label.toUpperCase().endsWith("G") ? "jar" : "bottle";
 
 /** Shop search: every word of `query` must appear in the name, notes, family or category name. */

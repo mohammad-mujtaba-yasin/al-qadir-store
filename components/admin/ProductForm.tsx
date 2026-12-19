@@ -1,7 +1,7 @@
-"use client";
-
 // Safe to restyle. Add/edit form for one product. Rules come from productInputSchema (shared with the API).
 // Editing never sends sort_order (Up/Down owns it) or photos (the Photos panel owns them).
+
+"use client";
 
 import { useState, type FormEvent } from "react";
 import { Button, Field, FormNote } from "@/components/ui/Form";

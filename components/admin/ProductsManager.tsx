@@ -1,7 +1,7 @@
-"use client";
-
 // Safe to restyle. Loads every product from /api/admin/products and reloads after each change.
 // Filter by category on the phone; Up/Down saves explicit sort_order numbers (10, 20, 30...).
+
+"use client";
 
 import { useCallback, useEffect, useState } from "react";
 import ProductForm from "@/components/admin/ProductForm";

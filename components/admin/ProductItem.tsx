@@ -1,6 +1,6 @@
-"use client";
-
 // Safe to restyle. One product card: hide/show, Up/Down, quick stock, flags, edit, photos, delete.
+
+"use client";
 
 import Image from "next/image";
 import { useState } from "react";

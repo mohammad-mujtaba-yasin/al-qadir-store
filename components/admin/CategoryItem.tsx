@@ -1,6 +1,6 @@
-"use client";
-
 // Safe to restyle. One category card: show/hide, move up/down, photo upload, edit, delete, products.
+
+"use client";
 
 import Image from "next/image";
 import { useState, type ChangeEvent } from "react";
