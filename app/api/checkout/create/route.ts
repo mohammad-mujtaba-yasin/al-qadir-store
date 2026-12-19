@@ -19,7 +19,7 @@ const fail = (error: string, status = 400) => NextResponse.json({ ok: false, err
 // order to the signed-in user or the account that owns the email (created if needed), and saves an
 // UNCONFIRMED order. Next step: POST /api/checkout/cod/confirm, or Razorpay order + verify.
 export async function POST(request: NextRequest) {
-  if (!allow(`checkout:${clientIp(request)}`, 10)) return fail("Too many tries. Wait a minute and try again.", 429);
+  if (!(await allow(createServiceClient(), `checkout:${clientIp(request)}`, 10))) return fail("Too many tries. Wait a minute and try again.", 429);
   const input = checkoutSchema.safeParse(await request.json().catch(() => null));
   if (!input.success) {
     const issue = input.error.issues[0];

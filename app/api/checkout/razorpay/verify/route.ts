@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { razorpayVerifySchema } from "@/lib/checkout";
 import { loadOrder } from "@/lib/order-create";
 import { validCheckoutToken, validRazorpaySignature } from "@/lib/order-secrets";
-import { paymentMatches, toPaise } from "@/lib/razorpay";
+import { checkPayment, toPaise } from "@/lib/razorpay";
 import { createServiceClient } from "@/lib/supabase/service";
 
 export const runtime = "nodejs";
@@ -13,7 +13,8 @@ const fail = (error: string, status = 400) => NextResponse.json({ ok: false, err
 // POST /api/checkout/razorpay/verify { order_id, token, razorpay_order_id, razorpay_payment_id, razorpay_signature }
 // -> { ok, order_number }. Three checks before an order counts as paid:
 // 1. the Razorpay order id is the one saved on this order, 2. the signature matches (HMAC with the secret,
-// compared with timingSafeEqual), 3. Razorpay itself reports this payment for exactly the DB total.
+// compared with timingSafeEqual), 3. Razorpay reports this payment CAPTURED for exactly the DB total
+// (authorized only = 402, order stays unpaid; the webhook marks it paid once Razorpay captures it).
 // Then: payment_status paid + confirm_order() (stock + coupon). Any mismatch is a 400 and nothing changes.
 export async function POST(request: NextRequest) {
   const body = razorpayVerifySchema.safeParse(await request.json().catch(() => null));
@@ -36,9 +37,9 @@ export async function POST(request: NextRequest) {
 
     if (!order.razorpay_order_id || order.razorpay_order_id !== razorpay_order_id) return fail("Payment does not match this order.");
     if (!validRazorpaySignature(razorpay_order_id, razorpay_payment_id, razorpay_signature)) return fail("Payment could not be verified.");
-    if (!(await paymentMatches(razorpay_payment_id, razorpay_order_id, toPaise(order.total)))) {
-      return fail("Payment amount does not match the order.");
-    }
+    const decision = await checkPayment(razorpay_payment_id, razorpay_order_id, toPaise(order.total));
+    if (decision === "authorized") return fail("Payment is authorised but not captured yet. The order stays unpaid.", 402);
+    if (decision !== "captured") return fail("Payment amount does not match the order.");
 
     const paid = await db
       .from("orders")

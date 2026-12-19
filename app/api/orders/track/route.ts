@@ -19,7 +19,7 @@ const digits = (value: string) => value.replace(/\D/g, "").slice(-10);
 // Public order tracking for guests. The order number alone is not enough: the phone or email on the order
 // must match too. Wrong pairs get the same "not found" as a missing order. 10 tries a minute per visitor.
 export async function POST(request: NextRequest) {
-  if (!allow(`track:${clientIp(request)}`, 10)) {
+  if (!(await allow(createServiceClient(), `track:${clientIp(request)}`, 10))) {
     return NextResponse.json({ ok: false, error: "Too many tries. Wait a minute and try again." }, { status: 429 });
   }
   const body = bodySchema.safeParse(await request.json().catch(() => null));

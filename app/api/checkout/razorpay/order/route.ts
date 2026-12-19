@@ -32,6 +32,7 @@ export async function POST(request: NextRequest) {
         amount,
         currency: "INR",
         receipt: order.order_number,
+        payment_capture: true, // capture at once, so a paid order is "captured", never just "authorized"
         notes: { order_number: order.order_number },
       });
       razorpayOrderId = created.id;

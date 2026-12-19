@@ -24,7 +24,7 @@ const fail = (error: string, status = 400) => NextResponse.json({ ok: false, err
 export async function POST(request: NextRequest) {
   const session = await getSession();
   if (!session) return fail("Please sign in to write a review.", 401);
-  if (!allow(`review:${session.user.id}`, 5)) return fail("Too many reviews at once. Try again in a minute.", 429);
+  if (!(await allow(createServiceClient(), `review:${session.user.id}`, 5))) return fail("Too many reviews at once. Try again in a minute.", 429);
 
   const form = await request.clone().formData().catch(() => null);
   const fields = fieldsSchema.safeParse(Object.fromEntries(form ?? []));

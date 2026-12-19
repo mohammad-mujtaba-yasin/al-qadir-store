@@ -1,4 +1,5 @@
 import Razorpay from "razorpay";
+import { decidePayment, type PaymentDecision, type RazorpayPayment } from "@/lib/payment-decision";
 
 // Backend, Node runtime only: app/api/checkout/razorpay/** routes. Keys come from server env
 // (RAZORPAY_KEY_ID public id + RAZORPAY_KEY_SECRET, never sent to the browser). Test keys = test mode.
@@ -20,20 +21,16 @@ export const razorpayKeyId = () => process.env.RAZORPAY_KEY_ID ?? "";
 export const toPaise = (rupees: number) => Math.round(rupees * 100);
 
 /**
- * Asks Razorpay what was actually paid. Only "captured" or "authorized" payments for this Razorpay order
- * and exactly this amount count; anything else means the browser's claim does not match the DB total.
+ * Asks Razorpay what was actually paid for this payment id and applies decidePayment: "captured" = paid,
+ * "authorized" = held but not taken (order stays unpaid), anything else (other order, other amount, not INR,
+ * unknown payment) = "mismatch" / "failed".
  */
-export async function paymentMatches(paymentId: string, razorpayOrderId: string, amountPaise: number): Promise<boolean> {
+export async function checkPayment(paymentId: string, razorpayOrderId: string, amountPaise: number): Promise<PaymentDecision> {
   try {
     const payment = await razorpay().payments.fetch(paymentId);
-    return (
-      payment.order_id === razorpayOrderId &&
-      Number(payment.amount) === amountPaise &&
-      payment.currency === "INR" &&
-      (payment.status === "captured" || payment.status === "authorized")
-    );
+    return decidePayment(payment as RazorpayPayment, razorpayOrderId, amountPaise);
   } catch (error) {
     console.error("razorpay payments.fetch", error instanceof Error ? error.message : "failed");
-    return false;
+    return "mismatch";
   }
 }

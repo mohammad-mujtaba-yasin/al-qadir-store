@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 // used only to read the coupons table, which the public cannot read.
 export async function POST(request: NextRequest) {
   // The cart can carry a coupon code too, so it shares a (looser) per-visitor limit.
-  if (!allow(`quote:${clientIp(request)}`, 60)) {
+  if (!(await allow(createServiceClient(), `quote:${clientIp(request)}`, 60))) {
     return NextResponse.json({ ok: false, error: "Too many requests. Wait a minute and try again." }, { status: 429 });
   }
   const body = await request.json().catch(() => null);

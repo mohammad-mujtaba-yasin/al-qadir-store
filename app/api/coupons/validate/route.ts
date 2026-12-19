@@ -15,7 +15,7 @@ const bodySchema = z.object({ code: couponCodeSchema, items: z.array(z.unknown()
 // `ok` is about the request; `coupon.ok` says whether the code applies (with a plain message either way).
 // At most 20 checks a minute per visitor (429 after), so codes cannot be guessed in bulk.
 export async function POST(request: NextRequest) {
-  if (!allow(`coupon:${clientIp(request)}`, 20)) {
+  if (!(await allow(createServiceClient(), `coupon:${clientIp(request)}`, 20))) {
     return NextResponse.json({ ok: false, error: "Too many tries. Wait a minute and try again." }, { status: 429 });
   }
   const body = bodySchema.safeParse(await request.json().catch(() => null));
