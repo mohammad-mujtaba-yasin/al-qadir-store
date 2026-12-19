@@ -54,7 +54,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <SiteChrome>
           <Footer site={site} />
           <WhatsAppFloat contact={site.contact} />
-          <CartHost contact={site.contact} fees={site.fees} />
+          <CartHost fees={site.fees} />
         </SiteChrome>
       </body>
     </html>

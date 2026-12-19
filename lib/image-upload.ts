@@ -5,7 +5,7 @@ import sharp from "sharp";
 // Backend, used only by app/api/admin/**/image routes (Node runtime) with the service client passed in.
 // Every upload: JPG/PNG/WebP/AVIF under 2 MB -> WebP, max 1200 px wide -> <uuid>.webp in a public bucket.
 
-export type ImageBucket = "categories" | "products" | "banners";
+export type ImageBucket = "categories" | "products" | "banners" | "reviews";
 
 const MAX_BYTES = 2 * 1024 * 1024;
 const TYPES = ["image/jpeg", "image/png", "image/webp", "image/avif"];

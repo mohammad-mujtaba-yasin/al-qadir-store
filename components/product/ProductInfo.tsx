@@ -1,23 +1,22 @@
-// Safe to restyle: classes and markup. Data arrives mapped (lib/products.ts) and contact from settings.
+// Safe to restyle: classes and markup. Data arrives mapped (lib/products.ts).
 // The buy box (cart, wishlist, pincode) is the ProductActions client island; never compute prices here.
 
 import Link from "next/link";
 import ProductActions from "@/components/product/ProductActions";
 import Stars from "@/components/product/Stars";
 import { formatINR } from "@/lib/catalog";
-import { categoryHref, familyHref, type Contact } from "@/lib/links";
+import { categoryHref, familyHref } from "@/lib/links";
 import type { ProductDetail } from "@/lib/types";
 
-type Props = { product: ProductDetail; contact: Contact };
+type Props = { product: ProductDetail };
 
 const small = "text-[13px] uppercase leading-5 tracking-[0.14em]";
 const stockTone = { in: "text-cream/70", low: "text-goldlight", out: "text-cream/40" } as const;
 
-export default function ProductInfo({ product, contact }: Props) {
+export default function ProductInfo({ product }: Props) {
   const { category } = product;
   const facts = [category.size_label, category.badge].filter(Boolean).join(" | ");
   const off = product.mrp > product.price ? Math.round((1 - product.price / product.mrp) * 100) : 0;
-  const ask = `Hi, I would like to order ${product.name}${category.size_label ? ` (${category.size_label})` : ""}.`;
 
   return (
     <div className="min-w-0">
@@ -82,7 +81,7 @@ export default function ProductInfo({ product, contact }: Props) {
         </ul>
       )}
 
-      <ProductActions productId={product.id} stock={product.stock} contact={contact} orderText={ask} />
+      <ProductActions productId={product.id} stock={product.stock} />
       <p className="mt-3 text-[13px] leading-5 text-cream/50">Prepaid or cash on delivery. We reply within 48 hours.</p>
 
       {product.description && (

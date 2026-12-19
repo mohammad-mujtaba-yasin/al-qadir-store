@@ -23,6 +23,11 @@ export function toIndianDigits(raw: string | null | undefined): string | null {
 
 export const telLink = (digits: string) => `tel:+${digits}`;
 export const displayPhone = (digits: string) => `+91 ${digits.slice(2, 7)} ${digits.slice(7)}`;
+/**
+ * WhatsApp is SUPPORT ONLY, never ordering: the floating button, footer and menu support links, always with
+ * settings.whatsapp_prefill. Never put a product, price, cart, total or order id in the text.
+ * Orders go through /checkout only.
+ */
 export const whatsappUrl = ({ whatsapp, prefill }: Contact) =>
   `https://wa.me/${whatsapp}${prefill ? `?text=${encodeURIComponent(prefill)}` : ""}`;
 

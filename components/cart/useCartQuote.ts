@@ -9,9 +9,9 @@ import type { CartItem, CartQuote } from "@/lib/types";
 
 type State = { quote: CartQuote | null; loading: boolean; error: string };
 
-export function useCartQuote(items: CartItem[], code: string, active: boolean): State {
+export function useCartQuote(items: CartItem[], code: string, active: boolean, paymentMethod?: "prepaid" | "cod"): State {
   const [state, setState] = useState<State>({ quote: null, loading: false, error: "" });
-  const key = JSON.stringify(items) + code;
+  const key = JSON.stringify(items) + code + (paymentMethod ?? "");
 
   useEffect(() => {
     if (!active) return;
@@ -22,7 +22,7 @@ export function useCartQuote(items: CartItem[], code: string, active: boolean): 
         const res = await fetch("/api/cart/quote", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ items, code: code || undefined }),
+          body: JSON.stringify({ items, code: code || undefined, payment_method: paymentMethod }),
           signal: controller.signal,
         });
         const body = (await res.json()) as { ok: boolean; quote?: CartQuote; error?: string };

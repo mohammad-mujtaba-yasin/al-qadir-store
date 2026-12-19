@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import AddressCard from "@/components/account/AddressCard";
 import AddressForm from "@/components/account/AddressForm";
 import ProfileForm from "@/components/account/ProfileForm";
@@ -35,6 +36,12 @@ export default async function AccountPage() {
             {profile?.name || "Welcome"}
           </h1>
           <p className="mt-3 break-all text-cream/70">{email}</p>
+          <Link
+            href="/account/orders"
+            className="mt-6 inline-block rounded-full border border-gold/40 px-8 py-4 text-cream transition-colors hover:border-gold"
+          >
+            Your orders
+          </Link>
 
           <section className="mt-12 border-t border-gold/20 pt-8">
             <h2 className={h2}>Profile</h2>

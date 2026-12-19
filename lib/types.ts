@@ -101,6 +101,31 @@ export type CartQuote = {
   discount: number;
   shipping: number;
   freeShippingGap: number;
+  /** COD fee, only when the quote was asked for cash on delivery. */
+  codFee: number;
   total: number;
   coupon: CouponResult | null;
+};
+
+/** Orders as the customer sees them (lib/orders.ts maps DB rows). Track shows the same minus the address. */
+export type TimelineStep = { key: string; label: string; done: boolean; current: boolean };
+export type OrderItemView = { product_id: string | null; slug: string | null; name: string; qty: number; price: number; lineTotal: number };
+export type OrderView = {
+  order_number: string;
+  placed_at: string;
+  status: string;
+  status_label: string;
+  payment_method: "prepaid" | "cod";
+  payment_label: string;
+  items: OrderItemView[];
+  subtotal: number;
+  discount: number;
+  shipping_fee: number;
+  cod_fee: number;
+  total: number;
+  coupon_code: string | null;
+  timeline: TimelineStep[];
+  shipping: { courier: string | null; awb: string | null; tracking_url: string | null };
+  /** Owner view only; null on the public /track page. */
+  address: { name: string; phone: string; email: string; lines: string[] } | null;
 };

@@ -1,6 +1,6 @@
 // Applies a docs/migration-*.sql file through the Supabase Management API, only when its check says it is
 // missing. Reads SUPABASE_PROJECT_REF + SUPABASE_ACCESS_TOKEN from .env.local; never prints them.
-// Usage: node scripts/db-migrate.mjs day7|day8   (both migrations are additive and safe to re-run)
+// Usage: node scripts/db-migrate.mjs day7|day8|day9|day9b|day9b   (both migrations are additive and safe to re-run)
 import fs from "node:fs";
 const env = Object.fromEntries(
   fs.readFileSync(".env.local", "utf8").replace(/^﻿/, "").split(/\r?\n/)
@@ -19,6 +19,15 @@ const CHECKS = {
     exists(select 1 from information_schema.columns where table_schema='public' and table_name='coupons' and column_name='usage_limit') as coupon_usage_limit,
     exists(select 1 from information_schema.columns where table_schema='public' and table_name='orders' and column_name='coupon_code') as order_coupon_code,
     exists(select 1 from pg_policies where tablename='wishlist' and policyname='Users manage own wishlist') as wishlist_policy`,
+  day9: `select
+    exists(select 1 from information_schema.columns where table_schema='public' and table_name='orders' and column_name='confirmed_at') as order_confirmed_at,
+    exists(select 1 from pg_proc where proname='confirm_order') as confirm_order_fn,
+    not coalesce((select has_function_privilege('anon', 'public.confirm_order(uuid)', 'execute')
+      where exists(select 1 from pg_proc where proname='confirm_order')), true) as anon_cannot_confirm`,
+  day9b: `select
+    exists(select 1 from pg_proc where proname='find_user_by_email') as find_user_fn,
+    exists(select 1 from pg_trigger where tgname='lock_profile_email') as profile_email_locked,
+    not has_table_privilege('authenticated', 'public.reviews', 'insert') as no_direct_review_insert`,
 };
 
 async function query(sql) {
@@ -34,7 +43,7 @@ async function query(sql) {
 
 (async () => {
   const name = process.argv[2];
-  if (!CHECKS[name]) return console.log("usage: node scripts/db-migrate.mjs day7|day8");
+  if (!CHECKS[name]) return console.log("usage: node scripts/db-migrate.mjs day7|day8|day9|day9b");
   if (!ref || !token) {
     console.log("No SUPABASE_PROJECT_REF / SUPABASE_ACCESS_TOKEN. Run it by hand: Supabase > SQL Editor > New query >");
     return console.log(`paste docs/migration-${name}.sql > Run.`);

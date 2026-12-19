@@ -3,7 +3,7 @@ import { z } from "zod";
 import { parseCart } from "@/lib/cart";
 import { shapeFor } from "@/lib/catalog";
 import { checkCoupon } from "@/lib/coupons";
-import { freeShippingGap, shippingFor } from "@/lib/fees";
+import { freeShippingGap, shippingForCart, type ShippingRule } from "@/lib/fees";
 import { stockHint } from "@/lib/products";
 import { getFees } from "@/lib/site";
 import { createPublicClient } from "@/lib/supabase/client";
@@ -21,15 +21,23 @@ const rowSchema = z.object({
   mrp: z.number().int(),
   images: z.array(z.string()),
   stock_qty: z.number().int(),
+  is_free_shipping: z.boolean(),
+  shipping_fee_override: z.number().int().nullable(),
   category: z.object({ name: z.string(), size_label: z.string(), badge: z.string().nullable() }),
 });
 
-const COLUMNS = "id, slug, name, price, mrp, images, stock_qty, category:categories!inner(name, size_label, badge)";
+const COLUMNS =
+  "id, slug, name, price, mrp, images, stock_qty, is_free_shipping, shipping_fee_override, " +
+  "category:categories!inner(name, size_label, badge)";
 
-/** Untrusted body ({ items, code? }) -> server-priced quote. `couponDb` is the service client (coupons). */
+/**
+ * Untrusted body ({ items, code?, payment_method? }) -> server-priced quote. `couponDb` is the service client
+ * (coupons). payment_method "cod" adds the COD fee from settings; anything else adds none.
+ */
 export async function quoteCart(body: unknown, couponDb: SupabaseClient | null): Promise<CartQuote> {
   const items = parseCart((body as { items?: unknown })?.items);
   const rawCode = (body as { code?: unknown })?.code;
+  const cod = (body as { payment_method?: unknown })?.payment_method === "cod";
   const fees = await getFees();
 
   const db = createPublicClient();
@@ -47,6 +55,7 @@ export async function quoteCart(body: unknown, couponDb: SupabaseClient | null):
   }
 
   const lines: CartLine[] = [];
+  const rules: ShippingRule[] = [];
   const removed: string[] = [];
   for (const item of items) {
     const row = found.get(item.id);
@@ -55,6 +64,7 @@ export async function quoteCart(body: unknown, couponDb: SupabaseClient | null):
       continue;
     }
     const qty = Math.min(item.qty, row.stock_qty);
+    rules.push({ free: row.is_free_shipping, override: row.shipping_fee_override });
     lines.push({
       id: row.id,
       slug: row.slug,
@@ -79,7 +89,9 @@ export async function quoteCart(body: unknown, couponDb: SupabaseClient | null):
   const discount = coupon?.ok ? coupon.discount : 0;
   // Free shipping is judged on the amount actually paid for products (after the coupon).
   const afterDiscount = subtotal - discount;
-  const shipping = shippingFor(afterDiscount, fees);
+  const shipping = shippingForCart(afterDiscount, rules, fees);
+  const allFree = rules.length > 0 && rules.every((rule) => rule.free);
+  const codFee = cod && subtotal > 0 ? fees.codFee : 0;
 
   return {
     lines,
@@ -87,8 +99,9 @@ export async function quoteCart(body: unknown, couponDb: SupabaseClient | null):
     subtotal,
     discount,
     shipping,
-    freeShippingGap: subtotal > 0 ? freeShippingGap(afterDiscount, fees) : fees.freeShippingThreshold,
-    total: afterDiscount + shipping,
+    freeShippingGap: allFree ? 0 : subtotal > 0 ? freeShippingGap(afterDiscount, fees) : fees.freeShippingThreshold,
+    codFee,
+    total: afterDiscount + shipping + codFee,
     coupon,
   };
 }

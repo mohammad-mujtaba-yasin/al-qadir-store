@@ -6,13 +6,13 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { useDrawerOpen } from "@/lib/cart-store";
-import type { Contact, SiteFees } from "@/lib/links";
+import type { SiteFees } from "@/lib/links";
 
 const CartDrawer = dynamic(() => import("@/components/cart/CartDrawer"), { ssr: false });
 
-type Props = { contact: Contact; fees: SiteFees };
+type Props = { fees: SiteFees };
 
-export default function CartHost({ contact, fees }: Props) {
+export default function CartHost({ fees }: Props) {
   const open = useDrawerOpen();
   const [opened, setOpened] = useState(false);
 
@@ -20,5 +20,5 @@ export default function CartHost({ contact, fees }: Props) {
     if (open) setOpened(true);
   }, [open]);
 
-  return opened ? <CartDrawer open={open} contact={contact} fees={fees} /> : null;
+  return opened ? <CartDrawer open={open} fees={fees} /> : null;
 }

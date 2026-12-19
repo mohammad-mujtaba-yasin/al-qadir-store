@@ -23,3 +23,17 @@ export function shippingFor(subtotal: number, fees: Fees): number {
 export function freeShippingGap(subtotal: number, fees: Fees): number {
   return Math.max(0, fees.freeShippingThreshold - subtotal);
 }
+
+/** What each product says about shipping (products.is_free_shipping / products.shipping_fee_override). */
+export type ShippingRule = { free: boolean; override: number | null };
+
+/**
+ * Shipping for a whole cart. Free when the amount paid for products reaches the threshold, or when every
+ * product ships free. Otherwise the highest fee among the products that do not ship free, where a product's
+ * own override replaces the standard fee. One parcel, so one fee.
+ */
+export function shippingForCart(paid: number, rules: ShippingRule[], fees: Fees): number {
+  const charged = rules.filter((rule) => !rule.free);
+  if (paid <= 0 || charged.length === 0 || paid >= fees.freeShippingThreshold) return 0;
+  return Math.max(...charged.map((rule) => rule.override ?? fees.shippingFee));
+}

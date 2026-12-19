@@ -1,6 +1,6 @@
 // Safe to restyle: classes and markup. The slide-in cart on every page (loaded on first open by CartHost).
-// Lines and totals come from the server quote; until checkout opens (Day9) the order goes out on WhatsApp
-// with the server-priced summary. Slides with transform only; Escape and the backdrop close it.
+// Lines and totals come from the server quote; Checkout goes to /checkout (the only way to order).
+// WhatsApp is support only and never carries a cart, price or order. Slides with transform only.
 
 "use client";
 
@@ -10,19 +10,11 @@ import CartLineRow from "@/components/cart/CartLineRow";
 import CartSummary, { FreeShippingBar } from "@/components/cart/CartSummary";
 import { useCartQuote } from "@/components/cart/useCartQuote";
 import { cart, useCartItems, useCoupon } from "@/lib/cart-store";
-import { formatINR } from "@/lib/catalog";
-import { whatsappUrl, type Contact, type SiteFees } from "@/lib/links";
-import type { CartQuote } from "@/lib/types";
+import type { SiteFees } from "@/lib/links";
 
-type Props = { open: boolean; contact: Contact; fees: SiteFees };
+type Props = { open: boolean; fees: SiteFees };
 
-function orderText(quote: CartQuote): string {
-  const lines = quote.lines.map((l) => `${l.qty} x ${l.name} (${l.size_label}) = ${formatINR(l.lineTotal)}`);
-  const coupon = quote.coupon?.ok ? [`Coupon ${quote.coupon.code}: -${formatINR(quote.discount)}`] : [];
-  return ["Hi, I would like to order:", ...lines, ...coupon, `Total: ${formatINR(quote.total)}`].join("\n");
-}
-
-export default function CartDrawer({ open, contact, fees }: Props) {
+export default function CartDrawer({ open, fees }: Props) {
   const items = useCartItems();
   const code = useCoupon();
   const { quote, loading, error } = useCartQuote(items, code, open);
@@ -93,15 +85,14 @@ export default function CartDrawer({ open, contact, fees }: Props) {
         {!empty && quote && quote.lines.length > 0 && (
           <div className="space-y-4 border-t border-gold/20 px-5 py-5">
             <CartSummary quote={quote} fees={fees} code={code} />
-            <a
-              href={whatsappUrl({ ...contact, prefill: orderText(quote) })}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/checkout"
+              onClick={cart.close}
               className="block rounded-full bg-gold px-8 py-4 text-center font-medium text-ink hover:bg-goldlight"
             >
-              Order on WhatsApp
-            </a>
-            <p className="text-center text-[13px] leading-5 text-cream/50">Online checkout opens soon.</p>
+              Checkout
+            </Link>
+            <p className="text-center text-[13px] leading-5 text-cream/50">Choose how to pay at checkout.</p>
           </div>
         )}
       </aside>

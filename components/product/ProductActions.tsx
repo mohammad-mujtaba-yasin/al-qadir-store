@@ -1,18 +1,20 @@
-// Safe to restyle: classes and markup. Buy box on the product page: add to cart, wishlist heart, WhatsApp
-// order and the pincode delivery estimate. The cart keeps only the product id; prices come from the server.
+// Safe to restyle: classes and markup. Buy box on the product page: Add to cart, Buy now (-> /checkout),
+// wishlist heart and the pincode delivery estimate. The cart keeps only the product id; prices come from the server.
+// Ordering happens only through checkout. WhatsApp is support only (floating button / footer), never orders.
 
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { cart } from "@/lib/cart-store";
-import { whatsappUrl, type Contact } from "@/lib/links";
 import { deliveryEstimate, isPincode } from "@/lib/pincode";
 import type { StockHint } from "@/lib/types";
 import { useIsWished, wishlist } from "@/lib/wishlist-store";
 
-type Props = { productId: string; stock: StockHint; contact: Contact; orderText: string };
+type Props = { productId: string; stock: StockHint };
 
-export default function ProductActions({ productId, stock, contact, orderText }: Props) {
+export default function ProductActions({ productId, stock }: Props) {
+  const router = useRouter();
   const wished = useIsWished(productId);
   const [pincode, setPincode] = useState("");
   const [estimate, setEstimate] = useState<ReturnType<typeof deliveryEstimate> | "invalid">(null);
@@ -47,14 +49,13 @@ export default function ProductActions({ productId, stock, contact, orderText }:
         </button>
       </div>
       {!soldOut && (
-        <a
-          href={whatsappUrl({ ...contact, prefill: orderText })}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block rounded-full border border-gold/40 px-8 py-4 text-center text-cream transition-colors hover:border-gold"
+        <button
+          type="button"
+          onClick={() => (cart.add(productId), router.push("/checkout"))}
+          className="block w-full rounded-full border border-gold/40 px-8 py-4 text-center text-cream transition-colors hover:border-gold"
         >
-          Order on WhatsApp
-        </a>
+          Buy now
+        </button>
       )}
 
       <form onSubmit={check} className="rounded-2xl border border-gold/10 bg-card p-5">

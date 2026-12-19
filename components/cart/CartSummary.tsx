@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, type KeyboardEvent } from "react";
 import { cart } from "@/lib/cart-store";
 import { formatINR } from "@/lib/catalog";
 import type { SiteFees } from "@/lib/links";
@@ -32,28 +32,32 @@ export function FreeShippingBar({ quote, fees }: { quote: CartQuote; fees: SiteF
 
 export default function CartSummary({ quote, fees, code }: Props) {
   const [text, setText] = useState(code);
-  const apply = (event: FormEvent) => {
+  // Not a <form>: this box also sits inside the checkout form, and Apply must never place the order.
+  const apply = () => cart.setCoupon(text);
+  const onKey = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key !== "Enter") return;
     event.preventDefault();
-    cart.setCoupon(text);
+    apply();
   };
 
   return (
     <div className="space-y-4">
-      <form onSubmit={apply} className="flex gap-2">
+      <div className="flex gap-2">
         <label className="min-w-0 flex-1">
           <span className="sr-only">Coupon code</span>
           <input
             value={text}
+            onKeyDown={onKey}
             onChange={(event) => setText(event.target.value.toUpperCase())}
             maxLength={20}
             placeholder="Coupon code"
             className="w-full rounded-full border border-gold/20 bg-ink px-4 py-3 text-base uppercase text-cream placeholder:normal-case placeholder:text-cream/30 focus:border-gold focus:outline-none"
           />
         </label>
-        <button type="submit" className="rounded-full border border-gold/40 px-5 text-[13px] uppercase tracking-[0.14em] text-gold hover:border-gold">
+        <button type="button" onClick={apply} className="rounded-full border border-gold/40 px-5 text-[13px] uppercase tracking-[0.14em] text-gold hover:border-gold">
           Apply
         </button>
-      </form>
+      </div>
       {quote.coupon && (
         <p role="status" className={`text-[13px] leading-5 ${quote.coupon.ok ? "text-gold" : "text-goldlight"}`}>
           {quote.coupon.message}
@@ -80,6 +84,12 @@ export default function CartSummary({ quote, fees, code }: Props) {
           <dt>Shipping</dt>
           <dd>{quote.shipping === 0 ? "Free" : formatINR(quote.shipping)}</dd>
         </div>
+        {quote.codFee > 0 && (
+          <div className={row}>
+            <dt>Cash on delivery fee</dt>
+            <dd>{formatINR(quote.codFee)}</dd>
+          </div>
+        )}
         <div className={`${row} border-t border-gold/20 pt-3 text-cream`}>
           <dt className="font-serif text-xl font-semibold">Total</dt>
           <dd className="font-serif text-xl font-semibold">{formatINR(quote.total)}</dd>

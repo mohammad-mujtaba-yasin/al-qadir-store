@@ -9,7 +9,6 @@ import ProductGrid from "@/components/shop/ProductGrid";
 import { categoryHref } from "@/lib/links";
 import { getActiveProductSlugs, getProductDetail } from "@/lib/products";
 import { getShop } from "@/lib/shop";
-import { getSiteData } from "@/lib/site";
 
 // Static per product, refreshed every hour and right after an admin save. Only active products in
 // active categories render; a hidden product (or one added later) is handled on first visit.
@@ -33,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductPage({ params }: Props) {
   const slug = (await params).slug;
-  const [found, site, shop] = await Promise.all([getProductDetail(slug), getSiteData(), getShop()]);
+  const [found, shop] = await Promise.all([getProductDetail(slug), getShop()]);
   if (!found) notFound();
   const { product, related } = found;
 
@@ -52,7 +51,7 @@ export default async function ProductPage({ params }: Props) {
 
       <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-16">
         <ProductGallery product={product} />
-        <ProductInfo product={product} contact={site.contact} />
+        <ProductInfo product={product} />
       </div>
 
       <div className="mt-16 space-y-16 md:mt-24 md:space-y-24">
