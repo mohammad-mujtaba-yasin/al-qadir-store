@@ -21,14 +21,14 @@ export default async function AboutPage() {
 
   return (
     <main className="mx-auto max-w-4xl px-5 py-16 md:px-8 md:py-24">
-      <p className="text-[13px] uppercase leading-5 tracking-[0.14em] text-gold">AL QADIR</p>
-      <h1 className="mt-4 font-serif text-[40px] font-bold leading-[48px] tracking-[-0.01em] text-cream">{page.title}</h1>
-      {page.intro && <p className="mt-3 max-w-xl text-cream/70">{page.intro}</p>}
+      <p className="eyebrow">AL QADIR</p>
+      <h1 className="mt-4 h1">{page.title}</h1>
+      {page.intro && <p className="mt-3 max-w-xl text-floral/70">{page.intro}</p>}
       <div className="mt-12 space-y-10">
         {page.sections.map((section) => (
-          <section key={section.key} className="border-t border-gold/20 pt-8">
-            <h2 className="font-serif text-[28px] font-semibold leading-9 text-cream">{section.heading}</h2>
-            <p className="mt-3 whitespace-pre-line text-cream/70">{section.body}</p>
+          <section key={section.key} className="border-t border-bone/20 pt-8">
+            <h2 className="h2">{section.heading}</h2>
+            <p className="mt-3 whitespace-pre-line text-floral/70">{section.body}</p>
           </section>
         ))}
       </div>

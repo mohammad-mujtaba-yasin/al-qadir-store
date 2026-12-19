@@ -19,7 +19,7 @@ export default function ProductImage({ src, alt, shape, sizes, priority = false 
   if (!src || failed) {
     return (
       <div role="img" aria-label={alt} className="flex h-full w-full items-center justify-center">
-        <BottleMark shape={shape} className="h-1/2 w-auto text-gold/70" />
+        <BottleMark shape={shape} className="h-1/2 w-auto text-bone/70" />
       </div>
     );
   }
@@ -31,7 +31,7 @@ export default function ProductImage({ src, alt, shape, sizes, priority = false 
       fill
       sizes={sizes}
       priority={priority}
-      className="object-cover transition-transform duration-700 ease-out motion-safe:[@media(hover:hover)]:group-hover:scale-[1.03]"
+      className="object-cover"
       onError={() => setFailed(true)}
     />
   );

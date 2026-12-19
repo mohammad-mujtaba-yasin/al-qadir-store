@@ -11,13 +11,13 @@ export default function AuthShell({ eyebrow, title, intro, children, footer }: P
       <section className="relative overflow-hidden">
         <div className="bg-pattern absolute inset-0 opacity-5" aria-hidden="true" />
         <div className="relative mx-auto max-w-md px-5 py-16 md:py-24">
-          <p className="text-[13px] uppercase leading-5 tracking-[0.14em] text-gold">{eyebrow}</p>
-          <h1 className="mt-4 font-serif text-[40px] font-bold leading-[48px] tracking-[-0.01em] text-cream">
+          <p className="eyebrow">{eyebrow}</p>
+          <h1 className="mt-4 h1">
             {title}
           </h1>
-          <p className="mt-3 text-cream/70">{intro}</p>
-          <div className="mt-8 rounded-2xl border border-gold/10 bg-card/25 p-5 md:p-8">{children}</div>
-          <div className="mt-6 border-t border-gold/20 pt-6 text-cream/70">{footer}</div>
+          <p className="mt-3 text-floral/70">{intro}</p>
+          <div className="mt-8 surface">{children}</div>
+          <div className="mt-6 border-t border-bone/20 pt-6 text-floral/70">{footer}</div>
         </div>
       </section>
     </main>

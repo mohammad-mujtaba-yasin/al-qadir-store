@@ -7,7 +7,7 @@ import { categoryHref, familyHref, GIFTING_HREF, type SiteData } from "@/lib/lin
 type Props = { site: SiteData };
 
 const small = "text-[13px] uppercase leading-5 tracking-[0.14em]";
-const item = "text-cream/70 transition-colors hover:text-gold";
+const item = "text-floral/70 transition-colors hover:text-bone";
 const column = "min-w-0 flex-1";
 
 /**
@@ -18,32 +18,32 @@ const column = "min-w-0 flex-1";
 export default function MegaMenu({ site }: Props) {
   return (
     <div className="group flex h-full items-center">
-      <Link href="/shop" aria-haspopup="true" className="nav-link h-full group-has-[:focus-visible]:text-gold">
+      <Link href="/shop" aria-haspopup="true" className="nav-link h-full group-has-[:focus-visible]:text-bone">
         Shop
         <svg viewBox="0 0 12 12" className="ml-2 h-2.5 w-2.5 transition-transform duration-300 group-hover:rotate-180" fill="none" stroke="currentColor" aria-hidden="true">
           <path d="M2 4.5 6 8l4-3.5" />
         </svg>
       </Link>
 
-      <div className="glass-drawer invisible absolute inset-x-0 top-full translate-y-2 border-b border-gold/15 opacity-0 transition-[opacity,transform,visibility] duration-300 group-has-[:focus-visible]:visible group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+      <div className="glass-drawer invisible absolute inset-x-0 top-full translate-y-2 border-b border-bone/15 opacity-0 transition-[opacity,transform,visibility] duration-300 group-has-[:focus-visible]:visible group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
         <div className="container-lux flex gap-6 py-14 xl:gap-10">
-          <div className="w-64 shrink-0 border-r border-gold/15 pr-8 xl:w-80 xl:pr-10">
+          <div className="w-64 shrink-0 border-r border-bone/15 pr-8 xl:w-80 xl:pr-10">
             <p className="ornament eyebrow">
               <span>AL QADIR</span>
             </p>
-            <p className="mt-4 font-serif text-[28px] font-semibold leading-9 text-cream">Wear Royalty</p>
+            <p className="mt-4 h2">Wear Royalty</p>
             <p className="text-muted mt-3">Pure, alcohol-free attar and bakhoor. Every scent under 1000.</p>
-            <Link href="/shop" className="btn-ghost mt-8 px-6 py-3 text-[13px] uppercase tracking-[0.14em]">
+            <Link href="/shop" className="btn-outline mt-8 px-6 py-3 text-[13px] uppercase tracking-[0.14em]">
               Shop all
             </Link>
           </div>
 
           {site.categories.map((category) => (
             <div key={category.slug} className={column}>
-              <Link href={categoryHref(category.slug)} className="font-serif text-xl font-semibold text-cream hover:text-gold">
+              <Link href={categoryHref(category.slug)} className="font-display text-xl font-semibold text-floral hover:text-bone">
                 {category.name}
               </Link>
-              <p className={`${small} mt-2 text-gold`}>
+              <p className={`${small} mt-2 text-bone`}>
                 {[category.size_label, category.badge].filter(Boolean).join(" | ")}
               </p>
               <ul className="mt-6 space-y-3">
@@ -64,7 +64,7 @@ export default function MegaMenu({ site }: Props) {
           ))}
 
           <div className={column}>
-            <Link href={GIFTING_HREF} className="font-serif text-xl font-semibold text-cream hover:text-gold">
+            <Link href={GIFTING_HREF} className="font-display text-xl font-semibold text-floral hover:text-bone">
               Gifting
             </Link>
             <p className="text-muted mt-6">Attar and bakhoor for Eid, weddings and thank-yous.</p>
@@ -72,7 +72,7 @@ export default function MegaMenu({ site }: Props) {
 
           {site.notes.length > 0 && (
             <div className={column}>
-              <p className="font-serif text-xl font-semibold text-cream">Shop by Notes</p>
+              <p className="font-display text-xl font-semibold text-floral">Shop by Notes</p>
               <ul className="mt-6 space-y-3">
                 {site.notes.map((family) => (
                   <li key={family}>

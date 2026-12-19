@@ -40,7 +40,7 @@ export default function ReviewForm({ productId, name }: Props) {
   return (
     <form onSubmit={submit} className="space-y-4">
       <fieldset>
-        <legend className="text-[13px] uppercase leading-5 tracking-[0.14em] text-gold">Your rating for {name}</legend>
+        <legend className="eyebrow">Your rating for {name}</legend>
         <div className="mt-2 flex gap-2">
           {[1, 2, 3, 4, 5].map((n) => (
             <button
@@ -49,18 +49,18 @@ export default function ReviewForm({ productId, name }: Props) {
               aria-pressed={rating === n}
               aria-label={`${n} of 5`}
               onClick={() => setRating(n)}
-              className={`h-10 w-10 rounded-full border text-[13px] ${n <= rating ? "border-gold bg-cream text-ink" : "border-gold/30 text-cream/60"}`}
+              className={`h-10 w-10 rounded-full border text-[13px] ${n <= rating ? "border-bone bg-floral text-smoke" : "border-bone/30 text-floral/60"}`}
             >
               {n}
             </button>
           ))}
         </div>
       </fieldset>
-      <input name="title" maxLength={120} placeholder="Title (optional)" className="w-full rounded-2xl border border-gold/20 bg-ink px-4 py-3 text-base text-cream placeholder:text-cream/30 focus:border-gold focus:outline-none" />
-      <textarea name="comment" rows={3} maxLength={2000} placeholder="What did you love?" className="w-full rounded-2xl border border-gold/20 bg-ink px-4 py-3 text-base text-cream placeholder:text-cream/30 focus:border-gold focus:outline-none" />
-      <label className="block text-[13px] text-cream/60">
+      <input name="title" maxLength={120} placeholder="Title (optional)" className="w-full rounded-2xl border border-bone/20 bg-floral/[0.06] px-4 py-3 text-base text-floral placeholder:text-bone/50 focus:border-bone/60 focus:outline-none" />
+      <textarea name="comment" rows={3} maxLength={2000} placeholder="What did you love?" className="w-full rounded-2xl border border-bone/20 bg-floral/[0.06] px-4 py-3 text-base text-floral placeholder:text-bone/50 focus:border-bone/60 focus:outline-none" />
+      <label className="block text-[13px] text-floral/60">
         Photo (optional, JPG, PNG, WebP or AVIF, under 2 MB)
-        <input name="file" type="file" accept="image/jpeg,image/png,image/webp,image/avif" className="mt-2 block w-full text-cream/70" />
+        <input name="file" type="file" accept="image/jpeg,image/png,image/webp,image/avif" className="mt-2 block w-full text-floral/70" />
       </label>
       <FormNote tone={note?.tone ?? "info"}>{note?.text}</FormNote>
       <Button type="submit" pending={pending}>

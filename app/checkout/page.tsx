@@ -34,10 +34,10 @@ export default async function CheckoutPage() {
   }
 
   return (
-    <main className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
-      <p className="text-[13px] uppercase leading-5 tracking-[0.14em] text-gold">Secure checkout</p>
-      <h1 className="mt-4 font-serif text-[40px] font-bold leading-[48px] tracking-[-0.01em] text-cream">Checkout</h1>
-      <p className="mt-3 max-w-md text-cream/70">
+    <main className="container-lux section">
+      <p className="eyebrow">Secure checkout</p>
+      <h1 className="mt-4 h1">Checkout</h1>
+      <p className="mt-3 max-w-md text-floral/70">
         {session ? "Signed in. Your order will appear in your account." : "No account needed. We link the order to your email."}
       </p>
       <CheckoutForm defaults={defaults} addresses={addresses} razorpay={razorpayEnabled()} fees={fees} />

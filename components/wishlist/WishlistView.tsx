@@ -43,12 +43,12 @@ export default function WishlistView() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
 
-  if (lines === null) return <p className="mt-10 text-cream/60">Loading your wishlist</p>;
+  if (lines === null) return <p className="mt-10 text-floral/60">Loading your wishlist</p>;
   if (lines.length === 0) {
     return (
-      <div className="mt-10 rounded-2xl border border-gold/20 bg-card/25 p-5 md:p-8">
-        <p className="text-cream/70">Nothing saved yet. Tap the heart on any fragrance to keep it here.</p>
-        <Link href="/shop" className="mt-6 inline-block rounded-full bg-cream px-8 py-4 font-medium text-ink hover:bg-bone">
+      <div className="mt-10 surface">
+        <p className="text-floral/70">Nothing saved yet. Tap the heart on any fragrance to keep it here.</p>
+        <Link href="/shop" className="mt-6 btn-primary">
           Shop the collection
         </Link>
       </div>
@@ -58,24 +58,24 @@ export default function WishlistView() {
   return (
     <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-10 lg:grid-cols-4">
       {lines.map((line) => (
-        <li key={line.id} className="flex min-w-0 flex-col">
-          <Link href={productHref(line.slug)} className="relative block aspect-[4/5] overflow-hidden rounded-2xl border border-gold/15 bg-card/20">
+        <li key={line.id} className="card-glass lift flex min-w-0 flex-col p-2 pb-4 [&>:not(:first-child)]:px-2" data-reveal>
+          <Link href={productHref(line.slug)} className="fx-img relative block aspect-[4/5] overflow-hidden rounded-[18px] border border-bone/15 bg-olive/25">
             {productPhoto(line.slug, line.image_url) ? (
               <Image src={productPhoto(line.slug, line.image_url) ?? ""} alt={line.name} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover" />
             ) : (
-              <BottleMark shape={line.shape} className="mx-auto h-full w-1/2 text-gold/70" />
+              <BottleMark shape={line.shape} className="mx-auto h-full w-1/2 text-bone/70" />
             )}
           </Link>
-          <p className="mt-4 text-[13px] uppercase leading-5 tracking-[0.14em] text-gold">{line.size_label}</p>
-          <Link href={productHref(line.slug)} className="break-words font-serif text-xl font-semibold leading-7 text-cream hover:text-goldlight">
+          <p className="mt-4 eyebrow">{line.size_label}</p>
+          <Link href={productHref(line.slug)} className="break-words font-display text-xl font-semibold leading-7 text-floral hover:text-floral">
             {line.name}
           </Link>
-          <p className="mt-2 text-cream">{formatINR(line.price)}</p>
+          <p className="mt-2 text-floral">{formatINR(line.price)}</p>
           <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-[13px] uppercase tracking-[0.14em]">
-            <button type="button" onClick={() => (cart.add(line.id), cart.open())} className="text-gold hover:text-goldlight">
+            <button type="button" onClick={() => (cart.add(line.id), cart.open())} className="text-bone hover:text-floral">
               Add to cart
             </button>
-            <button type="button" onClick={() => void wishlist.toggle(line.id)} className="text-cream/50 hover:text-cream">
+            <button type="button" onClick={() => void wishlist.toggle(line.id)} className="text-floral/50 hover:text-floral">
               Remove
             </button>
           </div>

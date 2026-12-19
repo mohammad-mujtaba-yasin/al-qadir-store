@@ -21,7 +21,7 @@ export default function Bottle3D({ frames = [], alt, className }: Props) {
 
   if (lowEnd || frames.length === 0) {
     return (
-      <div className={`flex items-center justify-center text-gold ${className ?? ""}`} role="img" aria-label={alt}>
+      <div className={`flex items-center justify-center text-bone ${className ?? ""}`} role="img" aria-label={alt}>
         <BottleMark className="h-3/4 w-auto" />
       </div>
     );

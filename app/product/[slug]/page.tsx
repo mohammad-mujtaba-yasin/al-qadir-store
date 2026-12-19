@@ -39,20 +39,26 @@ export default async function ProductPage({ params }: Props) {
   const { product, related } = found;
 
   return (
-    <main className="mx-auto max-w-7xl px-5 py-10 md:px-8 md:py-16">
+    <main className="container-lux relative isolate py-10 md:py-16">
+      {/* Ghost of the product's own name behind the page (7% Bone), drifting on desktop. */}
+      <div className="pointer-events-none absolute inset-x-0 top-40 -z-10 overflow-hidden md:top-24" aria-hidden="true">
+        <span className="ghost-word block [font-size:clamp(5rem,20vw,16rem)]" data-drift="70">
+          {product.name}
+        </span>
+      </div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdText(productJsonLd(product, `${siteUrl()}${productHref(product.slug)}`)) }}
       />
-      <nav aria-label="Breadcrumb" className="break-words text-[13px] leading-5 text-cream/50">
-        <Link href="/shop" className="hover:text-gold">
+      <nav aria-label="Breadcrumb" className="break-words text-[11px] font-medium uppercase leading-5 tracking-[0.2em] text-bone/70">
+        <Link href="/shop" className="inline-flex min-h-11 items-center hover:text-floral">
           Shop
         </Link>{" "}
         /{" "}
-        <Link href={categoryHref(product.category.slug)} className="hover:text-gold">
+        <Link href={categoryHref(product.category.slug)} className="inline-flex min-h-11 items-center hover:text-floral">
           {product.category.name}
         </Link>{" "}
-        / <span className="text-cream/80">{product.name}</span>
+        / <span className="text-floral/80">{product.name}</span>
       </nav>
 
       <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-16">
@@ -64,8 +70,8 @@ export default async function ProductPage({ params }: Props) {
         <ReviewList reviews={product.reviews} ratingAvg={product.rating_avg} ratingCount={product.rating_count} />
 
         {related.length > 0 && (
-          <section aria-labelledby="related" className="border-t border-gold/20 pt-10">
-            <h2 id="related" className="font-serif text-[28px] font-semibold leading-9 text-cream">
+          <section aria-labelledby="related" className="border-t border-bone/20 pt-10">
+            <h2 id="related" className="h2">
               You may also like
             </h2>
             <div className="mt-6">

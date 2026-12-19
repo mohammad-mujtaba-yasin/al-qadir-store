@@ -2,21 +2,19 @@
 // categories in sort_order (or the ones its payload lists). A category switched on later appears by itself.
 
 import CategoryCard from "@/components/shop/CategoryCard";
+import SectionHeading from "@/components/ui/SectionHeading";
 import type { HomeSection } from "@/lib/types";
 
-type Props = { section: Extract<HomeSection, { kind: "categories" }> };
+type Props = { section: Extract<HomeSection, { kind: "categories" }>; index?: number; tinted?: boolean };
 
-export default function CategoryTiles({ section }: Props) {
+export default function CategoryTiles({ section, index, tinted = false }: Props) {
   return (
-    <section aria-labelledby={`home-${section.key}`} className="border-t border-gold/20">
-      <div className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
-        <h2 id={`home-${section.key}`} className="font-serif text-[28px] font-semibold leading-9 text-cream">
-          {section.title}
-        </h2>
-        {section.subtitle && <p className="mt-3 max-w-md text-cream/70">{section.subtitle}</p>}
-        <ul className="mt-10 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+    <section aria-labelledby={`home-${section.key}`} className={`relative overflow-hidden border-b border-bone/10 ${tinted ? "section-tint" : ""}`}>
+      <div className="container-lux section relative">
+        <SectionHeading id={`home-${section.key}`} title={section.title} subtitle={section.subtitle} index={index} />
+        <ul className="mt-12 grid gap-5 sm:grid-cols-2 md:mt-16 md:gap-8 lg:grid-cols-3">
           {section.categories.map((category) => (
-            <li key={category.id} className="min-w-0">
+            <li key={category.id} className="min-w-0" data-reveal>
               <CategoryCard category={category} />
             </li>
           ))}

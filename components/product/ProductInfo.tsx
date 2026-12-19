@@ -11,7 +11,7 @@ import type { ProductDetail } from "@/lib/types";
 type Props = { product: ProductDetail };
 
 const small = "text-[13px] uppercase leading-5 tracking-[0.14em]";
-const stockTone = { in: "text-cream/70", low: "text-goldlight", out: "text-cream/40" } as const;
+const stockTone = { in: "text-floral/70", low: "text-floral", out: "text-floral/40" } as const;
 
 export default function ProductInfo({ product }: Props) {
   const { category } = product;
@@ -20,41 +20,41 @@ export default function ProductInfo({ product }: Props) {
 
   return (
     <div className="min-w-0">
-      <p className={`${small} text-gold`}>
-        <Link href={categoryHref(category.slug)} className="hover:text-goldlight">
+      <p className={`${small} text-bone`}>
+        <Link href={categoryHref(category.slug)} className="inline-flex min-h-11 items-center hover:text-floral">
           {category.name}
         </Link>
-        {facts && <span className="text-gold/80"> | {facts}</span>}
+        {facts && <span className="text-bone/80"> | {facts}</span>}
       </p>
-      <h1 className="mt-4 break-words font-serif text-[40px] font-bold leading-[48px] tracking-[-0.01em] text-cream">
+      <h1 className="h1 mt-5 break-words md:text-6xl md:leading-[1.05]">
         {product.name}
       </h1>
       {product.rating_count > 0 && (
-        <a href="#reviews" className="mt-3 flex items-center gap-2 text-[13px] leading-5 text-cream/70 hover:text-gold">
+        <a href="#reviews" className="mt-3 flex items-center gap-2 text-[13px] leading-5 text-floral/70 hover:text-bone">
           <Stars rating={product.rating_avg} />
           {product.rating_avg.toFixed(1)} | {product.rating_count} {product.rating_count === 1 ? "review" : "reviews"}
         </a>
       )}
 
       <p className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span className="font-serif text-[28px] font-semibold leading-9 text-cream">{formatINR(product.price)}</span>
+        <span className="h2">{formatINR(product.price)}</span>
         {off > 0 && (
           <>
-            <s className="text-cream/40">{formatINR(product.mrp)}</s>
-            <span className={`${small} text-gold`}>{off}% off</span>
+            <s className="text-bone/60">{formatINR(product.mrp)}</s>
+            <span className={`${small} text-bone`}>{off}% off</span>
           </>
         )}
       </p>
       <p className={`mt-2 text-[13px] leading-5 ${stockTone[product.stock.state]}`}>{product.stock.label}</p>
 
-      {product.short_description && <p className="mt-6 text-cream/80">{product.short_description}</p>}
+      {product.short_description && <p className="mt-6 text-floral/80">{product.short_description}</p>}
 
       {product.scent_notes.length > 0 && (
         <div className="mt-8">
-          <p className={`${small} text-gold`}>Notes</p>
+          <p className={`${small} text-bone`}>Notes</p>
           <ul className="mt-3 flex flex-wrap gap-2">
             {product.scent_notes.map((note) => (
-              <li key={note} className="rounded-full border border-gold/30 px-4 py-2 text-[13px] leading-5 text-cream/80">
+              <li key={note} className="badge-lux px-4 py-2 text-[12px]">
                 {note}
               </li>
             ))}
@@ -62,9 +62,9 @@ export default function ProductInfo({ product }: Props) {
         </div>
       )}
       {product.family && (
-        <p className="mt-6 text-cream/70">
+        <p className="mt-6 text-floral/70">
           Family:{" "}
-          <Link href={familyHref(product.family)} className="text-gold hover:text-goldlight">
+          <Link href={familyHref(product.family)} className="inline-flex min-h-11 items-center text-bone hover:text-floral">
             {product.family}
           </Link>
         </p>
@@ -73,7 +73,7 @@ export default function ProductInfo({ product }: Props) {
       {product.variants.length > 1 && (
         <ul className="mt-6 flex flex-wrap gap-2" aria-label="Sizes">
           {product.variants.map((variant) => (
-            <li key={variant.id} className="rounded-full border border-gold/20 px-4 py-2 text-[13px] text-cream/70">
+            <li key={variant.id} className="rounded-full border border-bone/20 px-4 py-2 text-[13px] text-floral/70">
               {variant.name} | {formatINR(variant.price)}
               {!variant.inStock && " | sold out"}
             </li>
@@ -82,12 +82,12 @@ export default function ProductInfo({ product }: Props) {
       )}
 
       <ProductActions productId={product.id} stock={product.stock} />
-      <p className="mt-3 text-[13px] leading-5 text-cream/50">Prepaid or cash on delivery. We reply within 48 hours.</p>
+      <p className="mt-4 text-[13px] leading-5 text-bone/70">Prepaid or cash on delivery. We reply within 48 hours.</p>
 
       {product.description && (
-        <div className="mt-10 border-t border-gold/20 pt-8">
-          <h2 className="font-serif text-xl font-semibold text-cream">About this fragrance</h2>
-          <p className="mt-3 whitespace-pre-line text-cream/70">{product.description}</p>
+        <div className="mt-10 border-t border-bone/15 pt-8">
+          <h2 className="font-display text-2xl font-medium text-floral">About this fragrance</h2>
+          <p className="mt-3 whitespace-pre-line text-bone/85">{product.description}</p>
         </div>
       )}
     </div>

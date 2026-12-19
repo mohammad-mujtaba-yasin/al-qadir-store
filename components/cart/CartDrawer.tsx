@@ -44,19 +44,19 @@ export default function CartDrawer({ open, fees }: Props) {
         tabIndex={-1}
         aria-label="Close cart"
         onClick={cart.close}
-        className={`absolute inset-0 bg-ink/80 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}
+        className={`absolute inset-0 bg-smoke/80 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}
       />
       <aside
         role="dialog"
         aria-modal="true"
         aria-label="Cart"
         data-lenis-prevent
-        className={`glass-drawer absolute inset-y-0 right-0 flex w-full max-w-md flex-col border-l border-gold/15 transition-transform duration-300 ${open ? "translate-x-0" : "translate-x-full"}`}
+        className={`glass-drawer absolute inset-y-0 right-0 flex w-full max-w-md flex-col border-l border-bone/20 shadow-[-30px_0_60px_-20px_rgb(17_18_13/1)] transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${open ? "translate-x-0 opacity-100" : "translate-x-full opacity-0"}`}
       >
-        <div className="flex h-[var(--header-h)] shrink-0 items-center justify-between border-b border-gold/15 px-5">
-          <h2 className="font-serif text-xl font-semibold text-cream">Your cart</h2>
-          <button ref={closeRef} type="button" onClick={cart.close} aria-label="Close cart" className="btn-icon -mr-3">
-            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.25" aria-hidden="true">
+        <div className="flex h-[var(--header-h)] shrink-0 items-center justify-between border-b border-bone/15 px-5">
+          <h2 className="font-display text-2xl font-medium text-floral">Your cart</h2>
+          <button ref={closeRef} type="button" onClick={cart.close} aria-label="Close cart" className="btn-icon">
+            <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
               <path d="M5 5l14 14M19 5L5 19" />
             </svg>
           </button>
@@ -67,16 +67,16 @@ export default function CartDrawer({ open, fees }: Props) {
             <div className="py-16 text-center">
               <p className="ornament eyebrow mx-auto max-w-[220px]"><span>AL QADIR</span></p>
               <p className="h2 mt-6">Your cart is empty</p>
-              <Link href="/shop" onClick={cart.close} className="btn-gold mt-8">
+              <Link href="/shop" onClick={cart.close} className="btn-primary mt-8">
                 Shop the collection
               </Link>
             </div>
           ) : (
             <>
               <div className="pt-5">{quote && <FreeShippingBar quote={quote} fees={fees} />}</div>
-              {error && <p role="alert" className="mt-4 text-[13px] text-goldlight">{error}</p>}
-              {!quote && !error && <p className="py-10 text-cream/60">Loading prices</p>}
-              <ul className={`divide-y divide-gold/10 ${loading ? "opacity-60" : ""}`}>
+              {error && <p role="alert" className="mt-4 text-[13px] text-floral">{error}</p>}
+              {!quote && !error && <p className="py-10 text-bone/70">Loading prices</p>}
+              <ul className={`divide-y divide-bone/10 ${loading ? "opacity-60" : ""}`}>
                 {quote?.lines.map((line) => <CartLineRow key={line.id} line={line} />)}
               </ul>
             </>
@@ -84,16 +84,16 @@ export default function CartDrawer({ open, fees }: Props) {
         </div>
 
         {!empty && quote && quote.lines.length > 0 && (
-          <div className="space-y-4 border-t border-gold/15 bg-ink/60 px-5 py-5">
+          <div className="space-y-4 border-t border-bone/15 bg-floral/[0.03] px-5 py-5">
             <CartSummary quote={quote} fees={fees} code={code} />
             <Link
               href="/checkout"
               onClick={cart.close}
-              className="btn-gold w-full"
+              className="btn-primary w-full"
             >
               Checkout
             </Link>
-            <p className="text-center text-[13px] leading-5 text-cream/50">Choose how to pay at checkout.</p>
+            <p className="text-center text-[13px] leading-5 text-bone/70">Choose how to pay at checkout.</p>
           </div>
         )}
       </aside>

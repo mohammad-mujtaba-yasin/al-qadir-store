@@ -13,7 +13,7 @@ type Props = { site: SiteData };
 
 const small = "text-[13px] uppercase leading-5 tracking-[0.14em]";
 const bigLink =
-  "flex min-h-11 items-baseline border-b border-gold/10 py-4 font-serif text-[28px] font-semibold leading-9 text-cream transition-colors hover:text-gold";
+  "flex min-h-11 items-baseline border-b border-bone/15 py-4 font-display text-[32px] font-medium leading-10 text-floral transition-colors hover:text-bone";
 
 /** Below lg: full-screen black drawer. Closes on Escape or any link; focus returns to the menu button. */
 export default function MobileMenu({ site }: Props) {
@@ -32,10 +32,10 @@ export default function MobileMenu({ site }: Props) {
         onClick={() => setOpen(true)}
         aria-expanded={open}
         aria-label="Open menu"
-        className="btn-icon -ml-3"
+        className="btn-icon"
       >
-        <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.25" aria-hidden="true">
-          <path d="M3 7h18M3 12h18M3 17h12" />
+        <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+          <path d="M4 8h16M4 16h11" />
         </svg>
       </button>
 
@@ -46,15 +46,15 @@ export default function MobileMenu({ site }: Props) {
           aria-modal="true"
           aria-label="Menu"
           data-lenis-prevent
-          className="anim-drawer-in fixed inset-0 bg-ink z-50 overflow-y-auto overscroll-contain"
+          className="glass-drawer anim-drawer-in fixed inset-0 z-50 overflow-y-auto overscroll-contain"
         >
-          <div className="flex h-[var(--header-h)] items-center justify-between border-b border-gold/15 px-5">
-            <span className="font-serif text-lg font-semibold tracking-[0.24em] text-gold">AL QADIR</span>
+          <div className="flex h-[var(--header-h)] items-center justify-between border-b border-bone/15 px-5">
+            <span className="font-display text-[19px] font-semibold tracking-[0.18em] text-floral">AL QADIR</span>
             <button
               type="button"
               onClick={close}
               aria-label="Close menu"
-              className="-mr-3 inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-[13px] uppercase tracking-[0.14em] text-cream/80 hover:text-gold"
+              className="glass inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-[12px] font-medium uppercase tracking-[0.2em] text-floral"
             >
               Close
               <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.25" aria-hidden="true">
@@ -70,7 +70,7 @@ export default function MobileMenu({ site }: Props) {
             {site.categories.map((category) => (
               <Link key={category.slug} href={categoryHref(category.slug)} onClick={close} className={bigLink}>
                 {category.name}
-                <span className={`${small} ml-auto pl-3 font-sans font-normal text-gold`}>{category.size_label}</span>
+                <span className={`${small} ml-auto pl-3 font-sans font-normal text-bone`}>{category.size_label}</span>
               </Link>
             ))}
             <Link href={GIFTING_HREF} onClick={close} className={bigLink}>
@@ -79,14 +79,14 @@ export default function MobileMenu({ site }: Props) {
 
             {site.notes.length > 0 && (
               <div className="mt-10">
-                <p className={`${small} text-gold`}>Shop by Notes</p>
-                <ul className="mt-4 flex flex-wrap gap-3">
+                <p className="eyebrow">Shop by Notes</p>
+                <ul className="no-scrollbar -mx-5 mt-4 flex gap-2 overflow-x-auto px-5">
                   {site.notes.map((family) => (
                     <li key={family}>
                       <Link
                         href={familyHref(family)}
                         onClick={close}
-                        className="flex min-h-11 items-center rounded-full border border-gold/30 px-5 text-cream/80 hover:border-gold hover:text-gold"
+                        className="chip"
                       >
                         {family}
                       </Link>
@@ -96,10 +96,10 @@ export default function MobileMenu({ site }: Props) {
               </div>
             )}
 
-            <ul className={`${small} mt-10 grid grid-cols-2 gap-x-4 border-t border-gold/15 pt-6 text-cream/70`}>
+            <ul className={`${small} mt-10 grid grid-cols-2 gap-x-4 border-t border-bone/15 pt-6 text-floral/70`}>
               {HELP_LINKS.map(({ href, label }) => (
                 <li key={href}>
-                  <Link href={href} onClick={close} className="flex min-h-11 items-center hover:text-gold">
+                  <Link href={href} onClick={close} className="flex min-h-11 items-center hover:text-bone">
                     {label}
                   </Link>
                 </li>
@@ -111,11 +111,11 @@ export default function MobileMenu({ site }: Props) {
                 href={whatsappUrl(site.contact)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-gold"
+                className="btn-primary"
               >
                 WhatsApp us
               </a>
-              <a href={telLink(site.contact.phone)} className="btn-ghost">
+              <a href={telLink(site.contact.phone)} className="btn-outline">
                 Call {displayPhone(site.contact.phone)}
               </a>
             </div>

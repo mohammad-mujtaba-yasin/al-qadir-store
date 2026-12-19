@@ -55,7 +55,7 @@ export default function AddressForm({ address, defaults }: Props) {
       </div>
       {!address?.is_default && (
         <label className="flex items-center gap-3">
-          <input type="checkbox" name="is_default" className="h-5 w-5 accent-gold" />
+          <input type="checkbox" name="is_default" className="h-5 w-5 accent-bone" />
           <span className={labelClass}>Use as default</span>
         </label>
       )}

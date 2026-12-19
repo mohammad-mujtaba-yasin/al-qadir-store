@@ -10,14 +10,16 @@ import type { HomeSection } from "@/lib/types";
 // Every section comes from homepage_sections: switch one off or reorder it in admin, no code change.
 export const revalidate = 3600;
 
-function Section({ section }: { section: HomeSection }) {
+/** `index` numbers the sections after the hero (01, 02...); every other one gets the subtle olive band. */
+function Section({ section, index }: { section: HomeSection; index: number }) {
+  const tinted = index % 2 === 0;
   switch (section.kind) {
     case "hero":
       return <HomeHero section={section} />;
     case "products":
-      return <ProductRail section={section} />;
+      return <ProductRail section={section} index={index} tinted={tinted} />;
     case "categories":
-      return <CategoryTiles section={section} />;
+      return <CategoryTiles section={section} index={index} tinted={tinted} />;
     case "banners":
       return <BannerStrip section={section} />;
   }
@@ -28,11 +30,11 @@ export default async function Home() {
 
   if (sections.length === 0) {
     return (
-      <main className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
-        <h1 className="font-serif text-[40px] font-bold leading-[48px] tracking-[-0.01em] text-cream">Wear Royalty</h1>
+      <main className="container-lux section">
+        <h1 className="display-xl">Wear Royalty</h1>
         <Link
           href="/shop"
-          className="mt-10 inline-block rounded-full bg-cream px-8 py-4 font-medium text-ink transition-colors hover:bg-bone"
+          className="btn-primary mt-10"
         >
           Shop the collection
         </Link>
@@ -45,8 +47,8 @@ export default async function Home() {
   return (
     <main>
       {!hasHero && <h1 className="sr-only">AL QADIR</h1>}
-      {sections.map((section) => (
-        <Section key={section.key} section={section} />
+      {sections.map((section, i) => (
+        <Section key={section.key} section={section} index={i + (hasHero ? 0 : 1)} />
       ))}
     </main>
   );

@@ -24,13 +24,13 @@ export default async function GiftingPage() {
 
   const { category, products } = found;
   return (
-    <main className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
-      <p className="text-[13px] uppercase leading-5 tracking-[0.14em] text-gold">
+    <main className="container-lux section">
+      <p className="eyebrow">
         {[category.size_label, category.badge].filter(Boolean).join(" | ") || "Gifting"}
       </p>
-      <h1 className="mt-4 font-serif text-[40px] font-bold leading-[48px] tracking-[-0.01em] text-cream">{category.name}</h1>
-      {category.description && <p className="mt-3 max-w-md text-cream/70">{category.description}</p>}
-      <div className="mt-12 border-t border-gold/20 pt-10">
+      <h1 className="mt-4 h1">{category.name}</h1>
+      {category.description && <p className="mt-3 max-w-md text-floral/70">{category.description}</p>}
+      <div className="mt-12 border-t border-bone/20 pt-10">
         <ProductGrid products={products} priorityFirst />
       </div>
     </main>

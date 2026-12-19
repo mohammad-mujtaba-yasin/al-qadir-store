@@ -8,13 +8,14 @@ type Props = { products: Product[]; empty?: string; priorityFirst?: boolean };
 
 export default function ProductGrid({ products, empty = "New fragrances are on the way.", priorityFirst = false }: Props) {
   if (products.length === 0) {
-    return <p className="rounded-2xl border border-gold/20 bg-card/25 p-5 text-cream/70 md:p-8">{empty}</p>;
+    return <p className="surface text-bone/85">{empty}</p>;
   }
 
   return (
-    <ul className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-10 lg:grid-cols-4">
+    <ul className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-10">
       {products.map((product, index) => (
-        <li key={product.id} className="min-w-0">
+        // data-fx is written by the reveal script (components/fx/reveal.ts), sometimes before a streamed grid hydrates.
+        <li key={product.id} className="min-w-0" data-reveal suppressHydrationWarning>
           <ProductCard product={product} priority={priorityFirst && index === 0} />
         </li>
       ))}

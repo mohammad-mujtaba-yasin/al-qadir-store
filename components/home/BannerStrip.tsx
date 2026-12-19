@@ -9,18 +9,19 @@ type Props = { section: Extract<HomeSection, { kind: "banners" }> };
 
 function BannerCard({ banner }: { banner: Banner }) {
   const body = (
-    <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-gold/10 bg-card/25">
+    <div className="card-glass relative aspect-[16/9] overflow-hidden">
       <Image src={banner.image} alt={banner.title ?? ""} fill sizes="(min-width: 768px) 80vw, 100vw" className="object-cover" />
       {(banner.title || banner.subtitle) && (
-        <div className="absolute inset-x-0 bottom-0 border-t border-gold/20 bg-ink/90 p-5 md:p-8">
-          {banner.title && <p className="font-serif text-xl font-semibold leading-7 text-cream">{banner.title}</p>}
-          {banner.subtitle && <p className="mt-1 text-[13px] leading-5 text-cream/70">{banner.subtitle}</p>}
+        <div className="glass-card absolute inset-x-3 bottom-3 rounded-glass p-5 md:inset-x-4 md:bottom-4 md:p-6">
+          {banner.title && <p className="font-display text-2xl font-medium leading-8 text-floral">{banner.title}</p>}
+          {banner.subtitle && <p className="mt-1 text-[13px] leading-5 text-floral/70">{banner.subtitle}</p>}
         </div>
       )}
     </div>
   );
   return banner.href ? (
-    <Link href={banner.href} className="block">
+    // A banner photo with no title would leave the link nameless: fall back to its subtitle, then the brand.
+    <Link href={banner.href} className="block" aria-label={banner.title ? undefined : banner.subtitle ?? "AL QADIR"}>
       {body}
     </Link>
   ) : (
@@ -30,11 +31,11 @@ function BannerCard({ banner }: { banner: Banner }) {
 
 export default function BannerStrip({ section }: Props) {
   return (
-    <section aria-label={section.title ?? "Highlights"} className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
-      {section.title && <h2 className="font-serif text-[28px] font-semibold leading-9 text-cream">{section.title}</h2>}
-      <ul className={`no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto ${section.title ? "mt-10" : ""}`}>
+    <section aria-label={section.title ?? "Highlights"} className="container-lux section">
+      {section.title && <h2 className="h2">{section.title}</h2>}
+      <ul className={`no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto ${section.title ? "mt-12" : ""}`}>
         {section.banners.map((banner) => (
-          <li key={banner.image} className="w-full shrink-0 snap-center md:w-4/5">
+          <li key={banner.image} className="w-full shrink-0 snap-center md:w-4/5" data-reveal>
             <BannerCard banner={banner} />
           </li>
         ))}

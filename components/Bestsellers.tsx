@@ -10,16 +10,16 @@ export default function Bestsellers({ products }: Props) {
   if (picks.length === 0) return null;
 
   return (
-    <section id="bestsellers" className="border-b border-gold/20 py-16 md:py-24">
+    <section id="bestsellers" className="border-b border-bone/20 py-16 md:py-24">
       <Reveal className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="flex items-end justify-between gap-6">
           <div>
-            <p className="text-[13px] uppercase leading-5 tracking-[0.14em] text-gold">Most loved</p>
-            <h2 className="mt-2 font-serif text-[28px] font-semibold leading-9 text-cream">Bestsellers</h2>
+            <p className="eyebrow">Most loved</p>
+            <h2 className="mt-2 h2">Bestsellers</h2>
           </div>
           <a
             href="#shop"
-            className="text-[13px] uppercase leading-5 tracking-[0.14em] text-gold transition-colors hover:text-goldlight"
+            className="eyebrow transition-colors hover:text-floral"
           >
             Shop all
           </a>

@@ -18,7 +18,7 @@ export default function LoginPage() {
       footer={
         <>
           New to AL QADIR?{" "}
-          <Link href="/signup" className="text-gold transition-colors hover:text-goldlight">
+          <Link href="/signup" className="text-bone transition-colors hover:text-floral">
             Create an account
           </Link>
         </>

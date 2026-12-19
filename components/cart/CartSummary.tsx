@@ -18,16 +18,16 @@ export function FreeShippingBar({ quote, fees }: { quote: CartQuote; fees: SiteF
   const percent = fees.freeShippingThreshold > 0 ? Math.min(100, Math.round((paid / fees.freeShippingThreshold) * 100)) : 100;
   return (
     <div>
-      <p className="flex justify-between gap-3 text-[13px] leading-5 text-cream/80">
+      <p className="flex justify-between gap-3 text-[13px] leading-5 text-floral/80">
         <span>
         {quote.freeShippingGap > 0
           ? `Add ${formatINR(quote.freeShippingGap)} more for free shipping`
           : "You have free shipping"}
         </span>
-        {fees.freeShippingThreshold > 0 && <span className="shrink-0 text-gold">Free over {formatINR(fees.freeShippingThreshold)}</span>}
+        {fees.freeShippingThreshold > 0 && <span className="shrink-0 text-bone">Free over {formatINR(fees.freeShippingThreshold)}</span>}
       </p>
-      <div className="mt-3 h-1 overflow-hidden rounded-full bg-gold/15" aria-hidden="true">
-        <div className="h-full origin-left rounded-full bg-gold transition-transform duration-500" style={{ transform: `scaleX(${percent / 100})` }} />
+      <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-bone/15" aria-hidden="true">
+        <div className="h-full origin-left rounded-full bg-floral transition-transform duration-500" style={{ transform: `scaleX(${percent / 100})` }} />
       </div>
     </div>
   );
@@ -57,12 +57,12 @@ export default function CartSummary({ quote, fees, code }: Props) {
             className="input-lux uppercase placeholder:normal-case"
           />
         </label>
-        <button type="button" onClick={apply} className="min-h-11 rounded-full border border-gold/40 px-5 text-[13px] uppercase tracking-[0.14em] text-gold hover:border-gold">
+        <button type="button" onClick={apply} className="min-h-11 rounded-full border border-bone/40 px-5 text-[12px] font-medium uppercase text-floral tracking-[0.14em] text-bone hover:border-bone">
           Apply
         </button>
       </div>
       {quote.coupon && (
-        <p role="status" className={`text-[13px] leading-5 ${quote.coupon.ok ? "text-gold" : "text-goldlight"}`}>
+        <p role="status" className={`text-[13px] leading-5 ${quote.coupon.ok ? "text-bone" : "text-floral"}`}>
           {quote.coupon.message}
           {code && (
             <button type="button" onClick={() => (setText(""), cart.setCoupon(""))} className="ml-2 underline">
@@ -72,7 +72,7 @@ export default function CartSummary({ quote, fees, code }: Props) {
         </p>
       )}
 
-      <dl className="space-y-2 border-t border-gold/20 pt-4 text-cream/80">
+      <dl className="space-y-2 border-t border-bone/20 pt-4 text-floral/80">
         <div className={row}>
           <dt>Subtotal</dt>
           <dd>{formatINR(quote.subtotal)}</dd>
@@ -80,7 +80,7 @@ export default function CartSummary({ quote, fees, code }: Props) {
         {quote.discount > 0 && (
           <div className={row}>
             <dt>Coupon</dt>
-            <dd className="text-gold">-{formatINR(quote.discount)}</dd>
+            <dd className="text-bone">-{formatINR(quote.discount)}</dd>
           </div>
         )}
         <div className={row}>
@@ -93,12 +93,12 @@ export default function CartSummary({ quote, fees, code }: Props) {
             <dd>{formatINR(quote.codFee)}</dd>
           </div>
         )}
-        <div className={`${row} border-t border-gold/20 pt-3 text-cream`}>
-          <dt className="font-serif text-xl font-semibold">Total</dt>
-          <dd className="font-serif text-xl font-semibold">{formatINR(quote.total)}</dd>
+        <div className={`${row} border-t border-bone/20 pt-3 text-floral`}>
+          <dt className="font-display text-2xl font-medium">Total</dt>
+          <dd className="font-display text-2xl font-medium">{formatINR(quote.total)}</dd>
         </div>
       </dl>
-      <p className="text-[13px] leading-5 text-cream/50">Cash on delivery adds {formatINR(fees.codFee)}. Prepaid has no extra fee.</p>
+      <p className="text-[13px] leading-5 text-bone/70">Cash on delivery adds {formatINR(fees.codFee)}. Prepaid has no extra fee.</p>
     </div>
   );
 }

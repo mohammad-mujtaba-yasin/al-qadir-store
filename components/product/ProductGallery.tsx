@@ -21,7 +21,7 @@ export default function ProductGallery({ product }: Props) {
         {images.map((src, index) => (
           <li
             key={src ?? "placeholder"}
-            className="relative aspect-[4/5] w-full shrink-0 snap-center overflow-hidden rounded-2xl border border-gold/15 bg-card/20"
+            className="card-glass relative aspect-[4/5] w-full shrink-0 snap-center overflow-hidden bg-olive/20"
           >
             <div className="bg-pattern absolute inset-0 opacity-5" aria-hidden="true" />
             <ProductImage
@@ -35,7 +35,7 @@ export default function ProductGallery({ product }: Props) {
         ))}
       </ul>
       {images.length > 1 && (
-        <p className="mt-3 text-[13px] leading-5 text-cream/50">Swipe for {images.length} photos</p>
+        <p className="mt-3 text-[13px] leading-5 text-floral/50">Swipe for {images.length} photos</p>
       )}
     </div>
   );

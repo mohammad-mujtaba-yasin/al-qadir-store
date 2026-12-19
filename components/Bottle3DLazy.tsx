@@ -9,7 +9,7 @@ import BottleMark from "@/components/BottleMark";
 const Bottle3DLazy = dynamic(() => import("@/components/Bottle3D"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-full w-full items-center justify-center text-gold/40" aria-hidden="true">
+    <div className="flex h-full w-full items-center justify-center text-bone/40" aria-hidden="true">
       <BottleMark className="h-3/4 w-auto" />
     </div>
   ),

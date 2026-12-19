@@ -6,7 +6,7 @@
 import { cart } from "@/lib/cart-store";
 import type { OrderView } from "@/lib/types";
 
-const button = "rounded-full border border-gold/40 px-6 py-3 text-[13px] uppercase tracking-[0.14em] text-gold hover:border-gold";
+const button = "rounded-full border border-bone/40 px-6 py-3 text-[13px] uppercase tracking-[0.14em] text-bone hover:border-bone";
 
 export default function OrderActions({ order }: { order: OrderView }) {
   const buyAgain = () => {
@@ -14,7 +14,7 @@ export default function OrderActions({ order }: { order: OrderView }) {
     cart.open();
   };
   return (
-    <div className="mt-6 flex flex-wrap gap-3 border-t border-gold/20 pt-6 print:hidden">
+    <div className="mt-6 flex flex-wrap gap-3 border-t border-bone/20 pt-6 print:hidden">
       <button type="button" onClick={buyAgain} className={button}>
         Buy again
       </button>

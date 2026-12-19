@@ -42,8 +42,8 @@ export default function RecentlyViewed({ current, products }: Props) {
   if (shown.length === 0) return null;
 
   return (
-    <section aria-labelledby="recently-viewed" className="border-t border-gold/20 pt-10">
-      <h2 id="recently-viewed" className="font-serif text-[28px] font-semibold leading-9 text-cream">
+    <section aria-labelledby="recently-viewed" className="border-t border-bone/20 pt-10">
+      <h2 id="recently-viewed" className="h2">
         Recently viewed
       </h2>
       <div className="mt-6">

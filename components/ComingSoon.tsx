@@ -9,15 +9,15 @@ export default function ComingSoon({ eyebrow, title, body }: Props) {
   return (
     <main className="relative overflow-hidden">
       <div className="bg-pattern absolute inset-0 opacity-5" aria-hidden="true" />
-      <section className="relative mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
-        <p className="text-[13px] uppercase leading-5 tracking-[0.14em] text-gold">{eyebrow}</p>
-        <h1 className="mt-4 max-w-xl font-serif text-[40px] font-bold leading-[48px] tracking-[-0.01em] text-cream">
+      <section className="relative container-lux section">
+        <p className="eyebrow">{eyebrow}</p>
+        <h1 className="mt-4 max-w-xl h1">
           {title}
         </h1>
-        <p className="mt-3 max-w-md text-cream/70">{body}</p>
+        <p className="mt-3 max-w-md text-floral/70">{body}</p>
         <Link
           href="/shop"
-          className="mt-10 inline-block rounded-full bg-cream px-8 py-4 font-medium text-ink transition-colors hover:bg-bone"
+          className="mt-10 btn-primary"
         >
           Shop the collection
         </Link>

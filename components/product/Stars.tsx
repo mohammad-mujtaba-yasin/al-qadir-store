@@ -1,4 +1,4 @@
-// Safe to restyle. Five gold stars, filled up to `rating` (0-5, halves allowed) by clipping a filled row
+// Safe to restyle. Five Bone stars, filled up to `rating` (0-5, halves allowed) by clipping a filled row
 // over an outlined row (no SVG ids, so any number of these can share a page). Decorative: the number is
 // always written next to it for screen readers.
 
@@ -21,7 +21,7 @@ function Row({ filled, className }: { filled: boolean; className: string }) {
 export default function Stars({ rating, className = "h-4 w-4" }: Props) {
   const percent = Math.max(0, Math.min(5, rating)) * 20;
   return (
-    <span className="relative inline-flex text-gold" aria-hidden="true">
+    <span className="relative inline-flex text-bone" aria-hidden="true">
       <Row filled={false} className={className} />
       <span className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${percent}%` }}>
         <Row filled className={className} />

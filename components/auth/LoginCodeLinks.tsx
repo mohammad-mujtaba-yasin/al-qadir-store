@@ -8,7 +8,7 @@ type Props = {
 };
 
 const textButton =
-  "text-[13px] uppercase leading-5 tracking-[0.14em] text-gold hover:text-goldlight disabled:text-cream/40";
+  "eyebrow hover:text-floral disabled:text-floral/40";
 
 /** Small links under the email-code form. "Use password instead" is never disabled. */
 export default function LoginCodeLinks({ codeSent, waitSeconds, pending, onResend, onChangeEmail, onUsePassword }: Props) {

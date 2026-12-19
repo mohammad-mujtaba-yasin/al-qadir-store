@@ -1,0 +1,190 @@
+/*
+ * Scroll and depth effects, driven by components/ScrollFx.tsx. Transform and opacity only.
+ * Without JavaScript nothing is hidden: the hidden "pending" state exists only after ScrollFx adds html.fx,
+ * and it never applies to an element that is already on screen.
+ */
+
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --reveal-y: 28px;
+  --reveal-step: 80ms;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --reveal-y: 16px;
+    --reveal-step: 50ms;
+  }
+}
+
+/* Reveal: fade + rise + slight scale, once, staggered by --i (set per card in a row). */
+html.fx [data-fx] {
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 700ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * var(--reveal-step));
+}
+html.fx [data-fx="pending"] {
+  opacity: 0;
+  transform: translateY(var(--reveal-y)) scale(0.98);
+}
+
+/* Product images settle from 1.08 to 1 as their card arrives, and zoom to 1.05 on desktop hover. */
+.fx-img img {
+  transition: transform 900ms var(--ease-out);
+}
+html.fx [data-fx="pending"] .fx-img img {
+  transform: scale(1.08);
+}
+
+/* Card border brightens on hover (all devices with hover). */
+.lift {
+  transition: border-color 300ms;
+}
+@media (hover: hover) {
+  .lift:hover {
+    border-color: rgb(var(--bone) / 0.32);
+    border-top-color: rgb(var(--bone) / 0.55);
+  }
+}
+
+/* Desktop tilt toward the cursor (max 6deg, set by ScrollFx) with a sheen that follows it. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-tilt] {
+    transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+    transition:
+      transform 600ms var(--ease-lux),
+      border-color 300ms;
+  }
+  [data-tilt]:hover {
+    --lift: -6px;
+    transition:
+      transform 140ms linear,
+      border-color 300ms;
+  }
+  [data-tilt]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgb(var(--floral) / 0.13), transparent 65%);
+    opacity: 0;
+    transition: opacity 300ms;
+  }
+  [data-tilt]:hover::after {
+    opacity: 1;
+  }
+  [data-tilt]:hover .fx-img img {
+    transform: scale(1.05);
+  }
+}
+
+/* Buttons: lift + sheen sweep on hover, press scale. */
+.btn-primary,
+.btn-outline,
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 250ms var(--ease-lux),
+    background-color 250ms,
+    border-color 250ms,
+    color 250ms;
+}
+.btn-primary::after,
+.btn-outline::after,
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgb(var(--olive) / 0.22) 50%, transparent 70%);
+  transform: translateX(-130%);
+  transition: transform 800ms var(--ease-lux);
+}
+.btn-outline::after {
+  background: linear-gradient(110deg, transparent 30%, rgb(var(--floral) / 0.14) 50%, transparent 70%);
+}
+@media (hover: hover) {
+  .btn-primary:hover,
+  .btn-outline:hover,
+  .btn-sheen:hover {
+    transform: translateY(-2px);
+  }
+  .btn-primary:hover::after,
+  .btn-outline:hover::after,
+  .btn-sheen:hover::after {
+    transform: translateX(130%);
+  }
+}
+.btn-primary:active,
+.btn-outline:active,
+.btn-sheen:active {
+  transform: scale(0.98);
+}
+
+/* Scroll progress hairline under the header. */
+.scroll-progress {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, rgb(var(--bone) / 0.6), rgb(var(--floral)));
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* Top strip marquee: the only continuous animation. Fixed height, so no layout shift. */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 48s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Sliding pill behind the active scent chip. */
+.chip-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: 9999px;
+  background: rgb(var(--floral));
+  box-shadow: 0 10px 22px -12px rgb(var(--smoke) / 1);
+  transition:
+    transform 450ms var(--ease-lux),
+    width 450ms var(--ease-lux);
+  pointer-events: none;
+}
+
+/* Reduced motion: no movement anywhere; content simply appears. */
+@media (prefers-reduced-motion: reduce) {
+  html.fx [data-fx="pending"] {
+    transform: none;
+  }
+  html.fx [data-fx],
+  .fx-img img,
+  .chip-indicator {
+    transition-duration: 1ms;
+    transition-delay: 0ms;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .btn-primary,
+  .btn-outline,
+  .btn-sheen {
+    transform: none !important;
+  }
+}

@@ -14,7 +14,7 @@ export default function OrderTimeline({ order }: Props) {
           <li key={step.key} className="flex items-center gap-3 sm:flex-col sm:items-start" aria-current={step.current ? "step" : undefined}>
             <span
               className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-[13px] ${
-                step.done ? "border-gold bg-cream text-ink" : "border-gold/30 text-cream/40"
+                step.done ? "border-bone bg-floral text-smoke" : "border-bone/30 text-floral/40"
               }`}
               aria-hidden="true"
             >
@@ -24,18 +24,18 @@ export default function OrderTimeline({ order }: Props) {
                 </svg>
               )}
             </span>
-            <span className={`text-[13px] uppercase leading-5 tracking-[0.14em] ${step.done ? "text-gold" : "text-cream/40"}`}>
+            <span className={`text-[13px] uppercase leading-5 tracking-[0.14em] ${step.done ? "text-bone" : "text-floral/40"}`}>
               {step.label}
             </span>
           </li>
         ))}
       </ol>
-      <p className="mt-5 break-words text-[13px] leading-5 text-cream/60">
+      <p className="mt-5 break-words text-[13px] leading-5 text-floral/60">
         {courier || awb ? `${courier ?? "Courier"}${awb ? ` | AWB ${awb}` : ""}` : "Courier and tracking number appear here once your parcel ships."}
         {tracking_url && (
           <>
             {" "}
-            <a href={tracking_url} target="_blank" rel="noopener noreferrer" className="text-gold underline hover:text-goldlight">
+            <a href={tracking_url} target="_blank" rel="noopener noreferrer" className="text-bone underline hover:text-floral">
               Track parcel
             </a>
           </>

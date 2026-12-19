@@ -68,9 +68,9 @@ export default function CheckoutForm({ defaults, addresses, razorpay, fees }: Pr
 
   if (items.length === 0) {
     return (
-      <div className="mt-10 rounded-2xl border border-gold/20 bg-card/25 p-5 md:p-8">
-        <p className="text-cream/70">Your cart is empty.</p>
-        <Link href="/shop" className="mt-6 inline-block rounded-full bg-cream px-8 py-4 font-medium text-ink hover:bg-bone">
+      <div className="mt-10 surface">
+        <p className="text-floral/70">Your cart is empty.</p>
+        <Link href="/shop" className="mt-6 btn-primary">
           Shop the collection
         </Link>
       </div>
@@ -82,11 +82,11 @@ export default function CheckoutForm({ defaults, addresses, razorpay, fees }: Pr
       <div className="min-w-0 space-y-8">
         {addresses.length > 0 && (
           <label className="block">
-            <span className="text-[13px] uppercase leading-5 tracking-[0.14em] text-gold">Saved address</span>
+            <span className="eyebrow">Saved address</span>
             <select
               onChange={(event) => pickSaved(event.target.value)}
               defaultValue=""
-              className="mt-2 w-full rounded-2xl border border-gold/20 bg-ink px-4 py-3 text-base text-cream focus:border-gold"
+              className="mt-2 w-full rounded-2xl border border-bone/20 bg-floral/[0.06] px-4 py-3 text-base text-floral focus:border-bone"
             >
               <option value="">Choose a saved address</option>
               {addresses.map((a) => (
@@ -101,14 +101,14 @@ export default function CheckoutForm({ defaults, addresses, razorpay, fees }: Pr
         <PaymentChoice method={method} onChange={setMethod} razorpay={razorpay} codFee={fees.codFee} />
       </div>
 
-      <aside className="h-fit space-y-5 rounded-2xl border border-gold/20 bg-card/25 p-5 md:p-8 lg:sticky lg:top-28">
-        <h2 className="font-serif text-xl font-semibold text-cream">Your order</h2>
+      <aside className="h-fit space-y-5 surface lg:sticky lg:top-28">
+        <h2 className="font-display text-xl font-semibold text-floral">Your order</h2>
         {error && <FormNote tone="error">{error}</FormNote>}
         {!quote ? (
-          <p className="text-cream/60">Loading prices</p>
+          <p className="text-floral/60">Loading prices</p>
         ) : (
           <>
-            <ul className="space-y-2 text-[13px] text-cream/80">
+            <ul className="space-y-2 text-[13px] text-floral/80">
               {quote.lines.map((line) => (
                 <li key={line.id} className="flex justify-between gap-4">
                   <span className="min-w-0 break-words">{line.name} x {line.qty}</span>
@@ -123,7 +123,7 @@ export default function CheckoutForm({ defaults, addresses, razorpay, fees }: Pr
         <button
           type="submit"
           disabled={pending || !quote || quote.lines.length === 0}
-          className="w-full rounded-full bg-cream px-8 py-4 font-medium text-ink transition-colors hover:bg-bone disabled:opacity-60"
+          className="w-full btn-primary disabled:opacity-60"
         >
           {pending ? "Placing your order" : method === "cod" ? `Place order${quote ? `, ${formatINR(quote.total)}` : ""}` : `Pay${quote ? ` ${formatINR(quote.total)}` : ""}`}
         </button>

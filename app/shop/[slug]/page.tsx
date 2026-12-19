@@ -13,7 +13,7 @@ export const dynamicParams = true;
 
 type Props = { params: Promise<{ slug: string }> };
 
-const small = "text-[13px] uppercase leading-5 tracking-[0.14em] text-gold";
+const small = "eyebrow";
 
 export async function generateStaticParams() {
   const { categories } = await getShop();
@@ -37,21 +37,21 @@ export default async function CategoryPage({ params }: Props) {
   const facts = [category.size_label, category.badge].filter(Boolean).join(" | ");
 
   return (
-    <main className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
-      <nav aria-label="Breadcrumb" className="text-[13px] leading-5 text-cream/50">
-        <Link href="/shop" className="hover:text-gold">
+    <main className="container-lux section">
+      <nav aria-label="Breadcrumb" className="text-[13px] leading-5 text-floral/50">
+        <Link href="/shop" className="hover:text-bone">
           Shop
         </Link>{" "}
-        / <span className="text-cream/80">{category.name}</span>
+        / <span className="text-floral/80">{category.name}</span>
       </nav>
 
       {facts && <p className={`${small} mt-8`}>{facts}</p>}
-      <h1 className="mt-4 font-serif text-[40px] font-bold leading-[48px] tracking-[-0.01em] text-cream">
+      <h1 className="mt-4 h1">
         {category.name}
       </h1>
-      {category.description && <p className="mt-3 max-w-md text-cream/70">{category.description}</p>}
+      {category.description && <p className="mt-3 max-w-md text-floral/70">{category.description}</p>}
 
-      <div id="notes" className="mt-12 scroll-mt-24 border-t border-gold/20 pt-10">
+      <div id="notes" className="mt-12 scroll-mt-24 border-t border-bone/20 pt-10">
         <Suspense fallback={<ProductGrid products={products} />}>
           <ProductFilter products={products} notes={category.families} />
         </Suspense>

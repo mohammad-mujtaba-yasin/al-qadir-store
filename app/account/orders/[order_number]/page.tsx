@@ -28,11 +28,11 @@ export default async function AccountOrderPage({ params }: Props) {
   const reviewable = order.status === "delivered" ? order.items.filter((i) => i.product_id) : [];
   return (
     <main className="mx-auto max-w-4xl px-5 py-16 md:px-8 md:py-24">
-      <Link href="/account/orders" className="text-[13px] uppercase tracking-[0.14em] text-cream/50 hover:text-gold print:hidden">
+      <Link href="/account/orders" className="text-[13px] uppercase tracking-[0.14em] text-floral/50 hover:text-bone print:hidden">
         Your orders
       </Link>
-      <h1 className="mt-4 font-serif text-[40px] font-bold leading-[48px] tracking-[-0.01em] text-cream">Invoice</h1>
-      <p className="mt-2 text-[13px] text-cream/60">AL QADIR | Prices include all taxes.</p>
+      <h1 className="mt-4 h1">Invoice</h1>
+      <p className="mt-2 text-[13px] text-floral/60">AL QADIR | Prices include all taxes.</p>
       <div className="mt-8">
         <OrderCard order={order}>
           <OrderActions order={order} />
@@ -41,11 +41,11 @@ export default async function AccountOrderPage({ params }: Props) {
 
       {reviewable.length > 0 && (
         <section className="mt-12 space-y-8 print:hidden" aria-labelledby="review-heading">
-          <h2 id="review-heading" className="font-serif text-[28px] font-semibold leading-9 text-cream">
+          <h2 id="review-heading" className="h2">
             Review your fragrances
           </h2>
           {reviewable.map((item) => (
-            <div key={item.product_id} className="rounded-2xl border border-gold/10 bg-card/25 p-5 md:p-8">
+            <div key={item.product_id} className="surface">
               <ReviewForm productId={item.product_id as string} name={item.name} />
             </div>
           ))}

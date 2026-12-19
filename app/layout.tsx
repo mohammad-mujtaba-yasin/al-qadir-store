@@ -1,21 +1,34 @@
 import type { Metadata, Viewport } from "next";
-import { Jost } from "next/font/google";
+import { Bodoni_Moda, Jost } from "next/font/google";
 import Analytics from "@/components/Analytics";
 import CartHost from "@/components/cart/CartHost";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import SiteChrome from "@/components/SiteChrome";
+import ScrollFx from "@/components/ScrollFx";
 import SmoothScroll from "@/components/SmoothScroll";
+import TopStrip from "@/components/TopStrip";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { SUPPORT_EMAIL } from "@/lib/links";
 import { jsonLdText, organizationJsonLd } from "@/lib/seo";
 import { getSiteData } from "@/lib/site";
 import "./globals.css";
+import "./fx.css";
 
-const jost = Jost({
+// Bodoni Moda: headings, logo, product names (large sizes only). Jost: body, buttons, labels.
+// next/font self-hosts both and sizes the fallback, so the swap causes no layout shift.
+const display = Bodoni_Moda({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-jost",
+  weight: ["500", "600", "700", "800"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const body = Jost({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-body",
   display: "swap",
 });
 
@@ -40,12 +53,14 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const site = await getSiteData();
 
   return (
-    <html lang="en" className={jost.variable}>
-      <body className="flex min-h-screen flex-col bg-ink font-sans text-base leading-[26px] text-cream antialiased">
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
+      <body className="flex min-h-screen flex-col bg-smoke font-sans text-base leading-[26px] text-floral antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(organizationJsonLd(site.contact, SUPPORT_EMAIL)) }} />
         <Analytics />
         <SmoothScroll />
+        <ScrollFx />
         <SiteChrome>
+          <TopStrip fees={site.fees} />
           <Header site={site} />
         </SiteChrome>
         <div className="flex-1">{children}</div>

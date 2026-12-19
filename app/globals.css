@@ -3,17 +3,15 @@
 @tailwind utilities;
 
 /*
- * Design tokens (same values as tailwind.config.js). Smoky Black page, Olive Drab muted surfaces only,
- * Bone secondary text and borders, Floral White main text and primary buttons. Dark only.
+ * AL QADIR palette: the only 4 colours on the site (tailwind.config.js reads these channels).
+ * Smoky Black page, Olive Drab muted surfaces only, Bone secondary text and lines, Floral White text and buttons.
  */
 :root {
   color-scheme: dark;
-  --ink: #11120d;
-  --olive: #565449;
-  --bone: #d8cfbc;
-  --cream: #fffbf4;
-  --hairline: rgb(216 207 188 / 0.2);
-  --radius: 1rem;
+  --smoke: 17 18 13; /* #11120D */
+  --olive: 86 84 73; /* #565449 */
+  --bone: 216 207 188; /* #D8CFBC */
+  --floral: 255 251 244; /* #FFFBF4 */
   --header-h: 4rem;
   --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -24,22 +22,31 @@
   }
 }
 
-/* One visible focus ring for keyboard users across the site. */
 :focus-visible {
-  outline: 2px solid var(--bone);
+  outline: 2px solid rgb(var(--bone));
   outline-offset: 4px;
 }
 
 html,
 body {
-  background: var(--ink);
-  color: var(--cream);
+  background-color: rgb(var(--smoke));
+  color: rgb(var(--floral));
   overflow-x: clip;
 }
 
+/* Page depth on every route: soft olive and bone glows repeating down the page. Static paint, no blur filter. */
+body {
+  background-image:
+    radial-gradient(44rem 30rem at 92% 6%, rgb(var(--olive) / 0.26), transparent 70%),
+    radial-gradient(34rem 26rem at 4% 48%, rgb(var(--bone) / 0.06), transparent 70%),
+    radial-gradient(40rem 30rem at 96% 90%, rgb(var(--olive) / 0.18), transparent 70%);
+  background-size: 100% 1800px;
+  background-repeat: repeat-y;
+}
+
 ::selection {
-  background: var(--bone);
-  color: var(--ink);
+  background: rgb(var(--bone));
+  color: rgb(var(--smoke));
 }
 
 @layer components {
@@ -47,86 +54,199 @@ body {
     @apply mx-auto w-full max-w-7xl px-5 md:px-8;
   }
   .section {
-    @apply py-16 md:py-24;
+    @apply py-20 md:py-32;
   }
-  .eyebrow {
-    @apply text-[13px] uppercase leading-5 tracking-[0.14em] text-gold;
-  }
-  .h1 {
-    @apply font-serif text-[40px] font-bold leading-[48px] tracking-[-0.01em] text-cream;
-  }
-  .h2 {
-    @apply font-serif text-[28px] font-semibold leading-9 text-cream;
-  }
-  .text-muted {
-    color: rgb(216 207 188 / 0.75); /* bone */
-  }
-  .surface {
-    @apply rounded-2xl border border-gold/10 bg-card p-5 md:p-8;
+  /* Very subtle olive band for alternating sections (palette opacity only). */
+  .section-tint {
+    @apply bg-olive/[0.07];
   }
 
-  /* Buttons: 44px min height everywhere. */
-  .btn-gold {
-    @apply inline-flex min-h-11 items-center justify-center rounded-full bg-cream px-8 py-4 font-medium text-ink transition-colors hover:bg-bone;
+  /* Type: Bodoni Moda display, Jost labels. */
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase leading-4 tracking-[0.28em] text-bone md:text-xs;
   }
-  .btn-ghost {
-    @apply inline-flex min-h-11 items-center justify-center rounded-full border border-gold/40 px-8 py-4 text-cream transition-colors hover:border-gold hover:text-gold;
+  .display-xl {
+    @apply font-display text-[44px] font-medium leading-[1.02] tracking-[-0.02em] text-floral sm:text-6xl lg:text-[88px];
+  }
+  .h1 {
+    @apply font-display text-[40px] font-medium leading-[1.08] tracking-[-0.015em] text-floral md:text-5xl;
+  }
+  .h2 {
+    @apply font-display text-[32px] font-medium leading-[1.1] tracking-[-0.01em] text-floral md:text-[44px];
+  }
+  .hairline {
+    @apply h-px w-full bg-bone/20;
+  }
+  .text-muted {
+    @apply text-bone/80;
+  }
+
+  /*
+   * Glass recipe, no blur: diagonal sheen, brighter top edge, inset highlight + inset bottom shade, and two outer
+   * shadows (close + large) so the surface floats. Depth from light and shadow, so long lists stay cheap on phones.
+   */
+  .glass {
+    position: relative;
+    border: 1px solid rgb(var(--bone) / 0.15);
+    border-top-color: rgb(var(--bone) / 0.35);
+    background-image: linear-gradient(135deg, rgb(var(--floral) / 0.12) 0%, rgb(var(--floral) / 0.05) 45%, rgb(var(--bone) / 0.04) 100%);
+    background-color: rgb(var(--smoke) / 0.55);
+    box-shadow:
+      inset 0 1px 0 rgb(var(--floral) / 0.16),
+      inset 0 -18px 30px -24px rgb(var(--smoke) / 0.9),
+      0 2px 6px -1px rgb(var(--smoke) / 0.8),
+      0 34px 70px -26px rgb(var(--smoke) / 1);
+  }
+  /* Raised strip inside a glass card (price + Add row). */
+  .glass-strip {
+    border: 1px solid rgb(var(--bone) / 0.14);
+    border-top-color: rgb(var(--bone) / 0.32);
+    background-image: linear-gradient(180deg, rgb(var(--floral) / 0.1), rgb(var(--floral) / 0.03));
+    box-shadow:
+      inset 0 1px 0 rgb(var(--floral) / 0.14),
+      0 12px 22px -14px rgb(var(--smoke) / 1);
+  }
+  /* Small floating chip that overlaps an image or card edge. */
+  .glass-chip {
+    @apply inline-flex items-center rounded-full px-3 py-1.5 text-[10px] font-medium uppercase leading-none tracking-[0.18em] text-floral;
+    border: 1px solid rgb(var(--bone) / 0.2);
+    border-top-color: rgb(var(--bone) / 0.4);
+    background-image: linear-gradient(135deg, rgb(var(--floral) / 0.16), rgb(var(--bone) / 0.05));
+    background-color: rgb(var(--smoke) / 0.82);
+    box-shadow: 0 10px 22px -10px rgb(var(--smoke) / 1);
+  }
+  .card-glass {
+    @apply glass rounded-glass;
+  }
+  .surface {
+    @apply card-glass p-5 md:p-8;
+  }
+
+  /* Buttons and controls: 44px minimum everywhere. */
+  .btn-primary {
+    @apply inline-flex min-h-12 items-center justify-center rounded-full bg-floral px-8 text-[13px] font-medium uppercase tracking-[0.18em] text-smoke transition-colors hover:bg-bone;
+  }
+  .btn-outline {
+    @apply inline-flex min-h-12 items-center justify-center rounded-full border border-bone/40 px-8 text-[13px] font-medium uppercase tracking-[0.18em] text-floral transition-colors hover:border-floral hover:bg-floral/[0.06];
   }
   .btn-icon {
-    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-cream/80 transition-colors hover:text-gold;
+    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-bone/20 bg-floral/[0.06] text-floral/85 transition-colors hover:border-bone/50 hover:text-floral;
   }
   .input-lux {
-    @apply min-h-11 w-full rounded-full border border-gold/20 bg-ink px-4 py-3 text-base text-cream placeholder:text-cream/30 focus:border-gold focus:outline-none;
+    @apply min-h-11 w-full rounded-full border border-bone/20 bg-floral/[0.06] px-4 py-3 text-base text-floral placeholder:text-bone/50 focus:border-bone/60 focus:outline-none;
+  }
+  .chip {
+    @apply inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-bone/20 bg-floral/[0.06] px-5 text-[12px] font-medium uppercase tracking-[0.18em] text-bone transition-colors hover:border-bone/50 hover:text-floral;
+  }
+  .chip-on {
+    @apply border-floral bg-floral text-smoke hover:text-smoke;
   }
   .badge-lux {
-    @apply inline-flex items-center rounded-full border border-gold/30 px-3 py-1 text-[11px] uppercase leading-4 tracking-[0.14em] text-gold;
+    @apply inline-flex items-center rounded-full border border-bone/30 px-3 py-1 text-[11px] uppercase leading-4 tracking-[0.18em] text-bone;
   }
   .nav-link {
-    @apply inline-flex min-h-11 items-center text-[13px] uppercase leading-5 tracking-[0.14em] text-cream/80 transition-colors hover:text-gold;
+    @apply u-link inline-flex min-h-11 items-center text-[12px] font-medium uppercase tracking-[0.22em] text-floral/75 transition-colors hover:text-floral;
+  }
+  /* Bone underline that grows from the left on hover. */
+  .u-link {
+    background-image: linear-gradient(rgb(var(--bone)), rgb(var(--bone)));
+    background-position: 0 calc(100% - 10px);
+    background-repeat: no-repeat;
+    background-size: 0 1px;
+    transition:
+      background-size 400ms var(--ease-lux),
+      color 200ms;
+  }
+  .u-link:hover {
+    background-size: 100% 1px;
   }
 
   /* Hairline with a four-point star in the middle (editorial divider). */
   .ornament {
-    @apply flex items-center gap-4 text-gold;
+    @apply flex items-center gap-4 text-bone;
   }
   .ornament::before,
   .ornament::after {
     content: "";
-    @apply h-px flex-1 bg-gold/20;
+    @apply h-px flex-1 bg-bone/20;
+  }
+
+  /* Arch frame for the hero bottle. */
+  .arch {
+    border-radius: 999px 999px 1.75rem 1.75rem;
+  }
+
+  /* Big static ghost word behind a section. */
+  .ghost-word {
+    @apply pointer-events-none select-none whitespace-nowrap font-display font-semibold leading-none text-bone/[0.07];
+    font-size: clamp(5rem, 22vw, 18rem);
+  }
+
+  /* Static background depth behind the hero: one olive glow, one faint bone glow. */
+  .hero-glow {
+    background:
+      radial-gradient(ellipse 60% 55% at 72% 42%, rgb(var(--olive) / 0.42), transparent 70%),
+      radial-gradient(circle at 12% 88%, rgb(var(--bone) / 0.05), transparent 45%);
   }
 
   /*
-   * Tasteful glass: header, drawers and the hero card only (product cards stay translucent, no blur).
-   * Solid black by default; blur only on a fine pointer with motion allowed and
-   * not low-end (SmoothScroll sets html[data-low-end]). The header blurs a ::before layer so the
-   * fixed-position mobile drawer inside it is never trapped by a backdrop-filter containing block.
+   * Real blur (18px, saturate 140%): header, cart drawer, menu overlay, hero glass card, and floating buttons
+   * on desktop. Solid Smoky Black on low-end (html[data-low-end]) or without backdrop-filter support.
+   * The header is clear at the top and turns to glass after 40px (html[data-scrolled], set by ScrollFx).
+   * It blurs a ::before layer so the fixed mobile drawer inside it is never trapped by backdrop-filter.
    */
   .glass-header {
     @apply relative isolate;
   }
   .glass-header::before {
     content: "";
-    @apply absolute inset-0 -z-10 bg-ink;
+    @apply absolute inset-0 -z-10;
+    background-color: transparent;
+    transition:
+      background-color 400ms,
+      box-shadow 400ms;
+  }
+  html[data-scrolled] .glass-header::before {
+    background-color: rgb(var(--smoke) / 0.97);
+    box-shadow: 0 18px 40px -18px rgb(var(--smoke) / 1);
   }
   .glass-drawer {
-    @apply bg-ink;
+    @apply bg-smoke;
   }
-  /* Hero card: frosted panel over the hero photo, thin Bone hairline + inset highlight. */
   .glass-card {
-    @apply border border-gold/20 bg-ink/90;
-    box-shadow: inset 0 1px 0 rgb(255 251 244 / 0.08);
+    @apply glass;
+    background-color: rgb(var(--smoke) / 0.94);
   }
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-      html:not([data-low-end]) .glass-header::before {
-        @apply bg-ink/70 backdrop-blur-md;
-      }
-      html:not([data-low-end]) .glass-drawer {
-        @apply bg-ink/85 backdrop-blur-lg;
-      }
-      html:not([data-low-end]) .glass-card {
-        @apply bg-ink/55 backdrop-blur-md;
-      }
+  .glass-float {
+    @apply border border-bone/25 bg-smoke;
+    box-shadow: 0 14px 30px -12px rgb(var(--smoke) / 1);
+  }
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html:not([data-low-end])[data-scrolled] .glass-header::before,
+  html:not([data-low-end]) .glass-drawer,
+  html:not([data-low-end]) .glass-card {
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
+  html:not([data-low-end])[data-scrolled] .glass-header::before {
+    background-color: rgb(var(--smoke) / 0.6);
+    background-image: linear-gradient(180deg, rgb(var(--floral) / 0.08), rgb(var(--floral) / 0.02));
+  }
+  html:not([data-low-end]) .glass-drawer {
+    background-color: rgb(var(--smoke) / 0.8);
+    background-image: linear-gradient(160deg, rgb(var(--floral) / 0.09), rgb(var(--bone) / 0.02));
+  }
+  html:not([data-low-end]) .glass-card {
+    background-color: rgb(var(--smoke) / 0.42);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    html:not([data-low-end]) .glass-float {
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(18px) saturate(140%);
+      background-color: rgb(var(--smoke) / 0.45);
+      background-image: linear-gradient(135deg, rgb(var(--floral) / 0.14), rgb(var(--bone) / 0.04));
     }
   }
 }
@@ -136,7 +256,7 @@ body {
     text-wrap: balance;
   }
 
-  /* Gold lattice, used at opacity-5 */
+  /* Bone lattice, used at opacity-5 */
   .bg-pattern {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M24 4 44 24 24 44 4 24Z' fill='none' stroke='%23D8CFBC'/%3E%3C/svg%3E");
   }
@@ -144,19 +264,8 @@ body {
   .no-scrollbar {
     scrollbar-width: none;
   }
-
   .no-scrollbar::-webkit-scrollbar {
     display: none;
-  }
-
-  /* CSS-only hover tilt for cards: transform only, mouse devices only, off for reduced motion. */
-  .tilt {
-    transition: transform 500ms var(--ease-lux);
-  }
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .tilt:hover {
-      transform: perspective(900px) rotateX(3deg) rotateY(-3deg) translateY(-4px);
-    }
   }
 
   /* Drawer entrance: transform + opacity only. */

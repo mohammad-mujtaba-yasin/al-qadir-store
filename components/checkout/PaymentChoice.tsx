@@ -14,13 +14,13 @@ export default function PaymentChoice({ method, onChange, razorpay, codFee }: Pr
   ];
   return (
     <fieldset>
-      <legend className="text-[13px] uppercase leading-5 tracking-[0.14em] text-gold">Payment</legend>
+      <legend className="eyebrow">Payment</legend>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         {options.map((option) => (
           <label
             key={option.value}
             className={`flex cursor-pointer gap-3 rounded-2xl border p-5 transition-colors ${
-              method === option.value ? "border-gold bg-card/25" : "border-gold/20 hover:border-gold/60"
+              method === option.value ? "border-bone bg-olive/25" : "border-bone/20 hover:border-bone/60"
             }`}
           >
             <input
@@ -29,11 +29,11 @@ export default function PaymentChoice({ method, onChange, razorpay, codFee }: Pr
               value={option.value}
               checked={method === option.value}
               onChange={() => onChange(option.value)}
-              className="mt-1 h-4 w-4 accent-gold"
+              className="mt-1 h-4 w-4 accent-bone"
             />
             <span>
-              <span className="block font-medium text-cream">{option.title}</span>
-              <span className="block text-[13px] leading-5 text-cream/60">{option.note}</span>
+              <span className="block font-medium text-floral">{option.title}</span>
+              <span className="block text-[13px] leading-5 text-floral/60">{option.note}</span>
             </span>
           </label>
         ))}

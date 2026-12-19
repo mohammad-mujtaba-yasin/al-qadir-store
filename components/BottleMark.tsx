@@ -1,6 +1,6 @@
 type Props = { shape?: "bottle" | "jar"; className?: string };
 
-/** Thin gold line drawing shown when a product photo is missing. */
+/** Thin Bone line drawing shown when a product photo is missing. */
 export default function BottleMark({ shape = "bottle", className }: Props) {
   return (
     <svg

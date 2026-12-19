@@ -16,13 +16,13 @@ const day = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", y
 
 export default function OrderCard({ order, children }: Props) {
   return (
-    <article className="rounded-2xl border border-gold/20 bg-card/25 p-5 md:p-8">
+    <article className="surface">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <div className="min-w-0">
-          <p className={`${small} text-gold`}>{order.status_label}</p>
-          <h2 className="mt-1 break-all font-serif text-2xl font-semibold text-cream">{order.order_number}</h2>
+          <p className={`${small} text-bone`}>{order.status_label}</p>
+          <h2 className="mt-1 break-all font-display text-2xl font-semibold text-floral">{order.order_number}</h2>
         </div>
-        <p className="text-[13px] text-cream/60">
+        <p className="text-[13px] text-floral/60">
           {day.format(new Date(order.placed_at))} | {order.payment_label}
         </p>
       </div>
@@ -31,41 +31,41 @@ export default function OrderCard({ order, children }: Props) {
         <OrderTimeline order={order} />
       </div>
 
-      <ul className="mt-8 divide-y divide-gold/10 border-t border-gold/20">
+      <ul className="mt-8 divide-y divide-bone/10 border-t border-bone/20">
         {order.items.map((item, i) => (
           <li key={`${item.name}-${i}`} className={`${row} py-4`}>
-            <span className="min-w-0 break-words text-cream">
+            <span className="min-w-0 break-words text-floral">
               {item.slug ? (
-                <Link href={productHref(item.slug)} className="hover:text-gold">
+                <Link href={productHref(item.slug)} className="hover:text-bone">
                   {item.name}
                 </Link>
               ) : (
                 item.name
               )}
-              <span className="text-cream/50"> x {item.qty}</span>
+              <span className="text-floral/50"> x {item.qty}</span>
             </span>
-            <span className="text-cream">{formatINR(item.lineTotal)}</span>
+            <span className="text-floral">{formatINR(item.lineTotal)}</span>
           </li>
         ))}
       </ul>
 
-      <dl className="space-y-2 border-t border-gold/20 pt-4 text-cream/80">
+      <dl className="space-y-2 border-t border-bone/20 pt-4 text-floral/80">
         <div className={row}><dt>Subtotal</dt><dd>{formatINR(order.subtotal)}</dd></div>
         {order.discount > 0 && (
-          <div className={row}><dt>Coupon {order.coupon_code}</dt><dd className="text-gold">-{formatINR(order.discount)}</dd></div>
+          <div className={row}><dt>Coupon {order.coupon_code}</dt><dd className="text-bone">-{formatINR(order.discount)}</dd></div>
         )}
         <div className={row}><dt>Shipping</dt><dd>{order.shipping_fee === 0 ? "Free" : formatINR(order.shipping_fee)}</dd></div>
         {order.cod_fee > 0 && <div className={row}><dt>Cash on delivery fee</dt><dd>{formatINR(order.cod_fee)}</dd></div>}
-        <div className={`${row} border-t border-gold/20 pt-3 font-serif text-xl font-semibold text-cream`}>
+        <div className={`${row} border-t border-bone/20 pt-3 font-display text-xl font-semibold text-floral`}>
           <dt>Total</dt>
           <dd>{formatINR(order.total)}</dd>
         </div>
       </dl>
 
       {order.address && (
-        <div className="mt-6 border-t border-gold/20 pt-6 text-cream/70">
-          <p className={`${small} text-gold`}>Delivering to</p>
-          <p className="mt-2 text-cream">{order.address.name}</p>
+        <div className="mt-6 border-t border-bone/20 pt-6 text-floral/70">
+          <p className={`${small} text-bone`}>Delivering to</p>
+          <p className="mt-2 text-floral">{order.address.name}</p>
           {order.address.lines.map((line) => (
             <p key={line} className="break-words">{line}</p>
           ))}

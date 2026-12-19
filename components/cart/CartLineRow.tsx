@@ -12,27 +12,27 @@ import { productHref } from "@/lib/links";
 import { productPhoto } from "@/lib/product-photos";
 import type { CartLine } from "@/lib/types";
 
-const step = "flex h-11 w-11 items-center justify-center rounded-full border border-gold/30 text-cream hover:border-gold disabled:opacity-40";
+const step = "flex h-11 w-11 items-center justify-center rounded-full border border-bone/25 bg-floral/[0.06] text-floral hover:border-bone/60 disabled:opacity-40";
 
 export default function CartLineRow({ line }: { line: CartLine }) {
   const photo = productPhoto(line.slug, line.image_url);
   return (
     <li className="flex gap-4 py-5">
-      <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-2xl border border-gold/15 bg-card/20">
+      <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-[16px] border border-bone/20 bg-olive/25">
         {photo ? (
           <Image src={photo} alt="" fill sizes="80px" className="object-cover" />
         ) : (
-          <BottleMark shape={line.shape} className="h-full w-full p-4 text-gold/60" />
+          <BottleMark shape={line.shape} className="h-full w-full p-4 text-bone/60" />
         )}
       </div>
       <div className="min-w-0 flex-1">
-        <p className="text-[13px] uppercase leading-5 tracking-[0.14em] text-gold">
+        <p className="eyebrow">
           {[line.size_label, line.badge].filter(Boolean).join(" | ")}
         </p>
-        <Link href={productHref(line.slug)} onClick={cart.close} className="block break-words font-serif text-lg font-semibold leading-6 text-cream hover:text-goldlight">
+        <Link href={productHref(line.slug)} onClick={cart.close} className="block break-words font-display text-xl font-medium leading-7 text-floral hover:text-bone">
           {line.name}
         </Link>
-        <p className="mt-1 text-[13px] leading-5 text-cream/60">
+        <p className="mt-1 text-[13px] leading-5 text-bone/75">
           {formatINR(line.price)} each{line.stock.state === "low" && ` | ${line.stock.label}`}
         </p>
         <div className="mt-3 flex items-center justify-between gap-3">
@@ -40,7 +40,7 @@ export default function CartLineRow({ line }: { line: CartLine }) {
             <button type="button" className={step} onClick={() => cart.setQty(line.id, line.qty - 1)} aria-label="One less">
               -
             </button>
-            <span className="w-6 text-center text-cream" aria-live="polite">{line.qty}</span>
+            <span className="w-6 text-center text-floral" aria-live="polite">{line.qty}</span>
             <button
               type="button"
               className={step}
@@ -51,9 +51,9 @@ export default function CartLineRow({ line }: { line: CartLine }) {
               +
             </button>
           </div>
-          <p className="font-medium text-cream">{formatINR(line.lineTotal)}</p>
+          <p className="font-medium text-floral">{formatINR(line.lineTotal)}</p>
         </div>
-        <button type="button" onClick={() => cart.remove(line.id)} className="mt-1 inline-block py-3 text-[13px] uppercase tracking-[0.14em] text-cream/50 hover:text-cream">
+        <button type="button" onClick={() => cart.remove(line.id)} className="mt-1 inline-block py-3 text-[13px] uppercase tracking-[0.14em] text-floral/50 hover:text-floral">
           Remove
         </button>
       </div>
