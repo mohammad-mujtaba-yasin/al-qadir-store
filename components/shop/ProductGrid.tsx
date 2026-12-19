@@ -8,7 +8,7 @@ type Props = { products: Product[]; empty?: string; priorityFirst?: boolean };
 
 export default function ProductGrid({ products, empty = "New fragrances are on the way.", priorityFirst = false }: Props) {
   if (products.length === 0) {
-    return <p className="rounded-2xl border border-gold/20 bg-card p-5 text-cream/70 md:p-8">{empty}</p>;
+    return <p className="rounded-2xl border border-gold/20 bg-card/25 p-5 text-cream/70 md:p-8">{empty}</p>;
   }
 
   return (

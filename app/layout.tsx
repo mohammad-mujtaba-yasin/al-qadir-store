@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Jost, Playfair_Display } from "next/font/google";
+import { Jost } from "next/font/google";
 import Analytics from "@/components/Analytics";
 import CartHost from "@/components/cart/CartHost";
 import Footer from "@/components/Footer";
@@ -12,16 +12,9 @@ import { jsonLdText, organizationJsonLd } from "@/lib/seo";
 import { getSiteData } from "@/lib/site";
 import "./globals.css";
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-playfair",
-  display: "swap",
-});
-
 const jost = Jost({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-jost",
   display: "swap",
 });
@@ -40,14 +33,14 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description, images: [ogImage] },
 };
 
-export const viewport: Viewport = { themeColor: "#0A0A0A", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#11120D", colorScheme: "dark" };
 
 /** Header, footer and WhatsApp data come from the anon client (cached 1 hour), so pages stay static. */
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const site = await getSiteData();
 
   return (
-    <html lang="en" className={`${playfair.variable} ${jost.variable}`}>
+    <html lang="en" className={jost.variable}>
       <body className="flex min-h-screen flex-col bg-ink font-sans text-base leading-[26px] text-cream antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(organizationJsonLd(site.contact, SUPPORT_EMAIL)) }} />
         <Analytics />

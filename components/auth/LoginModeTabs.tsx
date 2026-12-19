@@ -14,7 +14,7 @@ export default function LoginModeTabs({ mode, onChange }: Props) {
           type="button"
           aria-pressed={mode === option}
           onClick={() => onChange(option)}
-          className={`${tab} ${mode === option ? "bg-gold text-ink" : "text-cream/70 hover:text-cream"}`}
+          className={`${tab} ${mode === option ? "bg-cream text-ink" : "text-cream/70 hover:text-cream"}`}
         >
           {option === "code" ? "Email code" : "Password"}
         </button>

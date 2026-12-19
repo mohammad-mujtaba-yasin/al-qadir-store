@@ -49,7 +49,7 @@ export default function ReviewForm({ productId, name }: Props) {
               aria-pressed={rating === n}
               aria-label={`${n} of 5`}
               onClick={() => setRating(n)}
-              className={`h-10 w-10 rounded-full border text-[13px] ${n <= rating ? "border-gold bg-gold text-ink" : "border-gold/30 text-cream/60"}`}
+              className={`h-10 w-10 rounded-full border text-[13px] ${n <= rating ? "border-gold bg-cream text-ink" : "border-gold/30 text-cream/60"}`}
             >
               {n}
             </button>

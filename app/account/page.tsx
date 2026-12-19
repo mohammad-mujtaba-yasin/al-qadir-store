@@ -45,7 +45,7 @@ export default async function AccountPage() {
 
           <section className="mt-12 border-t border-gold/20 pt-8">
             <h2 className={h2}>Profile</h2>
-            <div className="mt-6 rounded-2xl border border-gold/10 bg-card p-5 md:p-8">
+            <div className="mt-6 rounded-2xl border border-gold/10 bg-card/25 p-5 md:p-8">
               <ProfileForm name={profile?.name ?? ""} phone={profile?.phone ?? ""} />
             </div>
           </section>
@@ -63,7 +63,7 @@ export default async function AccountPage() {
                 ))}
               </ul>
             )}
-            <details className="mt-6 rounded-2xl border border-gold/10 bg-card p-5 md:p-8" open={addresses.length === 0}>
+            <details className="mt-6 rounded-2xl border border-gold/10 bg-card/25 p-5 md:p-8" open={addresses.length === 0}>
               <summary className={`${small} cursor-pointer hover:text-goldlight`}>Add an address</summary>
               <div className="mt-6">
                 <AddressForm defaults={{ name: profile?.name ?? "", phone: profile?.phone ?? "" }} />

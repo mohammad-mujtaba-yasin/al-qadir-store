@@ -17,7 +17,7 @@ export default function ComingSoon({ eyebrow, title, body }: Props) {
         <p className="mt-3 max-w-md text-cream/70">{body}</p>
         <Link
           href="/shop"
-          className="mt-10 inline-block rounded-full bg-gold px-8 py-4 font-medium text-ink transition-colors hover:bg-goldlight"
+          className="mt-10 inline-block rounded-full bg-cream px-8 py-4 font-medium text-ink transition-colors hover:bg-bone"
         >
           Shop the collection
         </Link>

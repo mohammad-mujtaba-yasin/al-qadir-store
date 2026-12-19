@@ -3,13 +3,14 @@
 
 import ProductImage from "@/components/ProductImage";
 import { shapeFor } from "@/lib/catalog";
+import { productPhoto } from "@/lib/product-photos";
 import type { ProductDetail } from "@/lib/types";
 
 type Props = { product: ProductDetail };
 
 export default function ProductGallery({ product }: Props) {
   const shape = shapeFor(product.category);
-  const images = product.images.length > 0 ? product.images : [null];
+  const images = product.images.length > 0 ? product.images : [productPhoto(product.slug, null)];
 
   return (
     <div className="min-w-0">
@@ -20,7 +21,7 @@ export default function ProductGallery({ product }: Props) {
         {images.map((src, index) => (
           <li
             key={src ?? "placeholder"}
-            className="relative aspect-[4/5] w-full shrink-0 snap-center overflow-hidden rounded-2xl border border-gold/10 bg-card"
+            className="relative aspect-[4/5] w-full shrink-0 snap-center overflow-hidden rounded-2xl border border-gold/15 bg-card/20"
           >
             <div className="bg-pattern absolute inset-0 opacity-5" aria-hidden="true" />
             <ProductImage

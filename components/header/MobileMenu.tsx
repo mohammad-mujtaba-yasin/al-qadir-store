@@ -46,7 +46,7 @@ export default function MobileMenu({ site }: Props) {
           aria-modal="true"
           aria-label="Menu"
           data-lenis-prevent
-          className="glass-drawer anim-drawer-in fixed inset-0 z-50 overflow-y-auto overscroll-contain"
+          className="anim-drawer-in fixed inset-0 bg-ink z-50 overflow-y-auto overscroll-contain"
         >
           <div className="flex h-[var(--header-h)] items-center justify-between border-b border-gold/15 px-5">
             <span className="font-serif text-lg font-semibold tracking-[0.24em] text-gold">AL QADIR</span>

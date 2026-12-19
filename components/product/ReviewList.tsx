@@ -23,13 +23,13 @@ export default function ReviewList({ reviews, ratingAvg, ratingCount }: Props) {
       </div>
 
       {reviews.length === 0 ? (
-        <p className="mt-6 rounded-2xl border border-gold/20 bg-card p-5 text-cream/70 md:p-8">
+        <p className="mt-6 rounded-2xl border border-gold/20 bg-card/25 p-5 text-cream/70 md:p-8">
           No reviews yet. Bought this fragrance? Tell us on WhatsApp.
         </p>
       ) : (
         <ul className="mt-6 grid gap-6 md:grid-cols-2">
           {reviews.map((review) => (
-            <li key={review.id} className="min-w-0 rounded-2xl border border-gold/10 bg-card p-5 md:p-8">
+            <li key={review.id} className="min-w-0 rounded-2xl border border-gold/10 bg-card/25 p-5 md:p-8">
               <p className="flex items-center gap-2 text-[13px] leading-5 text-cream/60">
                 <Stars rating={review.rating} className="h-3.5 w-3.5" />
                 <span className="sr-only">{review.rating} out of 5.</span>

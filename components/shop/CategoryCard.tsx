@@ -16,7 +16,7 @@ export default function CategoryCard({ category, priority = false }: Props) {
   return (
     <Link href={categoryHref(category.slug)} className="group block h-full">
       <article className="flex h-full flex-col">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-gold/10 bg-card">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-gold/10 bg-card/25">
           <div className="bg-pattern absolute inset-0 opacity-5" aria-hidden="true" />
           {category.image_url ? (
             <Image

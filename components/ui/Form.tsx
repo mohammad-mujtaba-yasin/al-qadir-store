@@ -41,7 +41,7 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & { pending?: boolean
 export function Button({ pending, variant = "gold", className = "", disabled, children, ...rest }: ButtonProps) {
   const look =
     variant === "gold"
-      ? "bg-gold text-ink hover:bg-goldlight"
+      ? "bg-cream text-ink hover:bg-bone"
       : "border border-gold/40 text-cream hover:border-gold";
   return (
     <button

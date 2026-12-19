@@ -32,7 +32,7 @@ export default async function Home() {
         <h1 className="font-serif text-[40px] font-bold leading-[48px] tracking-[-0.01em] text-cream">Wear Royalty</h1>
         <Link
           href="/shop"
-          className="mt-10 inline-block rounded-full bg-gold px-8 py-4 font-medium text-ink transition-colors hover:bg-goldlight"
+          className="mt-10 inline-block rounded-full bg-cream px-8 py-4 font-medium text-ink transition-colors hover:bg-bone"
         >
           Shop the collection
         </Link>

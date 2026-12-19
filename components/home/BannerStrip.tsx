@@ -9,7 +9,7 @@ type Props = { section: Extract<HomeSection, { kind: "banners" }> };
 
 function BannerCard({ banner }: { banner: Banner }) {
   const body = (
-    <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-gold/10 bg-card">
+    <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-gold/10 bg-card/25">
       <Image src={banner.image} alt={banner.title ?? ""} fill sizes="(min-width: 768px) 80vw, 100vw" className="object-cover" />
       {(banner.title || banner.subtitle) && (
         <div className="absolute inset-x-0 bottom-0 border-t border-gold/20 bg-ink/90 p-5 md:p-8">

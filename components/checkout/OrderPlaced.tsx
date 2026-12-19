@@ -22,7 +22,7 @@ export default function OrderPlaced() {
       <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
         <Link
           href={valid ? `/track?order=${encodeURIComponent(order)}` : "/track"}
-          className="rounded-full bg-gold px-8 py-4 font-medium text-ink hover:bg-goldlight"
+          className="rounded-full bg-cream px-8 py-4 font-medium text-ink hover:bg-bone"
         >
           Track this order
         </Link>

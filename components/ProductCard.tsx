@@ -4,6 +4,7 @@ import Link from "next/link";
 import ProductImage from "@/components/ProductImage";
 import { formatINR, shapeFor } from "@/lib/catalog";
 import { productHref } from "@/lib/links";
+import { productPhoto } from "@/lib/product-photos";
 import type { Product } from "@/lib/types";
 
 type Props = { product: Product; sizes?: string; priority?: boolean };
@@ -15,10 +16,11 @@ export default function ProductCard({ product, sizes = "(min-width: 768px) 25vw,
   return (
     <Link href={productHref(product.slug)} className="group block h-full">
       <article className="flex h-full flex-col">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-gold/10 bg-card">
+        {/* Translucent olive frame, no backdrop blur; the photo zooms gently on mouse hover only. */}
+        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-gold/15 bg-card/20 transition-colors group-hover:border-gold/40">
           <div className="bg-pattern absolute inset-0 opacity-5" aria-hidden="true" />
           <ProductImage
-            src={product.image_url}
+            src={productPhoto(product.slug, product.image_url)}
             alt={product.name}
             shape={shapeFor(category)}
             sizes={sizes}

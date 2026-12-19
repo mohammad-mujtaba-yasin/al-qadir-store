@@ -45,7 +45,7 @@ export default async function AccountOrderPage({ params }: Props) {
             Review your fragrances
           </h2>
           {reviewable.map((item) => (
-            <div key={item.product_id} className="rounded-2xl border border-gold/10 bg-card p-5 md:p-8">
+            <div key={item.product_id} className="rounded-2xl border border-gold/10 bg-card/25 p-5 md:p-8">
               <ReviewForm productId={item.product_id as string} name={item.name} />
             </div>
           ))}

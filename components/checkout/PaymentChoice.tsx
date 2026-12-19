@@ -20,7 +20,7 @@ export default function PaymentChoice({ method, onChange, razorpay, codFee }: Pr
           <label
             key={option.value}
             className={`flex cursor-pointer gap-3 rounded-2xl border p-5 transition-colors ${
-              method === option.value ? "border-gold bg-card" : "border-gold/20 hover:border-gold/60"
+              method === option.value ? "border-gold bg-card/25" : "border-gold/20 hover:border-gold/60"
             }`}
           >
             <input

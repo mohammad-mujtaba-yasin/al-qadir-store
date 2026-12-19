@@ -19,7 +19,7 @@ export default function CartBadge() {
         <path d="M9 8V6a3 3 0 0 1 6 0v2" />
       </svg>
       {count > 0 && (
-        <span className="absolute right-0 top-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-[11px] font-semibold leading-none text-ink">
+        <span className="absolute right-0 top-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-cream px-1 text-[11px] font-semibold leading-none text-ink">
           {count > 99 ? "99+" : count}
         </span>
       )}

@@ -14,7 +14,7 @@ export default function OrderTimeline({ order }: Props) {
           <li key={step.key} className="flex items-center gap-3 sm:flex-col sm:items-start" aria-current={step.current ? "step" : undefined}>
             <span
               className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-[13px] ${
-                step.done ? "border-gold bg-gold text-ink" : "border-gold/30 text-cream/40"
+                step.done ? "border-gold bg-cream text-ink" : "border-gold/30 text-cream/40"
               }`}
               aria-hidden="true"
             >

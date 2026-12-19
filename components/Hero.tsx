@@ -25,7 +25,7 @@ export default function Hero({ featured }: Props) {
           <div className="mt-8 flex flex-wrap gap-4">
             <a
               href="#shop"
-              className="rounded-full bg-gold px-8 py-4 font-medium text-ink transition-colors hover:bg-goldlight"
+              className="rounded-full bg-cream px-8 py-4 font-medium text-ink transition-colors hover:bg-bone"
             >
               Shop Attar
             </a>
@@ -43,7 +43,7 @@ export default function Hero({ featured }: Props) {
           </ul>
         </div>
 
-        <figure className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-2xl border border-gold/10 bg-card md:aspect-square">
+        <figure className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-2xl border border-gold/10 bg-card/25 md:aspect-square">
           <BottleMark
             shape={featured ? shapeFor(featured.category) : "bottle"}
             className="mb-16 h-1/2 w-auto text-gold"

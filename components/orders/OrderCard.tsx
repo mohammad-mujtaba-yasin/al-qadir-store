@@ -16,7 +16,7 @@ const day = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", y
 
 export default function OrderCard({ order, children }: Props) {
   return (
-    <article className="rounded-2xl border border-gold/20 bg-card p-5 md:p-8">
+    <article className="rounded-2xl border border-gold/20 bg-card/25 p-5 md:p-8">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <div className="min-w-0">
           <p className={`${small} text-gold`}>{order.status_label}</p>

@@ -31,7 +31,7 @@ export default function ProductImage({ src, alt, shape, sizes, priority = false 
       fill
       sizes={sizes}
       priority={priority}
-      className="object-cover"
+      className="object-cover transition-transform duration-700 ease-out motion-safe:[@media(hover:hover)]:group-hover:scale-[1.03]"
       onError={() => setFailed(true)}
     />
   );

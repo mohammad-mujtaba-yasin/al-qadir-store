@@ -10,6 +10,7 @@ import BottleMark from "@/components/BottleMark";
 import { cart } from "@/lib/cart-store";
 import { formatINR } from "@/lib/catalog";
 import { productHref } from "@/lib/links";
+import { productPhoto } from "@/lib/product-photos";
 import type { CartLine, CartQuote } from "@/lib/types";
 import { useWishlist, wishlist } from "@/lib/wishlist-store";
 
@@ -45,9 +46,9 @@ export default function WishlistView() {
   if (lines === null) return <p className="mt-10 text-cream/60">Loading your wishlist</p>;
   if (lines.length === 0) {
     return (
-      <div className="mt-10 rounded-2xl border border-gold/20 bg-card p-5 md:p-8">
+      <div className="mt-10 rounded-2xl border border-gold/20 bg-card/25 p-5 md:p-8">
         <p className="text-cream/70">Nothing saved yet. Tap the heart on any fragrance to keep it here.</p>
-        <Link href="/shop" className="mt-6 inline-block rounded-full bg-gold px-8 py-4 font-medium text-ink hover:bg-goldlight">
+        <Link href="/shop" className="mt-6 inline-block rounded-full bg-cream px-8 py-4 font-medium text-ink hover:bg-bone">
           Shop the collection
         </Link>
       </div>
@@ -58,9 +59,9 @@ export default function WishlistView() {
     <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-10 lg:grid-cols-4">
       {lines.map((line) => (
         <li key={line.id} className="flex min-w-0 flex-col">
-          <Link href={productHref(line.slug)} className="relative block aspect-[4/5] overflow-hidden rounded-2xl border border-gold/10 bg-card">
-            {line.image_url ? (
-              <Image src={line.image_url} alt={line.name} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover" />
+          <Link href={productHref(line.slug)} className="relative block aspect-[4/5] overflow-hidden rounded-2xl border border-gold/15 bg-card/20">
+            {productPhoto(line.slug, line.image_url) ? (
+              <Image src={productPhoto(line.slug, line.image_url) ?? ""} alt={line.name} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover" />
             ) : (
               <BottleMark shape={line.shape} className="mx-auto h-full w-1/2 text-gold/70" />
             )}

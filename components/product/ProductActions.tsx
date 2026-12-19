@@ -32,7 +32,7 @@ export default function ProductActions({ productId, stock }: Props) {
           type="button"
           disabled={soldOut}
           onClick={() => (cart.add(productId), cart.open())}
-          className="flex-1 rounded-full bg-gold px-8 py-4 font-medium text-ink transition-colors hover:bg-goldlight disabled:bg-card disabled:text-cream/40"
+          className="flex-1 rounded-full bg-cream px-8 py-4 font-medium text-ink transition-colors hover:bg-bone disabled:bg-card/40 disabled:text-cream/40"
         >
           {soldOut ? "Out of stock" : "Add to cart"}
         </button>
@@ -58,7 +58,7 @@ export default function ProductActions({ productId, stock }: Props) {
         </button>
       )}
 
-      <form onSubmit={check} className="rounded-2xl border border-gold/10 bg-card p-5">
+      <form onSubmit={check} className="rounded-2xl border border-gold/10 bg-card/25 p-5">
         <label htmlFor="pincode" className="text-[13px] uppercase leading-5 tracking-[0.14em] text-gold">
           Check delivery
         </label>

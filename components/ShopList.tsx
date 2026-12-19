@@ -20,7 +20,7 @@ export default function ShopList({ products }: Props) {
         <p className="mt-3 max-w-md text-cream/70">Pure 12ml attar and 50g bakhoor, each under ₹1000.</p>
 
         {groups.length === 0 ? (
-          <p className="mt-10 rounded-2xl border border-gold/20 bg-card p-5 text-cream/70 md:p-8">
+          <p className="mt-10 rounded-2xl border border-gold/20 bg-card/25 p-5 text-cream/70 md:p-8">
             New fragrances are on the way.
           </p>
         ) : (

@@ -53,7 +53,7 @@ async function payOnline(created: Created): Promise<void> {
       name: "AL QADIR",
       description: `Order ${created.order_number}`,
       prefill: order.prefill,
-      theme: { color: "#C9A24B" },
+      theme: { color: "#11120D" },
       handler: resolve,
       modal: { ondismiss: () => reject(new Error("Payment was not completed. You can try again.")) },
     });

@@ -16,7 +16,7 @@ export default function AuthShell({ eyebrow, title, intro, children, footer }: P
             {title}
           </h1>
           <p className="mt-3 text-cream/70">{intro}</p>
-          <div className="mt-8 rounded-2xl border border-gold/10 bg-card p-5 md:p-8">{children}</div>
+          <div className="mt-8 rounded-2xl border border-gold/10 bg-card/25 p-5 md:p-8">{children}</div>
           <div className="mt-6 border-t border-gold/20 pt-6 text-cream/70">{footer}</div>
         </div>
       </section>

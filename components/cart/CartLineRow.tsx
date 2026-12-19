@@ -9,16 +9,18 @@ import { MAX_QTY } from "@/lib/cart";
 import { cart } from "@/lib/cart-store";
 import { formatINR } from "@/lib/catalog";
 import { productHref } from "@/lib/links";
+import { productPhoto } from "@/lib/product-photos";
 import type { CartLine } from "@/lib/types";
 
 const step = "flex h-11 w-11 items-center justify-center rounded-full border border-gold/30 text-cream hover:border-gold disabled:opacity-40";
 
 export default function CartLineRow({ line }: { line: CartLine }) {
+  const photo = productPhoto(line.slug, line.image_url);
   return (
     <li className="flex gap-4 py-5">
-      <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-2xl border border-gold/10 bg-card">
-        {line.image_url ? (
-          <Image src={line.image_url} alt="" fill sizes="80px" className="object-cover" />
+      <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-2xl border border-gold/15 bg-card/20">
+        {photo ? (
+          <Image src={photo} alt="" fill sizes="80px" className="object-cover" />
         ) : (
           <BottleMark shape={line.shape} className="h-full w-full p-4 text-gold/60" />
         )}

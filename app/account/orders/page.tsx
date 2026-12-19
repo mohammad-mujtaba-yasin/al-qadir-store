@@ -21,9 +21,9 @@ export default async function AccountOrdersPage() {
       </Link>
       <h1 className="mt-4 font-serif text-[40px] font-bold leading-[48px] tracking-[-0.01em] text-cream">Your orders</h1>
       {orders.length === 0 ? (
-        <div className="mt-10 rounded-2xl border border-gold/20 bg-card p-5 md:p-8">
+        <div className="mt-10 rounded-2xl border border-gold/20 bg-card/25 p-5 md:p-8">
           <p className="text-cream/70">No orders yet.</p>
-          <Link href="/shop" className="mt-6 inline-block rounded-full bg-gold px-8 py-4 font-medium text-ink hover:bg-goldlight">
+          <Link href="/shop" className="mt-6 inline-block rounded-full bg-cream px-8 py-4 font-medium text-ink hover:bg-bone">
             Shop the collection
           </Link>
         </div>
@@ -33,7 +33,7 @@ export default async function AccountOrdersPage() {
             <li key={order.order_number}>
               <Link
                 href={`/account/orders/${encodeURIComponent(order.order_number)}`}
-                className="flex flex-wrap items-baseline justify-between gap-3 rounded-2xl border border-gold/20 bg-card p-5 hover:border-gold md:p-8"
+                className="flex flex-wrap items-baseline justify-between gap-3 rounded-2xl border border-gold/20 bg-card/25 p-5 hover:border-gold md:p-8"
               >
                 <span className="min-w-0">
                   <span className="block text-[13px] uppercase tracking-[0.14em] text-gold">{order.status_label}</span>

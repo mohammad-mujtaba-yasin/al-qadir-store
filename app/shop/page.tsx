@@ -27,7 +27,7 @@ export default async function ShopPage() {
         <p className="mt-3 max-w-md text-cream/70">Pure, alcohol-free. Choose a collection or a scent family.</p>
 
         {categories.length === 0 ? (
-          <p className="mt-10 rounded-2xl border border-gold/20 bg-card p-5 text-cream/70 md:p-8">
+          <p className="mt-10 rounded-2xl border border-gold/20 bg-card/25 p-5 text-cream/70 md:p-8">
             New collections are on the way.
           </p>
         ) : (

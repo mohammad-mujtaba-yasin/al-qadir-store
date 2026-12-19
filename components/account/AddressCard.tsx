@@ -10,7 +10,7 @@ export default function AddressCard({ address }: Props) {
   const lines = [address.address_line1, address.address_line2, `${address.city}, ${address.state} ${address.pincode}`];
 
   return (
-    <article className="h-full rounded-2xl border border-gold/10 bg-card p-5 md:p-8">
+    <article className="h-full rounded-2xl border border-gold/10 bg-card/25 p-5 md:p-8">
       <div className="flex items-baseline justify-between gap-4">
         <p className="font-medium text-cream">{address.name}</p>
         {address.is_default && <p className={`${small} text-gold`}>Default</p>}

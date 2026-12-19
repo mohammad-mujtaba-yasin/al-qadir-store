@@ -14,7 +14,7 @@ import type { Product } from "@/lib/types";
 type Props = { products: Product[]; notes: string[] };
 
 const chip = "block rounded-full border px-4 py-2 text-[13px] uppercase leading-5 tracking-[0.14em] transition-colors";
-const on = "border-gold bg-gold text-ink";
+const on = "border-gold bg-cream text-ink";
 const off = "border-gold/30 text-cream/80 hover:border-gold";
 
 export default function ProductFilter({ products, notes }: Props) {

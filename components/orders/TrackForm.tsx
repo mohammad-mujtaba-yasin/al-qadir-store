@@ -41,7 +41,7 @@ export default function TrackForm() {
 
   return (
     <div className="mt-10 space-y-10">
-      <form onSubmit={submit} className="grid gap-5 rounded-2xl border border-gold/20 bg-card p-5 md:grid-cols-[1fr_1fr_auto] md:items-end md:p-8">
+      <form onSubmit={submit} className="grid gap-5 rounded-2xl border border-gold/20 bg-card/25 p-5 md:grid-cols-[1fr_1fr_auto] md:items-end md:p-8">
         <Field label="Order number" name="order_number" value={orderNumber} placeholder="AQ-241219-7KQ3MX" onChange={(e) => setOrderNumber(e.target.value)} required />
         <Field label="Phone or email" name="contact" value={contact} placeholder="Used at checkout" onChange={(e) => setContact(e.target.value)} required />
         <Button type="submit" pending={pending}>
