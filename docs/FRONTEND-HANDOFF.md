@@ -44,24 +44,29 @@ df96631 Day12 - webhook capture signed-in e2e
 
 ## 4. Design tokens and rules
 
+Defined once as colour channels in `app/globals.css` and read by `tailwind.config.js`. Only these 4 colours.
+
 | Token | Value | Tailwind |
 |---|---|---|
-| Black (page) | `#0A0A0A` | `bg-ink` / `text-ink` |
-| Card | `#141414` | `bg-card` |
-| Gold | `#C9A24B` | `gold` |
-| Gold light | `#E8C876` | `goldlight` |
-| Cream (text) | `#F5EFE6` | `cream` |
-| Headings | Playfair Display 600/700 | `font-serif` (`--font-playfair`) |
-| Body | Jost 400/500 | `font-sans` (`--font-jost`) |
+| Smoky Black (page) | `#11120D` | `bg-smoke` / `text-smoke` |
+| Olive Drab (muted surface only, never small text on black) | `#565449` | `olive` |
+| Bone (secondary text, borders) | `#D8CFBC` | `bone` |
+| Floral White (main text, primary button) | `#FFFBF4` | `floral` |
+| Headings, logo, product names | Bodoni Moda 500–800 | `font-display` (`--font-display`) |
+| Body, buttons, labels | Jost 400/500/600 | `font-sans` (`--font-body`) |
 
-- Type: H1 40/48, H2 28/36, body 16/26, small 13/20 uppercase tracking 14% gold.
-- Layout: container `max-w-7xl px-5 md:px-8`, sections `py-16 md:py-24`, cards `rounded-2xl p-5 md:p-8`.
-- **Dark only.** No purple/blue gradients, no glass/backdrop-blur, **no emoji** (icons are inline SVG).
+- Banned: `#0A0A0A #141414 #C9A24B #E8C876 #F5EFE6`, gold/purple/blue gradients, pure white/black, Playfair.
+  Romelle only once a licensed font file is added. Admin keeps alias names `gold/cream/ink/card` mapped to the same 4 values.
+- Type/layout classes (globals.css): `.display-xl`, `.h1`, `.h2`, `.eyebrow`, `.container-lux`, `.section`.
+- **Glass:** `.glass` / `.card-glass` / `.surface` (sheen, brighter top edge, inset highlight, 2 shadows). Real blur only on
+  the header after scroll, cart drawer, mobile menu, hero glass card and desktop floating buttons; solid fallback on
+  low-end / no support. Product and category cards: translucent glass, never backdrop blur. **No emoji** (inline SVG icons).
 - **Every tap target ≥ 44×44 px** on mobile (header icons, drawers, cart −/+ are already 44).
 - **Every `.ts/.tsx` file ≤ 150 lines.** Split into sub-components before growing a file.
 - First line of every component says what is **safe to restyle** vs logic. Keep those notes accurate.
-- Motion: one `Reveal` (framer-motion, `whileInView once`, transform + opacity only) per section at most, and
-  never on the hero/LCP or on product grids. Lenis is off on touch and low-end devices (`lib/useLowEnd.ts`).
+- Motion: `components/ScrollFx.tsx` + `components/fx/*` + `app/fx.css` (IntersectionObserver + rAF, transform +
+  opacity only). Reveal once on `[data-reveal]`, never hides content without JS; parallax, ghost-word drift and card tilt
+  only on desktop (pointer: fine); reduced motion respected. Lenis is off on touch and low-end devices (`lib/useLowEnd.ts`).
 - Images: `next/image`, WebP, `priority` only on the first visible image, `sizes` always set.
 - Mobile budget: first-load JS stays < 300 kB (pages are ~150–160 kB today); test at 375px and 1280px.
 
@@ -178,6 +183,11 @@ GET  /api/shipping/track?order_number=…                          → { ok, sta
 Example: COD, 1 × Rooh Al Arab = 700 + 79 + 49 = **828**. Prepaid 2 × 700 = 1400 (free shipping, no COD fee).
 
 ## 8. WhatsApp: support only, zero ordering
+
+- One support number for Call and WhatsApp: **+91 88066 41993** (settings `support_phone` and `whatsapp_number` =
+  `918806641993`; fallback `DEFAULT_PHONE` / `DEFAULT_WHATSAPP` in `lib/links.ts`). Opening message exactly
+  "Hi, I have a query." Hours `SUPPORT_HOURS`: "Monday to Saturday, 10:00 AM to 5:00 PM; Sunday: Closed."
+- Click-to-chat only. No automatic replies (that would need a WhatsApp Business integration); never claim them.
 
 - Allowed: the floating button, footer and mobile-menu support links, admin "WhatsApp customer".
   All use `whatsappUrl()` / `whatsappLink()` with the **settings `whatsapp_prefill`** text only.

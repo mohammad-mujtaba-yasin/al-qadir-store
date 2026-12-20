@@ -4,10 +4,9 @@
 
 export const SUPPORT_EMAIL = "support@alqadir.in";
 export const PICKUP_PINCODE = "431001";
-/** Call links (support_phone). */
-export const DEFAULT_PHONE = "919175931299";
-/** WhatsApp support chat (whatsapp_number): a separate line from the call number. */
-export const DEFAULT_WHATSAPP = "918806641993";
+/** One support number for Call (support_phone) and WhatsApp (whatsapp_number): +91 88066 41993. */
+export const DEFAULT_PHONE = "918806641993";
+export const DEFAULT_WHATSAPP = DEFAULT_PHONE;
 export const DEFAULT_PREFILL = "Hi, I have a query.";
 /** WhatsApp support hours, shown wherever support is offered. Replies are by a person: no automatic replies. */
 export const SUPPORT_HOURS = "Monday to Saturday, 10:00 AM to 5:00 PM; Sunday: Closed.";
@@ -18,7 +17,7 @@ export type NavCategory = { slug: string; name: string; size_label: string; badg
 export type SiteFees = { freeShippingThreshold: number; shippingFee: number; codFee: number };
 export type SiteData = { contact: Contact; fees: SiteFees; categories: NavCategory[]; notes: string[] };
 
-/** Digits only, always with the 91 country code: "+91 91759-31299" -> "919175931299". */
+/** Digits only, always with the 91 country code: "+91 88066-41993" -> "918806641993". */
 export function toIndianDigits(raw: string | null | undefined): string | null {
   const digits = (raw ?? "").replace(/\D/g, "");
   if (/^[6-9]\d{9}$/.test(digits)) return `91${digits}`;

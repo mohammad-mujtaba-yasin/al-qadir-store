@@ -51,11 +51,11 @@ export default async function ProductPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: jsonLdText(productJsonLd(product, `${siteUrl()}${productHref(product.slug)}`)) }}
       />
       <nav aria-label="Breadcrumb" className="break-words text-[11px] font-medium uppercase leading-5 tracking-[0.2em] text-bone/70">
-        <Link href="/shop" className="inline-flex min-h-11 items-center hover:text-floral">
+        <Link href="/shop" className="inline-flex min-h-11 min-w-11 items-center hover:text-floral">
           Shop
         </Link>{" "}
         /{" "}
-        <Link href={categoryHref(product.category.slug)} className="inline-flex min-h-11 items-center hover:text-floral">
+        <Link href={categoryHref(product.category.slug)} className="inline-flex min-h-11 min-w-11 items-center hover:text-floral">
           {product.category.name}
         </Link>{" "}
         / <span className="text-floral/80">{product.name}</span>

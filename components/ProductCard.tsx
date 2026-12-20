@@ -36,7 +36,7 @@ export default function ProductCard({ product, sizes = "(min-width: 1024px) 25vw
           <p className="text-[10px] font-medium uppercase leading-4 tracking-[0.16em] text-bone sm:text-[11px] sm:tracking-[0.2em]">{category.badge}</p>
         )}
         <h3 className="mt-1.5 break-words font-display text-[19px] font-medium leading-6 text-floral sm:text-[22px] sm:leading-7">
-          <Link href={href} className="-my-2.5 inline-block py-2.5 hover:text-bone">
+          <Link href={href} className="-my-2.5 inline-block min-w-11 py-2.5 hover:text-bone">
             {product.name}
           </Link>
         </h3>

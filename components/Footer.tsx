@@ -18,7 +18,7 @@ import {
 type Props = { site: SiteData };
 
 const small = "eyebrow";
-const link = "u-link inline-flex min-h-11 items-center text-bone/85 hover:text-floral";
+const link = "u-link inline-flex min-h-11 min-w-11 items-center text-bone/85 hover:text-floral";
 
 /** Support first: Call and WhatsApp numbers, email, WhatsApp hours, reply and shipping times. */
 export default function Footer({ site }: Props) {
