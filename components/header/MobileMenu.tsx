@@ -6,7 +6,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { useDrawerFocus } from "@/components/header/useDrawerFocus";
-import { GIFTING_HREF, HELP_LINKS, categoryHref, displayPhone, familyHref, telLink, whatsappUrl } from "@/lib/links";
+import { GIFTING_HREF, HELP_LINKS, SUPPORT_HOURS, categoryHref, displayPhone, familyHref, telLink, whatsappUrl } from "@/lib/links";
 import type { SiteData } from "@/lib/links";
 
 type Props = { site: SiteData };
@@ -118,6 +118,7 @@ export default function MobileMenu({ site }: Props) {
               <a href={telLink(site.contact.phone)} className="btn-outline">
                 Call {displayPhone(site.contact.phone)}
               </a>
+              <p className="pt-2 text-center text-[13px] leading-5 text-bone/85">WhatsApp support: {SUPPORT_HOURS}</p>
             </div>
           </nav>
         </div>

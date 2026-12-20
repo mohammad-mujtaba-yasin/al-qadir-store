@@ -15,13 +15,15 @@ type Data = { products: AdminProductRow[]; categories: CategoryOption[] };
 export default function ProductsManager() {
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState("");
+  // Success line after every save, upload, show/hide or delete (the API already refreshed the shop pages).
+  const [notice, setNotice] = useState("");
   const [adding, setAdding] = useState(false);
   const [moving, setMoving] = useState(false);
   const [filter, setFilter] = useState("");
 
   const load = useCallback(async () => {
     const result = await adminRequest<Data>("/api/admin/products");
-    if (!result.ok) return setError(result.error);
+    if (!result.ok) return setNotice(""), setError(result.error);
     setError("");
     setData({ products: result.products, categories: result.categories });
   }, []);
@@ -29,6 +31,12 @@ export default function ProductsManager() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  const done = (message: string) => {
+    setError("");
+    setNotice(message);
+    void load();
+  };
 
   const all = data?.products ?? [];
   const shown = filter ? all.filter((p) => p.category_id === filter) : all;
@@ -49,7 +57,10 @@ export default function ProductsManager() {
     );
     await load();
     const failed = results.find((result) => !result.ok);
-    if (failed && !failed.ok) setError(failed.error);
+    if (failed && !failed.ok) {
+      setNotice("");
+      setError(failed.error);
+    }
     setMoving(false);
   }
 
@@ -58,6 +69,7 @@ export default function ProductsManager() {
   return (
     <div className="mt-10 space-y-6">
       <FormNote tone="error">{error}</FormNote>
+      <FormNote tone="info">{notice}</FormNote>
 
       {adding && data ? (
         <div className="rounded-2xl border border-gold/20 bg-card p-5 md:p-8">
@@ -66,14 +78,14 @@ export default function ProductsManager() {
             <ProductForm
               categories={data.categories}
               nextSortOrder={nextSortOrder}
-              onSaved={() => (setAdding(false), void load())}
+              onSaved={() => (setAdding(false), done("Saved. The shop is updated."))}
               onCancel={() => setAdding(false)}
             />
           </div>
         </div>
       ) : (
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <Button type="button" onClick={() => setAdding(true)} disabled={!data}>
+          <Button type="button" onClick={() => (setNotice(""), setAdding(true))} disabled={!data}>
             Add product
           </Button>
           <label className="flex items-center gap-3 text-[13px] text-cream/60">
@@ -104,8 +116,8 @@ export default function ProductsManager() {
                 product={product}
                 categories={data.categories}
                 onMove={(direction) => void move(product, direction)}
-                onChanged={() => void load()}
-                onError={setError}
+                onChanged={() => done("Saved. The shop is updated.")}
+                onError={(message) => (setNotice(""), setError(message))}
               />
             </li>
           ))}

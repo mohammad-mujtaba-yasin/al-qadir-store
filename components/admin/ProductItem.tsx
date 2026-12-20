@@ -19,7 +19,7 @@ type Props = {
   onError: (message: string) => void;
 };
 
-const small = "text-[13px] uppercase leading-5 tracking-[0.14em]";
+const small = "inline-flex min-h-11 items-center text-[13px] uppercase leading-5 tracking-[0.14em]";
 const action = `${small} text-gold hover:text-goldlight disabled:text-cream/30`;
 const FLAGS = [
   ["is_featured", "Featured"],
@@ -78,7 +78,7 @@ export default function ProductItem({ product, categories, onMove, onChanged, on
             disabled={busy}
             aria-pressed={product[key]}
             onClick={() => void patch({ [key]: !product[key] })}
-            className={`rounded-full border px-3 py-1 text-[13px] ${product[key] ? "border-gold bg-gold text-ink" : "border-gold/30 text-cream/70"}`}
+            className={`inline-flex min-h-11 items-center rounded-full border px-4 text-[13px] ${product[key] ? "border-gold bg-gold text-ink" : "border-gold/30 text-cream/70"}`}
           >
             {label}
           </button>
@@ -92,7 +92,8 @@ export default function ProductItem({ product, categories, onMove, onChanged, on
             key={product.stock_qty}
             disabled={busy}
             onBlur={(e) => e.target.value !== String(product.stock_qty) && void patch({ stock_qty: e.target.value })}
-            className="w-20 rounded-full border border-gold/20 bg-ink px-3 py-1 text-base text-cream focus:border-gold"
+            title="Saves when you leave the box"
+            className="min-h-11 w-20 rounded-full border border-gold/20 bg-ink px-3 text-base text-cream focus:border-gold"
           />
         </label>
       </div>

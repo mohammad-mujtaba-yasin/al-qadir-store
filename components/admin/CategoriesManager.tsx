@@ -13,12 +13,14 @@ import { adminRequest } from "@/lib/admin-fetch";
 export default function CategoriesManager() {
   const [categories, setCategories] = useState<AdminCategory[] | null>(null);
   const [error, setError] = useState("");
+  // Success line after every save, upload, show/hide or delete (the API already refreshed the shop pages).
+  const [notice, setNotice] = useState("");
   const [adding, setAdding] = useState(false);
   const [moving, setMoving] = useState(false);
 
   const load = useCallback(async () => {
     const result = await adminRequest<{ categories: AdminCategory[] }>("/api/admin/categories");
-    if (!result.ok) return setError(result.error);
+    if (!result.ok) return setNotice(""), setError(result.error);
     setError("");
     setCategories(result.categories);
   }, []);
@@ -26,6 +28,12 @@ export default function CategoriesManager() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  const done = (message: string) => {
+    setError("");
+    setNotice(message);
+    void load();
+  };
 
   /** Swap with the neighbour, then renumber everything 10, 20, 30... so ties can never block a move. */
   async function move(index: number, direction: -1 | 1) {
@@ -40,7 +48,10 @@ export default function CategoriesManager() {
     );
     const failed = results.find((result) => !result.ok);
     await load();
-    if (failed && !failed.ok) setError(failed.error);
+    if (failed && !failed.ok) {
+      setNotice("");
+      setError(failed.error);
+    }
     setMoving(false);
   }
 
@@ -49,6 +60,7 @@ export default function CategoriesManager() {
   return (
     <div className="mt-10 space-y-6">
       <FormNote tone="error">{error}</FormNote>
+      <FormNote tone="info">{notice}</FormNote>
 
       {adding ? (
         <div className="rounded-2xl border border-gold/20 bg-card p-5 md:p-8">
@@ -56,13 +68,13 @@ export default function CategoriesManager() {
           <div className="mt-6">
             <CategoryForm
               nextSortOrder={nextSortOrder}
-              onSaved={() => (setAdding(false), void load())}
+              onSaved={() => (setAdding(false), done("Saved. The shop is updated."))}
               onCancel={() => setAdding(false)}
             />
           </div>
         </div>
       ) : (
-        <Button type="button" onClick={() => setAdding(true)}>
+        <Button type="button" onClick={() => (setNotice(""), setAdding(true))}>
           Add category
         </Button>
       )}
@@ -77,8 +89,8 @@ export default function CategoriesManager() {
                 category={category}
                 categories={categories}
                 onMove={(direction) => void move(index, direction)}
-                onChanged={() => void load()}
-                onError={setError}
+                onChanged={() => done("Saved. The shop is updated.")}
+                onError={(message) => (setNotice(""), setError(message))}
               />
             </li>
           ))}

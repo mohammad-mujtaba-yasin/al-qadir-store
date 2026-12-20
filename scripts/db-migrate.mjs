@@ -1,6 +1,6 @@
 // Applies a docs/migration-*.sql file through the Supabase Management API, only when its check says it is
 // missing. Reads SUPABASE_PROJECT_REF + SUPABASE_ACCESS_TOKEN from .env.local; never prints them.
-// Usage: node scripts/db-migrate.mjs day7|day8|day9|day9b|day10|day11|day12|day9b   (both migrations are additive and safe to re-run)
+// Usage: node scripts/db-migrate.mjs day7|day8|day9|day9b|day10|day11|day12|day13   (both migrations are additive and safe to re-run)
 import fs from "node:fs";
 const env = Object.fromEntries(
   fs.readFileSync(".env.local", "utf8").replace(/^﻿/, "").split(/\r?\n/)
@@ -43,6 +43,9 @@ const CHECKS = {
     coalesce((select has_table_privilege('service_role', 'public.webhook_events', 'insert')
       and has_table_privilege('service_role', 'public.rate_limits', 'select')
       where exists(select 1 from information_schema.tables where table_name='webhook_events')), false) as service_role_granted`,
+  day13: `select
+    coalesce((select value = '918806641993' from public.settings where key='whatsapp_number'), false) as whatsapp_new_number,
+    coalesce((select value = 'Hi, I have a query.' from public.settings where key='whatsapp_prefill'), false) as whatsapp_prefill`,
 };
 
 async function query(sql) {
@@ -58,7 +61,7 @@ async function query(sql) {
 
 (async () => {
   const name = process.argv[2];
-  if (!CHECKS[name]) return console.log("usage: node scripts/db-migrate.mjs day7|day8|day9|day9b|day10|day11|day12");
+  if (!CHECKS[name]) return console.log("usage: node scripts/db-migrate.mjs day7|day8|day9|day9b|day10|day11|day12|day13");
   if (!ref || !token) {
     console.log("No SUPABASE_PROJECT_REF / SUPABASE_ACCESS_TOKEN. Run it by hand: Supabase > SQL Editor > New query >");
     return console.log(`paste docs/migration-${name}.sql > Run.`);

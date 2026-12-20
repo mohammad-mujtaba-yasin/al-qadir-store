@@ -7,6 +7,7 @@ import {
   HELP_LINKS,
   PICKUP_PINCODE,
   SUPPORT_EMAIL,
+  SUPPORT_HOURS,
   categoryHref,
   displayPhone,
   telLink,
@@ -19,7 +20,7 @@ type Props = { site: SiteData };
 const small = "eyebrow";
 const link = "u-link inline-flex min-h-11 items-center text-bone/85 hover:text-floral";
 
-/** Support first: one number for Call and WhatsApp, email, reply and shipping times. */
+/** Support first: Call and WhatsApp numbers, email, WhatsApp hours, reply and shipping times. */
 export default function Footer({ site }: Props) {
   const { contact } = site;
 
@@ -55,7 +56,8 @@ export default function Footer({ site }: Props) {
               </a>
             </li>
           </ul>
-          <p className="mt-5 text-[13px] leading-5 text-bone/70">We reply within 48 hours.</p>
+          <p className="mt-5 text-[13px] leading-5 text-bone/85">WhatsApp support: {SUPPORT_HOURS}</p>
+          <p className="mt-2 text-[13px] leading-5 text-bone/70">We reply within 48 hours.</p>
         </div>
 
         <nav aria-label="Footer" className="card-glass grid grid-cols-2 gap-6 p-6 md:col-span-4 md:p-8" data-reveal>

@@ -37,6 +37,7 @@ export default function SettingsForm() {
     event.preventDefault();
     if (pending) return;
     const form = Object.fromEntries(new FormData(event.currentTarget));
+    setNote(null);
     const parsed = settingsPatchSchema.safeParse(form);
     if (!parsed.success) return setErrors(fieldErrors(parsed.error));
     setErrors({});

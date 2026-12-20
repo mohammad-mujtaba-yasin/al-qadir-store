@@ -5,7 +5,7 @@ import Link from "next/link";
 import ProductActions from "@/components/product/ProductActions";
 import Stars from "@/components/product/Stars";
 import { formatINR } from "@/lib/catalog";
-import { categoryHref, familyHref } from "@/lib/links";
+import { SUPPORT_HOURS, categoryHref, familyHref } from "@/lib/links";
 import type { ProductDetail } from "@/lib/types";
 
 type Props = { product: ProductDetail };
@@ -82,7 +82,9 @@ export default function ProductInfo({ product }: Props) {
       )}
 
       <ProductActions productId={product.id} stock={product.stock} />
-      <p className="mt-4 text-[13px] leading-5 text-bone/70">Prepaid or cash on delivery. We reply within 48 hours.</p>
+      <p className="mt-4 text-[13px] leading-5 text-bone/70">
+        Prepaid or cash on delivery. WhatsApp support: {SUPPORT_HOURS}
+      </p>
 
       {product.description && (
         <div className="mt-10 border-t border-bone/15 pt-8">

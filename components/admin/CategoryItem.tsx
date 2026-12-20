@@ -18,7 +18,7 @@ type Props = {
   onError: (message: string) => void;
 };
 
-const small = "text-[13px] uppercase leading-5 tracking-[0.14em]";
+const small = "inline-flex min-h-11 items-center text-[13px] uppercase leading-5 tracking-[0.14em]";
 const action = `${small} text-gold hover:text-goldlight disabled:text-cream/30`;
 
 export default function CategoryItem({ category, categories, onMove, onChanged, onError }: Props) {
@@ -82,7 +82,7 @@ export default function CategoryItem({ category, categories, onMove, onChanged, 
         </button>
         <label className={`${action} cursor-pointer`}>
           {busy ? "Saving" : "Photo"}
-          <input type="file" accept="image/*" className="sr-only" disabled={busy} onChange={upload} />
+          <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" className="sr-only" disabled={busy} onChange={upload} />
         </label>
         <button type="button" className={action} onClick={() => setEditing(!editing)}>
           {editing ? "Close" : "Edit"}
@@ -97,6 +97,11 @@ export default function CategoryItem({ category, categories, onMove, onChanged, 
           Delete
         </button>
       </div>
+      {category.products.length > 0 && (
+        <p className="mt-2 text-[13px] leading-5 text-cream/60">
+          To delete it, first move its {category.products.length} {category.products.length === 1 ? "product" : "products"} to another category.
+        </p>
+      )}
 
       {editing && (
         <div className="mt-6 border-t border-gold/20 pt-6">

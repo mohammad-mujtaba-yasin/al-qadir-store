@@ -75,8 +75,8 @@ export default function ProductForm({ product, categories, nextSortOrder = 10, o
         {errors.category_id && <span className="mt-2 block text-[13px] text-goldlight">{errors.category_id}</span>}
       </label>
       <Field label="Scent family" name="family" defaultValue={text(product?.family)} error={errors.family} placeholder="Oud" />
-      <Field label="Price (INR)" name="price" inputMode="numeric" defaultValue={text(product?.price)} error={errors.price} />
-      <Field label="MRP (INR)" name="mrp" inputMode="numeric" defaultValue={text(product?.mrp)} error={errors.mrp} />
+      <Field label="Selling price, after discount (INR)" name="price" inputMode="numeric" defaultValue={text(product?.price)} error={errors.price} />
+      <Field label="MRP, before discount (INR)" name="mrp" inputMode="numeric" defaultValue={text(product?.mrp)} error={errors.mrp} />
       <Field label="Stock" name="stock_qty" inputMode="numeric" defaultValue={text(product?.stock_qty ?? 100)} error={errors.stock_qty} />
       {!product && (
         <Field label="Sort order" name="sort_order" inputMode="numeric" defaultValue={String(nextSortOrder)} error={errors.sort_order} />
@@ -98,6 +98,7 @@ export default function ProductForm({ product, categories, nextSortOrder = 10, o
           defaultValue={text(product?.description)}
           className="mt-2 w-full rounded-2xl border border-gold/20 bg-ink px-4 py-3 text-base text-cream focus:border-gold focus:outline-none"
         />
+        {errors.description && <span className="mt-2 block text-[13px] leading-5 text-goldlight">{errors.description}</span>}
       </label>
       <div className="flex flex-wrap gap-x-6 gap-y-3 md:col-span-2">
         {FLAGS.map(([key, label]) => (

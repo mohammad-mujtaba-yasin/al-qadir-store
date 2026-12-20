@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { CATALOG_REVALIDATE } from "@/lib/catalog-server";
 import { DEFAULT_FEES, toRupees, type Fees } from "@/lib/fees";
-import { DEFAULT_PHONE, DEFAULT_PREFILL, toIndianDigits, type Contact, type SiteData } from "@/lib/links";
+import { DEFAULT_PHONE, DEFAULT_PREFILL, DEFAULT_WHATSAPP, toIndianDigits, type Contact, type SiteData } from "@/lib/links";
 import { getShop } from "@/lib/shop";
 import { createPublicClient } from "@/lib/supabase/client";
 
@@ -11,7 +11,7 @@ import { createPublicClient } from "@/lib/supabase/client";
 
 const settingRows = z.array(z.object({ key: z.string(), value: z.string() }));
 
-const FALLBACK_CONTACT: Contact = { phone: DEFAULT_PHONE, whatsapp: DEFAULT_PHONE, prefill: DEFAULT_PREFILL };
+const FALLBACK_CONTACT: Contact = { phone: DEFAULT_PHONE, whatsapp: DEFAULT_WHATSAPP, prefill: DEFAULT_PREFILL };
 
 /** Settings value, else server env (FREE_SHIPPING_THRESHOLD / SHIPPING_FEE / COD_FEE), else the default. */
 const fee = (values: Map<string, string>, key: string, envName: string, fallback: number) =>
@@ -33,7 +33,7 @@ async function getSettings(): Promise<{ contact: Contact; fees: Fees }> {
   return {
     contact: {
       phone: toIndianDigits(values.get("support_phone")) ?? fallback,
-      whatsapp: toIndianDigits(values.get("whatsapp_number")) ?? fallback,
+      whatsapp: toIndianDigits(values.get("whatsapp_number")) ?? DEFAULT_WHATSAPP,
       prefill: values.get("whatsapp_prefill")?.trim() || DEFAULT_PREFILL,
     },
     fees: {

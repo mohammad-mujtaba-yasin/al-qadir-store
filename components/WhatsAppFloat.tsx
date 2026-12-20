@@ -1,7 +1,7 @@
 // Safe to restyle: classes, icons, position. Data: `contact` from the settings table (lib/site.ts).
 // The footer keeps pb-40 on its last bar so these buttons never cover footer links.
 
-import { displayPhone, telLink, whatsappUrl, type Contact } from "@/lib/links";
+import { SUPPORT_HOURS, displayPhone, telLink, whatsappUrl, type Contact } from "@/lib/links";
 
 type Props = { contact: Contact };
 
@@ -24,7 +24,8 @@ export default function WhatsAppFloat({ contact }: Props) {
         href={whatsappUrl(contact)}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp"
+        aria-label={`Chat on WhatsApp. Support hours: ${SUPPORT_HOURS}`}
+        title={`WhatsApp support: ${SUPPORT_HOURS}`}
         className={`${round} bg-floral text-smoke shadow-[0_12px_28px_-10px_rgb(17_18_13/0.9)] ring-1 ring-bone/30 hover:bg-bone`}
       >
         <svg viewBox="0 0 24 24" className="h-7 w-7" fill="currentColor" aria-hidden="true">

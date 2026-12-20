@@ -4,8 +4,13 @@
 
 export const SUPPORT_EMAIL = "support@alqadir.in";
 export const PICKUP_PINCODE = "431001";
+/** Call links (support_phone). */
 export const DEFAULT_PHONE = "919175931299";
-export const DEFAULT_PREFILL = "Hi, this is regarding an AL QADIR order.";
+/** WhatsApp support chat (whatsapp_number): a separate line from the call number. */
+export const DEFAULT_WHATSAPP = "918806641993";
+export const DEFAULT_PREFILL = "Hi, I have a query.";
+/** WhatsApp support hours, shown wherever support is offered. Replies are by a person: no automatic replies. */
+export const SUPPORT_HOURS = "Monday to Saturday, 10:00 AM to 5:00 PM; Sunday: Closed.";
 
 export type Contact = { phone: string; whatsapp: string; prefill: string };
 export type NavCategory = { slug: string; name: string; size_label: string; badge: string | null; families: string[] };
